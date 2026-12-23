@@ -1,4 +1,4 @@
-[SIZE=6][B][DD] - Core Library v1.6.4[/B][/SIZE]
+[SIZE=6][B][DD] - Core Library v1.7.0[/B][/SIZE]
 
 [B][DD] - Core Library[/B] is the foundational framework required for (nearly) all cv6 / Dice Dragons add-ons. It provides a rich set of shared resources, UI components, and developer tools to ensure stability and reduce code duplication.
 
@@ -21,7 +21,15 @@ This library includes essential tools for XenForo development:
 [*][B]Core Extensions & Fallback Protection[/B]: Extends [I]XF\IconRenderer[/I] and [I]XF\CssRenderer[/I] for dynamic rendering delegation, missing-provider fallback icons, and runtime [I]@<prefix>-var-<name>[/I] Data-URI CSS mask generation in LESS.
 [*][B]4-Step Icon Migration Wizard[/B]: Guided ACP tool ([I]admin.php?cv6-core/migrate[/I]) for converting icons across Database, Style Properties, and Phrases between any registered providers with interactive override modals.
 [*][B]Universal Multi-Provider Icon Chooser & Live Autocomplete[/B]: Enhanced [I]cv6_inputIcon[/I] macro and [I]cv6/core/icon.js[/I] with provider switching and live Ajax SVG previews.
+[*][B]Frontend Icon Picker ([I]public:cv6_icon_picker[/I])[/B]: Visual-first frontend icon picker ([I]row[/I] / [I]input[/I] macros in [I]full[/I], [I]compact[/I], and [I]mini[/I] sizes) with curated categories, recent icons, preset suggestions, popover & modal-inline support, [I]XF.Animate[/I] transitions, and server-side validation.
 [*][B]Additional Icon Sets[/B]: Further icon set add-ons (Material Symbols, Game Icons, etc.) can be downloaded at [URL='https://forum.dice-dragons.de/downloads/categories/icon-interfaces.61/']Dice Dragons Icon Interfaces[/URL].
+[/LIST]
+
+[HEADING=3]Shared Gemini API, AI Permissions & Central Asset Management[/HEADING]
+[LIST]
+[*][B]Shared Gemini API Client ([I]cv6\Core\Service\Gemini\Client[/I])[/B]: Reusable Interactions REST API client with [I][DD] Gemini API[/I] ACP options, live connector test, and [I]$config['cv6']['GeminiApiKey'][/I] override support via [I]cv6\Core\Helper\Config[/I].
+[*][B]Central AI Permissions ([I]cv6AiPermissions[/I])[/B]: Master flag permission [I]cv6Ai:useAi[/I] (Administrators enabled by default) shared as dependency across cv6 add-ons.
+[*][B]Central Asset Management ([I]cv6_asset_types[/I] & [I]cv6\Core\Service\Asset\Manager[/I])[/B]: Collision-free static & dynamic asset uploads with ACP-aware WebP conversion, optional downscale resize, raster & SVG dimension detection, two-stage [I]tmp_*[/I] finalization, and daily orphaned temp cleanup.
 [/LIST]
 
 [HEADING=3]UI Components & Templates[/HEADING]

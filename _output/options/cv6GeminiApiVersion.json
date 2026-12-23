@@ -1,0 +1,13 @@
+{
+    "edit_format": "select",
+    "edit_format_params": "v1beta=v1beta (Recommended \u2014 supports latest models, TTS, and Decisions)\nv1=v1 (Stable GA surface)",
+    "data_type": "string",
+    "sub_options": [],
+    "validation_class": "cv6\\Core\\Option\\Gemini",
+    "validation_method": "verifyApiVersion",
+    "advanced": false,
+    "default_value": "v1beta",
+    "relations": {
+        "cv6Gemini": 300
+    }
+}

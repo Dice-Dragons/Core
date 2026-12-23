@@ -13,10 +13,18 @@ namespace XF;
 /**
  * @property array{fa: bool}|null $cv6AllowedIconProviders Allowed icon providers
 
+ * @property string|null $cv6AssetWebpMode Asset WebP conversion
+ * @property non-negative-int|null $cv6AssetWebpQuality Asset WebP quality
  * @property array{fa-spin: bool, fa-pulse: bool}|null $cv6CoreFaAnimation Icon animation
  * @property array{fa-rotate-90: bool, fa-rotate-180: bool, fa-rotate-270: bool, fa-flip-vertical: bool, fa-flip-horizontal: bool}|null $cv6CoreFaRotation Icon rotation
  * @property array{fal: bool, far: bool, fas: bool, fad: bool, fab: bool}|null $cv6CoreFaStyle Icon styles
  * @property string|null $cv6CoreImageSample Asset Upload
+ * @property array|null $cv6FrontendIconProviders Allowed frontend icon providers
+ * @property string|null $cv6FrontendIconSample Sample frontend icon picker
+ * @property string|null $cv6GeminiApiKey Gemini API key
+ * @property string|null $cv6GeminiApiVersion Gemini API version
+ * @property string|null $cv6GeminiConnectorTest Connector test
+ * @property string|null $cv6GeminiDefaultModel Default Gemini model
  * @property string|null $cv6IconSample FA icon
  * @property string|null $cv6LetterRegExp Letter RegExp
  * @property bool|null $cv6MarkEmptyLetter mark empty tabs

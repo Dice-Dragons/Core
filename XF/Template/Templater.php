@@ -10,6 +10,8 @@ class Templater extends XFCP_Templater
         $this->addFunction('iconize', 'fnIconize');
         $this->addFunction('ddcopyright', 'fnDiceDragonsCopyright');
         $this->addFunction('cv6_active_icon_providers', 'fnCv6ActiveIconProviders');
+        $this->addFunction('cv6_frontend_icon_providers', 'fnCv6FrontendIconProviders');
+        $this->addFunction('cv6_icon_label', 'fnCv6IconLabel');
         $this->addFunction('cv6_all_icon_providers', 'fnCv6AllIconProviders');
         $this->addFunction('cv6_operators', 'fnCv6Operators');
         $this->addFunction('cv6_grouped_operators', 'fnCv6GroupedOperators');
@@ -85,6 +87,22 @@ class Templater extends XFCP_Templater
         /** @var \cv6\Core\Repository\IconProvider $providerRepo */
         $providerRepo = $this->app->repository(\cv6\Core\Repository\IconProvider::class);
         return $providerRepo->getActiveProviders();
+    }
+
+    public function fnCv6FrontendIconProviders($templater, &$escape, $restrictIds = null): array
+    {
+        $escape = false;
+        /** @var \cv6\Core\Repository\IconProvider $providerRepo */
+        $providerRepo = $this->app->repository(\cv6\Core\Repository\IconProvider::class);
+        $ids = is_array($restrictIds) && !empty($restrictIds) ? $restrictIds : null;
+        return $providerRepo->getFrontendProviders($ids);
+    }
+
+    public function fnCv6IconLabel($templater, &$escape, string $iconValue = ''): string
+    {
+        /** @var \cv6\Core\Service\Icon\FrontendPicker $pickerService */
+        $pickerService = $this->app->service(\cv6\Core\Service\Icon\FrontendPicker::class);
+        return $pickerService->formatLabel($iconValue);
     }
 
     public function fnCv6AllIconProviders($templater, &$escape): array

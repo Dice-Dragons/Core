@@ -6,12 +6,69 @@ namespace cv6\Core\Admin\Controller;
 
 use cv6\Core\Helper\Icon as IconHelper;
 use cv6\Core\Repository\IconProvider as IconProviderRepo;
+use cv6\Core\Service\Icon\FrontendPicker as FrontendPickerService;
 use XF\Admin\Controller\AbstractController;
 use XF\Mvc\ParameterBag;
 use XF\Mvc\Reply\AbstractReply;
 
 class Icon extends AbstractController
 {
+    public function actionPickerBrowse(): AbstractReply
+    {
+        $query = $this->filter('q', 'str');
+        $provider = $this->filter('provider', 'str') ?: 'all';
+        $category = $this->filter('category', 'str') ?: 'popular';
+        $presetsRaw = trim($this->filter('presets', 'str'));
+        $restrictRaw = trim($this->filter('restrict_providers', 'str'));
+        $recentRaw = trim($this->filter('recent', 'str'));
+        $page = $this->filter('page', 'uint') ?: 1;
+        $perPage = $this->filter('per_page', 'uint') ?: FrontendPickerService::DEFAULT_PER_PAGE;
+
+        $presets = $presetsRaw !== '' ? array_values(array_filter(array_map('trim', explode(',', $presetsRaw)))) : [];
+        $restrictProviders = $restrictRaw !== '' ? array_values(array_filter(array_map('trim', explode(',', $restrictRaw)))) : [];
+
+        /** @var FrontendPickerService $pickerService */
+        $pickerService = $this->service(FrontendPickerService::class);
+
+        if ($category === 'recent' && trim($query) === '') {
+            $recentList = $recentRaw !== '' ? array_values(array_filter(array_map('trim', explode(',', $recentRaw)))) : [];
+            $effectiveRestrict = ($provider !== '' && $provider !== 'all')
+                ? [$provider]
+                : ($restrictProviders ?: null);
+            $items = $pickerService->hydrateIcons($recentList, $effectiveRestrict);
+            $meta = $pickerService->browse([
+                'query' => '',
+                'provider' => $provider,
+                'category' => 'popular',
+                'restrictProviders' => $restrictProviders ?: null,
+                'page' => 1,
+                'perPage' => 12,
+            ]);
+            $result = [
+                'items' => $items,
+                'hasMore' => false,
+                'total' => count($items),
+                'page' => 1,
+                'providers' => $meta['providers'],
+                'categories' => $meta['categories'],
+            ];
+        } else {
+            $result = $pickerService->browse([
+                'query' => $query,
+                'provider' => $provider,
+                'category' => $category,
+                'presets' => $presets,
+                'restrictProviders' => $restrictProviders ?: null,
+                'page' => $page,
+                'perPage' => $perPage,
+            ]);
+        }
+
+        $reply = $this->view('cv6\Core:Icon\PickerBrowse', '', $result);
+        $reply->setJsonParams($result);
+        return $reply;
+    }
+
     public function actionAutoComplete(): AbstractReply
     {
         $q = $this->filter('q', 'str');

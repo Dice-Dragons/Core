@@ -10,9 +10,9 @@
         "hash": "e6ba6e346b230be029da66c39bb756aa"
     },
     "admin/cv6_core.less": {
-        "version_id": 1050270,
-        "version_string": "1.5.2",
-        "hash": "752c5e2a57af9be6e1a10ce65a220300"
+        "version_id": 1060470,
+        "version_string": "1.6.4",
+        "hash": "609042246345d697a848ebae4ef182e9"
     },
     "admin/cv6_core_icon_migrate.html": {
         "version_id": 1050270,
@@ -44,6 +44,21 @@
         "version_string": "1.5.2",
         "hash": "8b2674b763de20833c7bdedfb09db505"
     },
+    "admin/cv6_options_template_frontend_icon.html": {
+        "version_id": 1060470,
+        "version_string": "1.6.4",
+        "hash": "cd7600cdbe8a1699c43d96fe556ff806"
+    },
+    "admin/cv6_options_template_gemini_key.html": {
+        "version_id": 1060470,
+        "version_string": "1.6.4",
+        "hash": "2baa63991d0950056f360dccaa638ba3"
+    },
+    "admin/cv6_options_template_gemini_test.html": {
+        "version_id": 1060470,
+        "version_string": "1.6.4",
+        "hash": "e40ed54a1383b2d21d6f188b3dc9990c"
+    },
     "admin/cv6_options_template_icon.html": {
         "version_id": 1030370,
         "version_string": "1.3.3",
@@ -73,6 +88,16 @@
         "version_id": 1020031,
         "version_string": "1.2.0 Beta 1",
         "hash": "8623a48b22abc635cfb6363a57c443f8"
+    },
+    "public/cv6_icon_picker.html": {
+        "version_id": 1060470,
+        "version_string": "1.6.4",
+        "hash": "30d2345542f4176c3093ae7016585279"
+    },
+    "public/cv6_icon_picker.less": {
+        "version_id": 1060470,
+        "version_string": "1.6.4",
+        "hash": "f39e1a21c78b1ddad71c857079d2eebe"
     },
     "public/cv6_index_filter.html": {
         "version_id": 1000170,

@@ -1,0 +1,13 @@
+{
+    "edit_format": "callback",
+    "edit_format_params": "cv6\\Core\\Option\\Gemini::renderConnectorTest",
+    "data_type": "string",
+    "sub_options": [],
+    "validation_class": "",
+    "validation_method": "",
+    "advanced": false,
+    "default_value": "",
+    "relations": {
+        "cv6Gemini": 400
+    }
+}

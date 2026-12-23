@@ -1,2 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<cron/>
+<cron>
+  <entry entry_id="cv6CoreAssetCleanup" cron_class="cv6\Core\Cron\AssetCleanup" cron_method="runDaily" active="1"><![CDATA[{"minutes":[30],"hours":[3],"day_type":"dom","dom":[-1]}]]></entry>
+</cron>

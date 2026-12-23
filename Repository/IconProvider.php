@@ -63,6 +63,51 @@ class IconProvider extends Repository
         return $active;
     }
 
+    /**
+     * @return array<string, IconProviderInterface>
+     */
+    public function getFrontendProviders(?array $restrictIds = null): array
+    {
+        $all = $this->getAllProviders();
+        $configured = (array) (\XF::options()->cv6FrontendIconProviders ?? []);
+
+        if (empty($configured)) {
+            $providers = $this->getActiveProviders();
+        } else {
+            $providers = [];
+            foreach ($all as $id => $provider) {
+                if (!empty($configured[$id])) {
+                    $providers[$id] = $provider;
+                }
+            }
+
+            if (empty($providers) && isset($all['fa'])) {
+                $providers['fa'] = $all['fa'];
+            }
+        }
+
+        if ($restrictIds !== null && !empty($restrictIds)) {
+            $restrictLookup = array_fill_keys(array_map('strval', $restrictIds), true);
+            $filtered = [];
+            foreach ($providers as $id => $provider) {
+                if (isset($restrictLookup[$id])) {
+                    $filtered[$id] = $provider;
+                }
+            }
+            if (!empty($filtered)) {
+                return $filtered;
+            }
+        }
+
+        return $providers;
+    }
+
+    public function getFrontendProvider(string $id): ?IconProviderInterface
+    {
+        $providers = $this->getFrontendProviders();
+        return $providers[$id] ?? null;
+    }
+
     public function getProvider(string $id): ?IconProviderInterface
     {
         $all = $this->getAllProviders();

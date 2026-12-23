@@ -1,0 +1,2 @@
+Shared Google Gemini API key used by cv6 add-ons. Can also be overridden in <code>src/config.php</code> via <code>$config['cv6']['GeminiApiKey']</code>.<br />
+<strong>How to get a key:</strong> Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio (API keys)</a>, sign in with your Google account, click <em>Create API key</em>, and paste the generated key here.

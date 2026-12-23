@@ -4,5 +4,11 @@
     },
     "cv6_add_js_dependencies.json": {
         "hash": "7b3967bd8e8373c8b581337855006f11"
+    },
+    "cv6_asset_types.json": {
+        "hash": "5c793a7467539d52c4a85fccdfb961f6"
+    },
+    "cv6_icon_search_query.json": {
+        "hash": "31bc8eda688b7e88ed691c14802fbf8f"
     }
 }

@@ -1,0 +1,225 @@
+<xf:macro id="row"
+	arg-name="!"
+	arg-value=""
+	arg-label="{{ phrase('icon') }}"
+	arg-hint=""
+	arg-explain=""
+	arg-rowclass=""
+	arg-optional="{{ true }}"
+	arg-providers="{{ [] }}"
+	arg-presets="{{ [] }}"
+	arg-defaultcategory=""
+	arg-size="full"
+	arg-id=""
+>
+	<xf:formrow label="{$label}" hint="{$hint}" explain="{$explain}" rowclass="{$rowclass}">
+		<xf:macro id="input"
+			arg-name="{$name}"
+			arg-value="{$value}"
+			arg-optional="{$optional}"
+			arg-providers="{$providers}"
+			arg-presets="{$presets}"
+			arg-defaultcategory="{$defaultcategory}"
+			arg-size="{$size}"
+			arg-id="{$id}" />
+	</xf:formrow>
+</xf:macro>
+
+<xf:macro id="input"
+	arg-name="!"
+	arg-value=""
+	arg-optional="{{ true }}"
+	arg-providers="{{ [] }}"
+	arg-presets="{{ [] }}"
+	arg-defaultcategory=""
+	arg-size="full"
+	arg-id=""
+>
+	<xf:css src="public:cv6_icon_picker.less" />
+	<xf:js src="cv6/core/icon-picker.js" min="1" addon="cv6/Core" />
+
+	<xf:set var="$pickerId" value="{{ $id ?: unique_id('cv6IconPicker') }}" />
+	<xf:set var="$sizeClass" value="{{ in_array($size, ['full', 'compact', 'mini']) ? $size : 'full' }}" />
+	<xf:set var="$frontendProviders" value="{{ cv6_frontend_icon_providers($providers) }}" />
+	<xf:set var="$hasValue" value="{{ $value !== '' && $value !== null }}" />
+	<xf:set var="$displayLabel" value="{{ $hasValue ? cv6_icon_label($value) : '' }}" />
+	<xf:set var="$presetsCsv" value="{{ is_array($presets) ? $presets|join(',') : $presets }}" />
+	<xf:set var="$providersCsv" value="{{ is_array($providers) ? $providers|join(',') : $providers }}" />
+	<xf:set var="$initialCategory" value="{{ $defaultcategory ?: ($presetsCsv ? 'presets' : 'popular') }}" />
+
+	<div class="cv6IconPicker cv6IconPicker--{$sizeClass}{{ $hasValue ? ' has-value' : '' }}"
+		id="{$pickerId}"
+		data-xf-init="cv6-icon-picker"
+		data-size="{$sizeClass}"
+		data-browse-url="{{ link('cv6-core/picker-browse') }}"
+		data-restrict-providers="{$providersCsv}"
+		data-presets="{$presetsCsv}"
+		data-default-category="{$initialCategory}"
+		data-optional="{{ $optional ? '1' : '0' }}"
+		data-phrase-choose="{{ phrase('cv6_core_icon_picker_choose')|for_attr }}"
+		data-phrase-change="{{ phrase('cv6_core_icon_picker_change')|for_attr }}"
+		data-phrase-none="{{ phrase('cv6_core_icon_picker_none')|for_attr }}"
+		data-phrase-no-results="{{ phrase('cv6_core_icon_picker_no_results')|for_attr }}"
+		data-phrase-no-recent="{{ phrase('cv6_core_icon_picker_no_recent')|for_attr }}"
+		data-phrase-loading="{{ phrase('cv6_core_icon_picker_loading')|for_attr }}"
+		data-phrase-load-more="{{ phrase('cv6_core_icon_picker_load_more')|for_attr }}"
+	>
+		<input type="hidden" name="{$name}" value="{$value}" class="js-cv6IconPickerValue" />
+
+		<div class="inputGroup inputGroup--joined cv6IconPicker-trigger">
+			<span class="inputGroup-text cv6IconPicker-preview js-cv6IconPickerPreview js-cv6IconPickerToggle"
+				title="{{ $hasValue ? $displayLabel : phrase('cv6_core_icon_picker_none')|for_attr }}"
+				aria-hidden="true">
+				<xf:if is="$hasValue">
+					<xf:fa icon="{$value}" />
+				<xf:else />
+					<xf:fa icon="fa-icons" class="cv6IconPicker-placeholderIcon" />
+				</xf:if>
+			</span>
+
+			<xf:if is="$sizeClass != 'mini'">
+				<div class="cv6IconPicker-displayWrap">
+					<input type="text"
+						class="input cv6IconPicker-display js-cv6IconPickerLabel js-cv6IconPickerToggle"
+						value="{$displayLabel}"
+						placeholder="{{ phrase('cv6_core_icon_picker_none')|for_attr }}"
+						readonly="readonly"
+						aria-expanded="false"
+						aria-controls="{$pickerId}-panel" />
+					<xf:if is="$optional">
+						<xf:button type="button"
+							class="button--plain cv6IconPicker-inlineClear js-cv6IconPickerClear{{ $hasValue ? '' : ' is-hidden' }}"
+							fa="fa-times"
+							title="{{ phrase('cv6_core_icon_picker_remove')|for_attr }}"
+							aria-label="{{ phrase('cv6_core_icon_picker_remove')|for_attr }}" />
+					</xf:if>
+				</div>
+			</xf:if>
+
+			<span class="inputGroup-text cv6IconPicker-btnAddon js-cv6IconPickerToggle">
+				<xf:if is="$sizeClass == 'mini'">
+					<xf:button type="button"
+						class="button--plain cv6IconPicker-toggleBtn cv6IconPicker-toggleBtn--mini js-cv6IconPickerToggleBtn"
+						fa="fa-caret-down"
+						title="{{ $hasValue ? phrase('cv6_core_icon_picker_change')|for_attr : phrase('cv6_core_icon_picker_choose')|for_attr }}"
+						aria-label="{{ $hasValue ? phrase('cv6_core_icon_picker_change')|for_attr : phrase('cv6_core_icon_picker_choose')|for_attr }}"
+						aria-expanded="false"
+						aria-controls="{$pickerId}-panel" />
+				<xf:else />
+					<xf:button type="button"
+						class="button--plain cv6IconPicker-toggleBtn js-cv6IconPickerToggleBtn"
+						fa="fa-icons"
+						aria-expanded="false"
+						aria-controls="{$pickerId}-panel">
+						<span class="js-cv6IconPickerToggleLabel">{{ $hasValue ? phrase('cv6_core_icon_picker_change') : phrase('cv6_core_icon_picker_choose') }}</span>
+					</xf:button>
+				</xf:if>
+			</span>
+		</div>
+
+		<div class="cv6IconPicker-panel js-cv6IconPickerPanel"
+			id="{$pickerId}-panel"
+			role="region"
+			aria-label="{{ phrase('cv6_core_icon_picker_choose')|for_attr }}"
+			aria-hidden="true">
+
+			<div class="cv6IconPicker-header">
+				<div class="cv6IconPicker-searchWrap">
+					<xf:fa icon="fa-search" class="cv6IconPicker-searchIcon" />
+					<input type="text"
+						role="searchbox"
+						inputmode="search"
+						class="input cv6IconPicker-searchInput js-cv6IconPickerSearch"
+						placeholder="{{ phrase('cv6_core_icon_picker_search_placeholder')|for_attr }}"
+						autocomplete="off"
+						maxlength="64"
+						aria-label="{{ phrase('cv6_core_icon_picker_search_placeholder')|for_attr }}" />
+					<xf:button type="button"
+						class="button--plain cv6IconPicker-searchClear js-cv6IconPickerSearchClear is-hidden"
+						fa="fa-times"
+						title="{{ phrase('cv6_core_icon_picker_search_clear')|for_attr }}"
+						aria-label="{{ phrase('cv6_core_icon_picker_search_clear')|for_attr }}" />
+				</div>
+				<xf:if is="$optional && $sizeClass == 'mini'">
+					<xf:button type="button"
+						class="button--link cv6IconPicker-removeBtn js-cv6IconPickerClear{{ $hasValue ? '' : ' is-disabled' }}"
+						fa="fa-trash-alt"
+						disabled="{{ $hasValue ? '' : 'disabled' }}">
+						{{ phrase('cv6_core_icon_picker_remove') }}
+					</xf:button>
+				</xf:if>
+			</div>
+
+			<xf:if is="$frontendProviders|count > 1">
+				<div class="cv6IconPicker-providers js-cv6IconPickerProviders" role="tablist" aria-label="{{ phrase('cv6_icon_provider')|for_attr }}">
+					<button type="button" class="cv6IconPicker-pill is-active js-cv6IconPickerProvider" data-provider="all" role="tab" aria-selected="true">
+						{{ phrase('cv6_core_icon_picker_all_sets') }}
+					</button>
+					<xf:foreach loop="$frontendProviders" key="$pId" value="$pObj">
+						<button type="button" class="cv6IconPicker-pill js-cv6IconPickerProvider" data-provider="{$pId}" role="tab" aria-selected="false">
+							<xf:if is="$pObj.getBrandIcon()">
+								<xf:fa icon="{$pObj.getBrandIcon()}" />
+							</xf:if>
+							<span>{$pObj.getTitle()}</span>
+						</button>
+					</xf:foreach>
+				</div>
+			</xf:if>
+
+			<div class="cv6IconPicker-categories js-cv6IconPickerCategories" role="tablist">
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory" data-category="recent" role="tab" aria-selected="false">
+					<xf:fa icon="fa-history" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_recent') }}</span>
+				</button>
+				<xf:if is="$presetsCsv">
+					<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'presets' ? ' is-active' : '' }}" data-category="presets" role="tab" aria-selected="{{ $initialCategory == 'presets' ? 'true' : 'false' }}">
+						<xf:fa icon="fa-magic" />
+						<span>{{ phrase('cv6_core_icon_picker_cat_suggested') }}</span>
+					</button>
+				</xf:if>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'popular' ? ' is-active' : '' }}" data-category="popular" role="tab" aria-selected="{{ $initialCategory == 'popular' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-star" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_popular') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'rpg' ? ' is-active' : '' }}" data-category="rpg" role="tab" aria-selected="{{ $initialCategory == 'rpg' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-dragon" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_rpg') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'docs' ? ' is-active' : '' }}" data-category="docs" role="tab" aria-selected="{{ $initialCategory == 'docs' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-folder-open" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_docs') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'people' ? ' is-active' : '' }}" data-category="people" role="tab" aria-selected="{{ $initialCategory == 'people' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-users" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_people') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'places' ? ' is-active' : '' }}" data-category="places" role="tab" aria-selected="{{ $initialCategory == 'places' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-compass" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_places') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'status' ? ' is-active' : '' }}" data-category="status" role="tab" aria-selected="{{ $initialCategory == 'status' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-flag" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_status') }}</span>
+				</button>
+			</div>
+
+			<div class="cv6IconPicker-body">
+				<div class="cv6IconPicker-status js-cv6IconPickerStatus is-hidden" aria-live="polite"></div>
+				<div class="cv6IconPicker-grid js-cv6IconPickerGrid" role="listbox" aria-label="{{ phrase('icon')|for_attr }}"></div>
+				<div class="cv6IconPicker-moreWrap js-cv6IconPickerMoreWrap is-hidden">
+					<xf:button type="button" class="button--link button--small js-cv6IconPickerMore">
+						{{ phrase('cv6_core_icon_picker_load_more') }}
+					</xf:button>
+				</div>
+			</div>
+
+			<div class="cv6IconPicker-footer">
+				<span class="cv6IconPicker-hoverInfo js-cv6IconPickerHoverInfo" aria-live="polite"></span>
+				<xf:button type="button"
+					class="button--link button--small cv6IconPicker-closeBtn js-cv6IconPickerClose">
+					{{ phrase('cv6_core_icon_picker_close') }}
+				</xf:button>
+			</div>
+		</div>
+	</div>
+</xf:macro>

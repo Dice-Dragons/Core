@@ -8,6 +8,11 @@
  * @noinspection PhpMultipleClassesDeclarationsInOneFile
  */
 
+namespace cv6\Core\XF\Admin\Controller
+{
+	class XFCP_AssetController extends \XF\Admin\Controller\AssetController {}
+}
+
 namespace cv6\Core\XF
 {
 	class XFCP_CssRenderer extends \XF\CssRenderer {}

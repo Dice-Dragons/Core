@@ -246,6 +246,30 @@ class Check extends AbstractOption
         return true;
     }
 
+    public static function verifyValidFrontendIconOptional(&$value, Option $option, $option_id)
+    {
+        if ($option->isInsert()) {
+            return true;
+        }
+
+        $value = trim((string) $value);
+        if ($value === '') {
+            return true;
+        }
+
+        /** @var \cv6\Core\Service\Icon\FrontendPicker $pickerService */
+        $pickerService = \XF::app()->service(\cv6\Core\Service\Icon\FrontendPicker::class);
+        $validated = $pickerService->validateIcon($value, false, false);
+
+        if ($validated === null) {
+            $option->error(\XF::phrase('cv6_core_icon_picker_invalid_frontend_icon'), $option->option_id);
+            return false;
+        }
+
+        $value = $validated;
+        return true;
+    }
+
     public static function verifyValidIcon(&$value, Option $option, $option_id, $mandatory = false)
     {
         if ($mandatory)

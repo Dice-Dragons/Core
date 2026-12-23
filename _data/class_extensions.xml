@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class_extensions>
+  <extension from_class="XF\Admin\Controller\AssetController" to_class="cv6\Core\XF\Admin\Controller\AssetController" execute_order="5" active="1"/>
   <extension from_class="XF\CssRenderer" to_class="cv6\Core\XF\CssRenderer" execute_order="10" active="1"/>
   <extension from_class="XF\Data\Editor" to_class="cv6\Core\XF\Data\Editor" execute_order="10" active="1"/>
   <extension from_class="XF\IconRenderer" to_class="cv6\Core\XF\IconRenderer" execute_order="10" active="1"/>

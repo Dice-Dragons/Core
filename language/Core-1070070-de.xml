@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language title="Deutsch (dev)" date_format="M j, Y" date_short_format="M 'y" date_short_recent_format="M j" time_format="g:i A" currency_format="{symbol}{value}" week_start="0" decimal_point="." thousands_separator="," label_separator=":" comma_separator=", " ellipsis="..." parenthesis_open="(" parenthesis_close=")" language_code="de-DE" text_direction="LTR" user_selectable="1" addon_id="cv6/Core" base_version_id="1070070" export_version="2">
+  <phrase title="cron_entry.cv6CoreAssetCleanup" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[[DD] Core: Verwaiste temporäre Assets aufräumen]]></phrase>
+  <phrase title="cv6_core_asset_svg_not_allowed" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[SVG-Dateien sind für diesen Asset-Typ nicht erlaubt.]]></phrase>
+  <phrase title="cv6_core_asset_webp_always" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Rasterbilder (PNG/JPG) immer nach WebP konvertieren]]></phrase>
+  <phrase title="cv6_core_asset_webp_follow_xf" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[XenForo-Einstellung zur Bildoptimierung übernehmen]]></phrase>
+  <phrase title="cv6_core_asset_webp_never" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Original-Bildformat beibehalten]]></phrase>
+  <phrase title="cv6_core_gemini_api_key_placeholder" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Gemini API-Schlüssel eingeben (AIza...)]]></phrase>
+  <phrase title="cv6_core_gemini_config_override" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[In src/config.php ist derzeit ein API-Schlüssel ($config['cv6']['GeminiApiKey']) gesetzt und hat Vorrang vor dem gespeicherten Optionswert.]]></phrase>
+  <phrase title="cv6_core_gemini_invalid_model" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Bitte wähle oder gib eine gültige Gemini-Modell-ID ein.]]></phrase>
+  <phrase title="cv6_core_gemini_test_button" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Verbindung testen]]></phrase>
+  <phrase title="cv6_core_gemini_test_failed" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Verbindung fehlgeschlagen (HTTP {status}): {error}]]></phrase>
+  <phrase title="cv6_core_gemini_test_invalid_response" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Unerwartete Antwort von der Gemini-API erhalten.]]></phrase>
+  <phrase title="cv6_core_gemini_test_missing_key" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Kein Gemini API-Schlüssel konfiguriert. Gib oben einen Schlüssel ein oder definiere $config['cv6']['GeminiApiKey'] in src/config.php.]]></phrase>
+  <phrase title="cv6_core_gemini_test_network_error" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Anfrage vor Erhalt einer gültigen Antwort fehlgeschlagen: {error}]]></phrase>
+  <phrase title="cv6_core_gemini_test_reply_label" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Antwort:]]></phrase>
+  <phrase title="cv6_core_gemini_test_status_configured_config" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Quelle: src/config.php]]></phrase>
+  <phrase title="cv6_core_gemini_test_status_configured_option" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Quelle: ACP-Option]]></phrase>
+  <phrase title="cv6_core_gemini_test_status_missing" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Kein Schlüssel]]></phrase>
+  <phrase title="cv6_core_gemini_test_success" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Verbindung erfolgreich (Modell: {model}, API: {version}, {latency} ms).]]></phrase>
+  <phrase title="cv6_core_gemini_test_testing" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Verbindung wird getestet...]]></phrase>
+  <phrase title="cv6_core_icon_picker_all_sets" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Alle Sets]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_docs" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Dokumente & UI]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_people" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Personen & Soziales]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_places" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Orte & Natur]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_popular" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Beliebt]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_recent" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Zuletzt genutzt]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_rpg" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Fantasy & RPG]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_status" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Symbole & Status]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_suggested" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Vorschläge]]></phrase>
+  <phrase title="cv6_core_icon_picker_change" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Icon ändern]]></phrase>
+  <phrase title="cv6_core_icon_picker_choose" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Icon wählen]]></phrase>
+  <phrase title="cv6_core_icon_picker_close" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Schließen]]></phrase>
+  <phrase title="cv6_core_icon_picker_invalid_frontend_icon" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Bitte wähle ein gültiges Icon aus den verfügbaren Icon-Sets aus.]]></phrase>
+  <phrase title="cv6_core_icon_picker_load_more" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Weitere Icons laden]]></phrase>
+  <phrase title="cv6_core_icon_picker_loading" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Icons werden geladen...]]></phrase>
+  <phrase title="cv6_core_icon_picker_no_recent" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Ausgewählte Icons erscheinen hier für den schnellen Zugriff.]]></phrase>
+  <phrase title="cv6_core_icon_picker_no_results" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Keine passenden Icons gefunden. Versuche einen anderen englischen Suchbegriff oder wähle eine Kategorie.]]></phrase>
+  <phrase title="cv6_core_icon_picker_none" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Kein Icon gewählt]]></phrase>
+  <phrase title="cv6_core_icon_picker_remove" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Entfernen]]></phrase>
+  <phrase title="cv6_core_icon_picker_search_clear" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Suche leeren]]></phrase>
+  <phrase title="cv6_core_icon_picker_search_placeholder" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Icons suchen (Englisch, z. B. dragon, folder)...]]></phrase>
+  <phrase title="option.cv6AssetWebpMode" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Asset-WebP-Konvertierung]]></phrase>
+  <phrase title="option.cv6AssetWebpQuality" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Asset-WebP-Qualität]]></phrase>
+  <phrase title="option.cv6FrontendIconProviders" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Erlaubte Icon-Provider im Frontend]]></phrase>
+  <phrase title="option.cv6FrontendIconSample" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Beispiel Frontend Icon-Picker]]></phrase>
+  <phrase title="option.cv6GeminiApiKey" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Gemini API-Schlüssel]]></phrase>
+  <phrase title="option.cv6GeminiApiVersion" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Gemini API-Version]]></phrase>
+  <phrase title="option.cv6GeminiConnectorTest" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Verbindungstest]]></phrase>
+  <phrase title="option.cv6GeminiDefaultModel" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Standard-Gemini-Modell]]></phrase>
+  <phrase title="option_explain.cv6AssetWebpMode" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Steuert, ob Rasterbilder (PNG/JPG), die über cv6/Core-Asset-Typen hochgeladen werden, nach WebP konvertiert werden. SVG-, GIF- und WebP-Dateien bleiben unverändert. Einzelne Asset-Typen können diese Einstellung überschreiben.]]></phrase>
+  <phrase title="option_explain.cv6AssetWebpQuality" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Kompressionsqualität (1–100) für WebP-Bilder, die bei cv6/Core-Asset-Uploads konvertiert werden. Einzelne Asset-Typen können diese Einstellung überschreiben.]]></phrase>
+  <phrase title="option_explain.cv6FrontendIconProviders" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Wähle aus, welche Icon-Provider im öffentlichen Frontend-Icon-Picker verfügbar sind. Standardmäßig werden die aktiven Provider aus der Haupt-Icon-Provider-Option übernommen.]]></phrase>
+  <phrase title="option_explain.cv6FrontendIconSample" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Interaktive Debug-Vorschau des öffentlichen Frontend-Icon-Picker-Makros direkt im AdminCP.]]></phrase>
+  <phrase title="option_explain.cv6GeminiApiKey" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Gemeinsamer Google Gemini API-Schlüssel für alle cv6-Add-ons. Kann auch in <code>src/config.php</code> über <code>$config['cv6']['GeminiApiKey']</code> überschrieben werden.<br />
+<strong>So erhältst du einen Schlüssel:</strong> Öffne <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio (API keys)</a>, melde dich mit deinem Google-Konto an, klicke auf <em>Create API key</em> und füge den erzeugten Schlüssel hier ein.]]></phrase>
+  <phrase title="option_explain.cv6GeminiApiVersion" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Standard-REST-API-Version für gemeinsame Interactions-API-Anfragen.]]></phrase>
+  <phrase title="option_explain.cv6GeminiConnectorTest" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Testet die aktuell eingegebenen (oder gespeicherten) Zugangsdaten, die API-Version und das Standard-Modell mit einer minimalen Anfrage.]]></phrase>
+  <phrase title="option_explain.cv6GeminiDefaultModel" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Standard-Modell-ID für cv6-Add-ons, sofern kein Add-on-spezifisches Modell überschrieben wurde.]]></phrase>
+  <phrase title="option_group.cv6Gemini" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[[DD] Gemini API]]></phrase>
+  <phrase title="option_group_description.cv6Gemini" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Gemeinsame Google Gemini API-Zugangsdaten, Standard-Modell und Verbindungstest für cv6-Add-ons.]]></phrase>
+  <phrase title="permission.cv6Ai_useAi" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[Kann KI-Funktionen nutzen]]></phrase>
+  <phrase title="permission_interface.cv6AiPermissions" addon_id="cv6/Core" version_id="1070070" version_string="1.7.0"><![CDATA[[DD] KI-Berechtigungen]]></phrase>
+</language>

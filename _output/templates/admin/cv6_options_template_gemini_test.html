@@ -1,0 +1,32 @@
+<xf:css src="cv6_core.less" />
+<xf:js src="cv6/core/gemini-test.js" min="1" addon="cv6/Core" />
+
+<xf:formrow rowtype="input"
+    rowclass="{$rowClass}"
+    label="{$option.title}"
+    hint="{$hintHtml}"
+    explain="{$explainHtml}"
+    html="{$listedHtml}">
+    <div class="cv6-gemini-test">
+        <div class="cv6-gemini-test-actions">
+            <xf:button type="button"
+                fa="fa-plug"
+                data-xf-click="cv6-gemini-test"
+                data-url="{{ link('cv6-gemini/test') }}"
+                data-result=".js-cv6GeminiTestResult"
+                data-testing-text="{{ phrase('cv6_core_gemini_test_testing')|for_attr }}"
+                data-reply-label="{{ phrase('cv6_core_gemini_test_reply_label')|for_attr }}"
+                data-error-text="{{ phrase('cv6_core_gemini_test_invalid_response')|for_attr }}">
+                {{ phrase('cv6_core_gemini_test_button') }}
+            </xf:button>
+            <xf:if is="$configSource === 'config'">
+                <span class="label label--subtle label--smallest">{{ phrase('cv6_core_gemini_test_status_configured_config') }}</span>
+            <xf:elseif is="$configSource === 'option'" />
+                <span class="label label--subtle label--smallest">{{ phrase('cv6_core_gemini_test_status_configured_option') }}</span>
+            <xf:else />
+                <span class="label label--orange label--smallest">{{ phrase('cv6_core_gemini_test_status_missing') }}</span>
+            </xf:if>
+        </div>
+        <div class="cv6-gemini-test-result js-cv6GeminiTestResult is-hidden" role="status" aria-live="polite"></div>
+    </div>
+</xf:formrow>

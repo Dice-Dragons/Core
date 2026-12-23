@@ -1,0 +1,1 @@
+Compression quality (1-100) for WebP images converted by cv6/Core asset uploads. Individual asset types can override this setting.

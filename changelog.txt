@@ -1,3 +1,11 @@
+1.7.0
+ - Added visual-first Frontend Icon Picker (public:cv6_icon_picker::row / ::input, full/compact/mini sizes, XF.Animate, cv6FrontendIconProviders, FrontendPicker service)
+ - Added shared Google Gemini API integration (cv6Gemini option group, Service\Gemini\Client, live ACP connector test) and nested $config['cv6'] Helper\Config
+ - Added central AI permission group cv6AiPermissions and master permission cv6Ai:useAi (Admins default allow via Setup.php & SetupTrait::applyAdminDefaultPermission)
+ - Added centralized Asset Management (cv6_asset_types event, Service\Asset\Manager with WebP/resize/dimensions/two-stage/dynamic types, AssetController extension, cv6CoreAssetCleanup cron)
+ - Fixed LESS icon variable resolution for hyphenated icon names in XF\CssRenderer
+ - Fixed FontAwesomeProvider::render() style prefix duplication and ACP icon autocomplete re-open bug
+
 1.6.4
  - Added editor icon template function and client-side Froala SVG integration for custom icon providers
  - Fixed non-FontAwesome icon display in BB Code Button Manager by restoring uncorrupted icon names in XF\Data\Editor

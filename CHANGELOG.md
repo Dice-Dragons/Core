@@ -2,6 +2,21 @@
 
 All notable changes to this add-on will be documented in this file.
 
+## [1.7.0] - 2026-12-23
+
+### Added
+- **Frontend Icon Picker (`public:cv6_icon_picker`)**: Added a visual-first public frontend icon picker (`cv6_icon_picker::row` and `cv6_icon_picker::input`) designed for non-technical users with `full`, `compact`, and `mini` size variants, curated language-agnostic categories, recent icons via `localStorage`, add-on preset suggestions, inline hover-clear, floating popover on pages with automatic inline flow inside XF modals, smooth `XF.Animate` transitions, and strict server-side validation (`cv6\Core\Service\Icon\FrontendPicker`).
+- **Frontend Icon Provider & Debug Options**: Added `cv6FrontendIconProviders` (inheriting `cv6AllowedIconProviders` by default), ACP debug preview option `cv6FrontendIconSample`, templater helpers `cv6_frontend_icon_providers()` and `cv6_icon_label()`, and extensible code event `cv6_icon_search_query`.
+- **Shared Google Gemini API Subsystem**: Added `[DD] Gemini API` (`cv6Gemini`) option group with API key override detection, default model/version options, live ACP connector test (`admin:cv6-gemini/test`, `cv6/core/gemini-test.js`), and reusable REST client `cv6\Core\Service\Gemini\Client` (Interactions API).
+- **Central Config Helper (`cv6\Core\Helper\Config`)**: Added nested `$config['cv6'][...]` accessor (e.g. `$config['cv6']['GeminiApiKey']`) for clean `src/config.php` overrides across cv6 add-ons.
+- **Central AI Permissions**: Added permission interface group `cv6AiPermissions` and master flag permission `cv6Ai:useAi` (defaulting to Administrators = Allow via `Setup.php` and `SetupTrait::applyAdminDefaultPermission()`).
+- **Central Asset Management (`cv6_asset_types` & `cv6\Core\Service\Asset\Manager`)**: Added centralized, collision-free asset upload handling via `XF\Admin\Controller\AssetController` supporting static and dynamic pattern-based types, ACP-aware WebP conversion (`cv6AssetWebpMode`, `cv6AssetWebpQuality`), optional downscale resize, raster & SVG dimension detection (`width`/`height`), two-stage `tmp_*` finalization (`finalizeAsset()`, `finalizeAssetWithMeta()`, `deleteAsset()`), and conservative daily cron cleanup (`cv6CoreAssetCleanup`).
+
+### Fixed
+- **LESS Icon Variables with Hyphens**: Fixed `cv6\Core\XF\CssRenderer::processIconVariables()` so hyphenated icon names (e.g. `@gi-var-dragon-head`, `@lu-var-chevron-down`) resolve cleanly against registered provider styles instead of falling back to the missing-icon placeholder.
+- **FontAwesome Style Prefix Duplication**: Fixed `FontAwesomeProvider::render()` and `FrontendPicker` to split leading style tokens (`fas`, `far`, `fal`, `fad`, `fab`) cleanly without double-prefixing `fa-`.
+- **ACP Icon Autocomplete Re-Open**: Fixed `cv6/core/icon.js` so selecting an icon from the autocomplete dropdown closes the menu reliably without triggering a follow-up search.
+
 ## [1.6.4] - 2026-11-15
 
 ### Added

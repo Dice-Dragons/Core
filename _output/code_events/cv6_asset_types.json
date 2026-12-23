@@ -1,0 +1,5 @@
+{
+    "description": "Allows add-ons to register static or dynamic asset upload types (permissions, WebP, resize, two-stage temp lifecycle) handled centrally by cv6/Core.",
+    "arguments": [],
+    "hint_description": null
+}

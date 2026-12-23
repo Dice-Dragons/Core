@@ -1,0 +1,1 @@
+Select which icon providers are available in the public frontend icon picker. By default, active providers from the main icon provider option are inherited.

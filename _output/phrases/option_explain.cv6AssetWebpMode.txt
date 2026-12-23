@@ -1,0 +1,1 @@
+Controls whether raster images (PNG/JPG) uploaded via cv6/Core asset types are converted to WebP. SVG, GIF, and WebP files are preserved. Individual asset types can override this setting.

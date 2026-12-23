@@ -1,0 +1,10 @@
+<xf:macro id="public:cv6_icon_picker::row"
+	arg-name="{$inputName}"
+	arg-value="{{ $option.option_value !== null ? $option.option_value : $option.default_value }}"
+	arg-label="{$option.title}"
+	arg-hint="{$hintHtml}"
+	arg-explain="{$explainHtml}"
+	arg-rowclass="{$rowClass}"
+	arg-optional="{{ true }}"
+/>
+<input type="hidden" name="options_listed[]" value="{$option.option_id}" />

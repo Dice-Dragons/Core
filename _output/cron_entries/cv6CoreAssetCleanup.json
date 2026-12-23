@@ -1,0 +1,17 @@
+{
+    "cron_class": "cv6\\Core\\Cron\\AssetCleanup",
+    "cron_method": "runDaily",
+    "run_rules": {
+        "minutes": [
+            30
+        ],
+        "hours": [
+            3
+        ],
+        "day_type": "dom",
+        "dom": [
+            -1
+        ]
+    },
+    "active": true
+}

@@ -1,0 +1,1 @@
+Connection successful (model: {model}, API: {version}, {latency} ms).

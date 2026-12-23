@@ -305,3 +305,53 @@ ul.listColumns.cv6-listColumns {
 		}
 	}
 }
+
+.cv6-gemini-test {
+	display: flex;
+	flex-direction: column;
+	gap: @xf-paddingMedium;
+}
+
+.cv6-gemini-test-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: @xf-paddingMedium;
+}
+
+.cv6-gemini-test-result {
+	padding: @xf-paddingMedium;
+	border: 1px solid @xf-borderColor;
+	border-radius: @xf-borderRadiusMedium;
+	background: @xf-contentAltBg;
+	color: @xf-textColor;
+
+	&.is-hidden {
+		display: none;
+	}
+
+	&.is-loading {
+		color: @xf-textColorMuted;
+	}
+
+	&.is-success {
+		border-color: @xf-textColorAccentContent;
+		background: @xf-contentHighlightBg;
+		color: @xf-textColor;
+	}
+
+	&.is-error {
+		border-color: @xf-errorColor;
+		color: @xf-errorColor;
+	}
+}
+
+.cv6-gemini-test-reply {
+	margin-top: @xf-paddingSmall;
+	color: @xf-textColorMuted;
+	font-size: @xf-fontSizeSmall;
+
+	code {
+		color: @xf-textColor;
+	}
+}

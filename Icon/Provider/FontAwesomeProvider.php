@@ -44,8 +44,31 @@ class FontAwesomeProvider extends AbstractIconProvider
 
     public function render(string $name, ?string $style = null, array $options = []): string
     {
-        $fullName = str_starts_with($name, 'fa-') ? $name : 'fa-' . $name;
-        $classes = trim(($style ? $style . ' ' : '') . $fullName);
+        $tokens = preg_split('/\s+/', trim($name)) ?: [];
+        $validStyles = ['fas', 'far', 'fal', 'fad', 'fab', 'fa'];
+        $detectedStyle = $style;
+        $iconTokens = [];
+
+        foreach ($tokens as $token) {
+            if ($token === '') {
+                continue;
+            }
+            $lower = strtolower($token);
+            if (in_array($lower, $validStyles, true)) {
+                if ($detectedStyle === null || $detectedStyle === '') {
+                    $detectedStyle = $lower;
+                }
+                continue;
+            }
+            $iconTokens[] = $token;
+        }
+
+        $iconPart = implode(' ', $iconTokens);
+        if ($iconPart !== '' && !str_starts_with(strtolower($iconPart), 'fa-')) {
+            $iconPart = 'fa-' . $iconPart;
+        }
+
+        $classes = trim(($detectedStyle ? $detectedStyle . ' ' : '') . $iconPart);
 
         try {
             $iconRenderer = \XF::app()->iconRenderer();

@@ -1,0 +1,1 @@
+Default REST API version for shared Interactions API requests.

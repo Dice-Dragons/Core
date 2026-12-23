@@ -1,0 +1,16 @@
+<xf:formrow rowtype="input"
+    rowclass="{$rowClass}"
+    label="{$option.title}"
+    hint="{$hintHtml}"
+    explain="{$explainHtml}"
+    html="{$listedHtml}">
+    <xf:passwordbox name="{$inputName}"
+        value="{$option.option_value}"
+        autocomplete="new-password"
+        placeholder="{{ phrase('cv6_core_gemini_api_key_placeholder')|for_attr }}" />
+    <xf:if is="$hasConfigOverride">
+        <div class="formRow-explain">
+            <xf:fa icon="fa-info-circle" /> {{ phrase('cv6_core_gemini_config_override') }}
+        </div>
+    </xf:if>
+</xf:formrow>

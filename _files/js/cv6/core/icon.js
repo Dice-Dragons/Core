@@ -755,6 +755,8 @@
         timer: null,
         selectedIndex: -1,
         results: [],
+        isSelecting: false,
+        requestId: 0,
 
         init: function() {
             this.input = this.target;
@@ -820,23 +822,35 @@
         },
 
         onInput: function() {
+            if (this.isSelecting) {
+                return;
+            }
             clearTimeout(this.timer);
             this.timer = setTimeout(this.search.bind(this), 200);
         },
 
         search: function() {
+            if (this.isSelecting) {
+                return;
+            }
             var active = this.getActiveQuery();
             if (!active) {
                 this.hideMenu();
                 return;
             }
 
+            var reqId = ++this.requestId;
             var query = active.word;
             var provider = this.getProvider();
             var script = (typeof XF.getApp === 'function' && XF.getApp() === 'admin') ? 'admin.php' : 'index.php';
             var url = this.options.acUrl || XF.canonicalizeUrl(script + '?cv6-core/auto-complete');
 
-            XF.ajax('GET', url, { q: query, provider: provider }, this.handleResults.bind(this), { skipDefault: true });
+            XF.ajax('GET', url, { q: query, provider: provider }, (data, status, xhr) => {
+                if (reqId !== this.requestId || this.isSelecting) {
+                    return;
+                }
+                this.handleResults(data, status, xhr);
+            }, { skipDefault: true });
         },
 
         handleResults: function(data, status, xhr) {
@@ -1033,10 +1047,17 @@
 
                 words[targetIdx] = selectedIcon;
 
-                this.input.value = words.join(' ').trim();
-                this.input.dispatchEvent(new Event('input', { bubbles: true }));
-                this.input.dispatchEvent(new Event('change', { bubbles: true }));
-                this.input.dispatchEvent(new Event('blur', { bubbles: true }));
+                this.isSelecting = true;
+                clearTimeout(this.timer);
+                this.requestId++;
+                try {
+                    this.input.value = words.join(' ').trim();
+                    this.input.dispatchEvent(new Event('input', { bubbles: true }));
+                    this.input.dispatchEvent(new Event('change', { bubbles: true }));
+                    this.input.dispatchEvent(new Event('blur', { bubbles: true }));
+                } finally {
+                    this.isSelecting = false;
+                }
             }
             this.hideMenu();
         },
@@ -1048,6 +1069,7 @@
         },
 
         hideMenu: function() {
+            clearTimeout(this.timer);
             if (this.menu) {
                 this.menu.classList.remove('is-active');
                 this.menu.style.display = 'none';

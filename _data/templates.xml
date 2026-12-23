@@ -135,7 +135,7 @@
     </xf:if>
 
 </xf:macro>]]></template>
-  <template type="admin" title="cv6_core.less" version_id="1050270" version_string="1.5.2"><![CDATA[.cv6-iconpreview {
+  <template type="admin" title="cv6_core.less" version_id="1060470" version_string="1.6.4"><![CDATA[.cv6-iconpreview {
 	width: 30px !important;
 	height: 30px !important;
 	font-size: 20px !important;
@@ -440,6 +440,56 @@ ul.listColumns.cv6-listColumns {
 			background: @xf-contentHighlightBg;
 			color: @xf-textColorFeature;
 		}
+	}
+}
+
+.cv6-gemini-test {
+	display: flex;
+	flex-direction: column;
+	gap: @xf-paddingMedium;
+}
+
+.cv6-gemini-test-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: @xf-paddingMedium;
+}
+
+.cv6-gemini-test-result {
+	padding: @xf-paddingMedium;
+	border: 1px solid @xf-borderColor;
+	border-radius: @xf-borderRadiusMedium;
+	background: @xf-contentAltBg;
+	color: @xf-textColor;
+
+	&.is-hidden {
+		display: none;
+	}
+
+	&.is-loading {
+		color: @xf-textColorMuted;
+	}
+
+	&.is-success {
+		border-color: @xf-textColorAccentContent;
+		background: @xf-contentHighlightBg;
+		color: @xf-textColor;
+	}
+
+	&.is-error {
+		border-color: @xf-errorColor;
+		color: @xf-errorColor;
+	}
+}
+
+.cv6-gemini-test-reply {
+	margin-top: @xf-paddingSmall;
+	color: @xf-textColorMuted;
+	font-size: @xf-fontSizeSmall;
+
+	code {
+		color: @xf-textColor;
 	}
 }]]></template>
   <template type="admin" title="cv6_core_icon_migrate" version_id="1050270" version_string="1.5.2"><![CDATA[<xf:css src="cv6_core.less" />
@@ -1068,6 +1118,67 @@ ul.listColumns.cv6-listColumns {
     arg-default="{$option.default_value}"
 />
 <input type="hidden" name="options_listed[]" value="{$option.option_id}">]]></template>
+  <template type="admin" title="cv6_options_template_frontend_icon" version_id="1060470" version_string="1.6.4"><![CDATA[<xf:macro id="public:cv6_icon_picker::row"
+	arg-name="{$inputName}"
+	arg-value="{{ $option.option_value !== null ? $option.option_value : $option.default_value }}"
+	arg-label="{$option.title}"
+	arg-hint="{$hintHtml}"
+	arg-explain="{$explainHtml}"
+	arg-rowclass="{$rowClass}"
+	arg-optional="{{ true }}"
+/>
+<input type="hidden" name="options_listed[]" value="{$option.option_id}" />
+]]></template>
+  <template type="admin" title="cv6_options_template_gemini_key" version_id="1060470" version_string="1.6.4"><![CDATA[<xf:formrow rowtype="input"
+    rowclass="{$rowClass}"
+    label="{$option.title}"
+    hint="{$hintHtml}"
+    explain="{$explainHtml}"
+    html="{$listedHtml}">
+    <xf:passwordbox name="{$inputName}"
+        value="{$option.option_value}"
+        autocomplete="new-password"
+        placeholder="{{ phrase('cv6_core_gemini_api_key_placeholder')|for_attr }}" />
+    <xf:if is="$hasConfigOverride">
+        <div class="formRow-explain">
+            <xf:fa icon="fa-info-circle" /> {{ phrase('cv6_core_gemini_config_override') }}
+        </div>
+    </xf:if>
+</xf:formrow>
+]]></template>
+  <template type="admin" title="cv6_options_template_gemini_test" version_id="1060470" version_string="1.6.4"><![CDATA[<xf:css src="cv6_core.less" />
+<xf:js src="cv6/core/gemini-test.js" min="1" addon="cv6/Core" />
+
+<xf:formrow rowtype="input"
+    rowclass="{$rowClass}"
+    label="{$option.title}"
+    hint="{$hintHtml}"
+    explain="{$explainHtml}"
+    html="{$listedHtml}">
+    <div class="cv6-gemini-test">
+        <div class="cv6-gemini-test-actions">
+            <xf:button type="button"
+                fa="fa-plug"
+                data-xf-click="cv6-gemini-test"
+                data-url="{{ link('cv6-gemini/test') }}"
+                data-result=".js-cv6GeminiTestResult"
+                data-testing-text="{{ phrase('cv6_core_gemini_test_testing')|for_attr }}"
+                data-reply-label="{{ phrase('cv6_core_gemini_test_reply_label')|for_attr }}"
+                data-error-text="{{ phrase('cv6_core_gemini_test_invalid_response')|for_attr }}">
+                {{ phrase('cv6_core_gemini_test_button') }}
+            </xf:button>
+            <xf:if is="$configSource === 'config'">
+                <span class="label label--subtle label--smallest">{{ phrase('cv6_core_gemini_test_status_configured_config') }}</span>
+            <xf:elseif is="$configSource === 'option'" />
+                <span class="label label--subtle label--smallest">{{ phrase('cv6_core_gemini_test_status_configured_option') }}</span>
+            <xf:else />
+                <span class="label label--orange label--smallest">{{ phrase('cv6_core_gemini_test_status_missing') }}</span>
+            </xf:if>
+        </div>
+        <div class="cv6-gemini-test-result js-cv6GeminiTestResult is-hidden" role="status" aria-live="polite"></div>
+    </div>
+</xf:formrow>
+]]></template>
   <template type="admin" title="cv6_options_template_icon" version_id="1030370" version_string="1.3.3"><![CDATA[<xf:macro id="cv6_fa_icon::cv6_inputIcon" 
     arg-target="optionIcon-{$option.option_id}" 
     arg-name="{$inputName}" 
@@ -1231,6 +1342,681 @@ ul.listColumns.cv6-listColumns {
 {
     opacity: (@xf-cv6DefaultOpacity / 100);
 }]]></template>
+  <template type="public" title="cv6_icon_picker" version_id="1060470" version_string="1.6.4"><![CDATA[<xf:macro id="row"
+	arg-name="!"
+	arg-value=""
+	arg-label="{{ phrase('icon') }}"
+	arg-hint=""
+	arg-explain=""
+	arg-rowclass=""
+	arg-optional="{{ true }}"
+	arg-providers="{{ [] }}"
+	arg-presets="{{ [] }}"
+	arg-defaultcategory=""
+	arg-size="full"
+	arg-id=""
+>
+	<xf:formrow label="{$label}" hint="{$hint}" explain="{$explain}" rowclass="{$rowclass}">
+		<xf:macro id="input"
+			arg-name="{$name}"
+			arg-value="{$value}"
+			arg-optional="{$optional}"
+			arg-providers="{$providers}"
+			arg-presets="{$presets}"
+			arg-defaultcategory="{$defaultcategory}"
+			arg-size="{$size}"
+			arg-id="{$id}" />
+	</xf:formrow>
+</xf:macro>
+
+<xf:macro id="input"
+	arg-name="!"
+	arg-value=""
+	arg-optional="{{ true }}"
+	arg-providers="{{ [] }}"
+	arg-presets="{{ [] }}"
+	arg-defaultcategory=""
+	arg-size="full"
+	arg-id=""
+>
+	<xf:css src="public:cv6_icon_picker.less" />
+	<xf:js src="cv6/core/icon-picker.js" min="1" addon="cv6/Core" />
+
+	<xf:set var="$pickerId" value="{{ $id ?: unique_id('cv6IconPicker') }}" />
+	<xf:set var="$sizeClass" value="{{ in_array($size, ['full', 'compact', 'mini']) ? $size : 'full' }}" />
+	<xf:set var="$frontendProviders" value="{{ cv6_frontend_icon_providers($providers) }}" />
+	<xf:set var="$hasValue" value="{{ $value !== '' && $value !== null }}" />
+	<xf:set var="$displayLabel" value="{{ $hasValue ? cv6_icon_label($value) : '' }}" />
+	<xf:set var="$presetsCsv" value="{{ is_array($presets) ? $presets|join(',') : $presets }}" />
+	<xf:set var="$providersCsv" value="{{ is_array($providers) ? $providers|join(',') : $providers }}" />
+	<xf:set var="$initialCategory" value="{{ $defaultcategory ?: ($presetsCsv ? 'presets' : 'popular') }}" />
+
+	<div class="cv6IconPicker cv6IconPicker--{$sizeClass}{{ $hasValue ? ' has-value' : '' }}"
+		id="{$pickerId}"
+		data-xf-init="cv6-icon-picker"
+		data-size="{$sizeClass}"
+		data-browse-url="{{ link('cv6-core/picker-browse') }}"
+		data-restrict-providers="{$providersCsv}"
+		data-presets="{$presetsCsv}"
+		data-default-category="{$initialCategory}"
+		data-optional="{{ $optional ? '1' : '0' }}"
+		data-phrase-choose="{{ phrase('cv6_core_icon_picker_choose')|for_attr }}"
+		data-phrase-change="{{ phrase('cv6_core_icon_picker_change')|for_attr }}"
+		data-phrase-none="{{ phrase('cv6_core_icon_picker_none')|for_attr }}"
+		data-phrase-no-results="{{ phrase('cv6_core_icon_picker_no_results')|for_attr }}"
+		data-phrase-no-recent="{{ phrase('cv6_core_icon_picker_no_recent')|for_attr }}"
+		data-phrase-loading="{{ phrase('cv6_core_icon_picker_loading')|for_attr }}"
+		data-phrase-load-more="{{ phrase('cv6_core_icon_picker_load_more')|for_attr }}"
+	>
+		<input type="hidden" name="{$name}" value="{$value}" class="js-cv6IconPickerValue" />
+
+		<div class="inputGroup inputGroup--joined cv6IconPicker-trigger">
+			<span class="inputGroup-text cv6IconPicker-preview js-cv6IconPickerPreview js-cv6IconPickerToggle"
+				title="{{ $hasValue ? $displayLabel : phrase('cv6_core_icon_picker_none')|for_attr }}"
+				aria-hidden="true">
+				<xf:if is="$hasValue">
+					<xf:fa icon="{$value}" />
+				<xf:else />
+					<xf:fa icon="fa-icons" class="cv6IconPicker-placeholderIcon" />
+				</xf:if>
+			</span>
+
+			<xf:if is="$sizeClass != 'mini'">
+				<div class="cv6IconPicker-displayWrap">
+					<input type="text"
+						class="input cv6IconPicker-display js-cv6IconPickerLabel js-cv6IconPickerToggle"
+						value="{$displayLabel}"
+						placeholder="{{ phrase('cv6_core_icon_picker_none')|for_attr }}"
+						readonly="readonly"
+						aria-expanded="false"
+						aria-controls="{$pickerId}-panel" />
+					<xf:if is="$optional">
+						<xf:button type="button"
+							class="button--plain cv6IconPicker-inlineClear js-cv6IconPickerClear{{ $hasValue ? '' : ' is-hidden' }}"
+							fa="fa-times"
+							title="{{ phrase('cv6_core_icon_picker_remove')|for_attr }}"
+							aria-label="{{ phrase('cv6_core_icon_picker_remove')|for_attr }}" />
+					</xf:if>
+				</div>
+			</xf:if>
+
+			<span class="inputGroup-text cv6IconPicker-btnAddon js-cv6IconPickerToggle">
+				<xf:if is="$sizeClass == 'mini'">
+					<xf:button type="button"
+						class="button--plain cv6IconPicker-toggleBtn cv6IconPicker-toggleBtn--mini js-cv6IconPickerToggleBtn"
+						fa="fa-caret-down"
+						title="{{ $hasValue ? phrase('cv6_core_icon_picker_change')|for_attr : phrase('cv6_core_icon_picker_choose')|for_attr }}"
+						aria-label="{{ $hasValue ? phrase('cv6_core_icon_picker_change')|for_attr : phrase('cv6_core_icon_picker_choose')|for_attr }}"
+						aria-expanded="false"
+						aria-controls="{$pickerId}-panel" />
+				<xf:else />
+					<xf:button type="button"
+						class="button--plain cv6IconPicker-toggleBtn js-cv6IconPickerToggleBtn"
+						fa="fa-icons"
+						aria-expanded="false"
+						aria-controls="{$pickerId}-panel">
+						<span class="js-cv6IconPickerToggleLabel">{{ $hasValue ? phrase('cv6_core_icon_picker_change') : phrase('cv6_core_icon_picker_choose') }}</span>
+					</xf:button>
+				</xf:if>
+			</span>
+		</div>
+
+		<div class="cv6IconPicker-panel js-cv6IconPickerPanel"
+			id="{$pickerId}-panel"
+			role="region"
+			aria-label="{{ phrase('cv6_core_icon_picker_choose')|for_attr }}"
+			aria-hidden="true">
+
+			<div class="cv6IconPicker-header">
+				<div class="cv6IconPicker-searchWrap">
+					<xf:fa icon="fa-search" class="cv6IconPicker-searchIcon" />
+					<input type="text"
+						role="searchbox"
+						inputmode="search"
+						class="input cv6IconPicker-searchInput js-cv6IconPickerSearch"
+						placeholder="{{ phrase('cv6_core_icon_picker_search_placeholder')|for_attr }}"
+						autocomplete="off"
+						maxlength="64"
+						aria-label="{{ phrase('cv6_core_icon_picker_search_placeholder')|for_attr }}" />
+					<xf:button type="button"
+						class="button--plain cv6IconPicker-searchClear js-cv6IconPickerSearchClear is-hidden"
+						fa="fa-times"
+						title="{{ phrase('cv6_core_icon_picker_search_clear')|for_attr }}"
+						aria-label="{{ phrase('cv6_core_icon_picker_search_clear')|for_attr }}" />
+				</div>
+				<xf:if is="$optional && $sizeClass == 'mini'">
+					<xf:button type="button"
+						class="button--link cv6IconPicker-removeBtn js-cv6IconPickerClear{{ $hasValue ? '' : ' is-disabled' }}"
+						fa="fa-trash-alt"
+						disabled="{{ $hasValue ? '' : 'disabled' }}">
+						{{ phrase('cv6_core_icon_picker_remove') }}
+					</xf:button>
+				</xf:if>
+			</div>
+
+			<xf:if is="$frontendProviders|count > 1">
+				<div class="cv6IconPicker-providers js-cv6IconPickerProviders" role="tablist" aria-label="{{ phrase('cv6_icon_provider')|for_attr }}">
+					<button type="button" class="cv6IconPicker-pill is-active js-cv6IconPickerProvider" data-provider="all" role="tab" aria-selected="true">
+						{{ phrase('cv6_core_icon_picker_all_sets') }}
+					</button>
+					<xf:foreach loop="$frontendProviders" key="$pId" value="$pObj">
+						<button type="button" class="cv6IconPicker-pill js-cv6IconPickerProvider" data-provider="{$pId}" role="tab" aria-selected="false">
+							<xf:if is="$pObj.getBrandIcon()">
+								<xf:fa icon="{$pObj.getBrandIcon()}" />
+							</xf:if>
+							<span>{$pObj.getTitle()}</span>
+						</button>
+					</xf:foreach>
+				</div>
+			</xf:if>
+
+			<div class="cv6IconPicker-categories js-cv6IconPickerCategories" role="tablist">
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory" data-category="recent" role="tab" aria-selected="false">
+					<xf:fa icon="fa-history" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_recent') }}</span>
+				</button>
+				<xf:if is="$presetsCsv">
+					<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'presets' ? ' is-active' : '' }}" data-category="presets" role="tab" aria-selected="{{ $initialCategory == 'presets' ? 'true' : 'false' }}">
+						<xf:fa icon="fa-magic" />
+						<span>{{ phrase('cv6_core_icon_picker_cat_suggested') }}</span>
+					</button>
+				</xf:if>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'popular' ? ' is-active' : '' }}" data-category="popular" role="tab" aria-selected="{{ $initialCategory == 'popular' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-star" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_popular') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'rpg' ? ' is-active' : '' }}" data-category="rpg" role="tab" aria-selected="{{ $initialCategory == 'rpg' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-dragon" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_rpg') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'docs' ? ' is-active' : '' }}" data-category="docs" role="tab" aria-selected="{{ $initialCategory == 'docs' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-folder-open" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_docs') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'people' ? ' is-active' : '' }}" data-category="people" role="tab" aria-selected="{{ $initialCategory == 'people' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-users" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_people') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'places' ? ' is-active' : '' }}" data-category="places" role="tab" aria-selected="{{ $initialCategory == 'places' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-compass" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_places') }}</span>
+				</button>
+				<button type="button" class="cv6IconPicker-catTab js-cv6IconPickerCategory{{ $initialCategory == 'status' ? ' is-active' : '' }}" data-category="status" role="tab" aria-selected="{{ $initialCategory == 'status' ? 'true' : 'false' }}">
+					<xf:fa icon="fa-flag" />
+					<span>{{ phrase('cv6_core_icon_picker_cat_status') }}</span>
+				</button>
+			</div>
+
+			<div class="cv6IconPicker-body">
+				<div class="cv6IconPicker-status js-cv6IconPickerStatus is-hidden" aria-live="polite"></div>
+				<div class="cv6IconPicker-grid js-cv6IconPickerGrid" role="listbox" aria-label="{{ phrase('icon')|for_attr }}"></div>
+				<div class="cv6IconPicker-moreWrap js-cv6IconPickerMoreWrap is-hidden">
+					<xf:button type="button" class="button--link button--small js-cv6IconPickerMore">
+						{{ phrase('cv6_core_icon_picker_load_more') }}
+					</xf:button>
+				</div>
+			</div>
+
+			<div class="cv6IconPicker-footer">
+				<span class="cv6IconPicker-hoverInfo js-cv6IconPickerHoverInfo" aria-live="polite"></span>
+				<xf:button type="button"
+					class="button--link button--small cv6IconPicker-closeBtn js-cv6IconPickerClose">
+					{{ phrase('cv6_core_icon_picker_close') }}
+				</xf:button>
+			</div>
+		</div>
+	</div>
+</xf:macro>
+]]></template>
+  <template type="public" title="cv6_icon_picker.less" version_id="1060470" version_string="1.6.4"><![CDATA[.cv6IconPicker {
+	position: relative;
+	width: 100%;
+
+	&.is-open {
+		z-index: 401;
+	}
+
+	.is-hidden {
+		display: none !important;
+	}
+}
+
+.cv6IconPicker--compact {
+	.cv6IconPicker-trigger {
+		max-width: 340px;
+	}
+
+	.cv6IconPicker-panel {
+		width: 480px;
+		max-width: 100%;
+	}
+}
+
+.cv6IconPicker--mini {
+	display: inline-flex;
+	align-items: stretch;
+	width: auto;
+	max-width: 100%;
+	vertical-align: middle;
+
+	.cv6IconPicker-trigger {
+		display: inline-flex;
+		align-items: stretch;
+		width: auto;
+		min-height: 35px;
+
+		> .inputGroup-text + .inputGroup-text {
+			border-left: @xf-borderSize solid var(--input-border-light);
+		}
+	}
+
+	.cv6IconPicker-panel {
+		width: 420px;
+		max-width: 90vw;
+	}
+}
+
+.cv6IconPicker-inlineRow {
+	display: flex;
+	align-items: stretch;
+	gap: @xf-paddingMedium;
+
+	> .input {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+}
+
+.cv6IconPicker-trigger {
+	width: 100%;
+}
+
+.cv6IconPicker-preview {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	padding-left: @xf-paddingMedium;
+	padding-right: @xf-paddingMedium;
+	color: @xf-textColor;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+
+	svg,
+	.fa--xf {
+		width: 1em;
+		height: 1em;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.cv6IconPicker-placeholderIcon {
+		color: @xf-textColorMuted;
+		opacity: 0.6;
+	}
+}
+
+.cv6IconPicker-displayWrap {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+
+	> .input.cv6IconPicker-display {
+		width: 100%;
+		border-radius: 0;
+		border-left: @xf-borderSize solid var(--input-border-light);
+		border-right: 0;
+		padding-right: 30px;
+		cursor: pointer;
+		user-select: none;
+		min-width: 0;
+	}
+
+	&:hover .cv6IconPicker-inlineClear:not(.is-hidden),
+	&:focus-within .cv6IconPicker-inlineClear:not(.is-hidden) {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.inputGroup.cv6IconPicker-trigger > .cv6IconPicker-displayWrap + .inputGroup-text {
+	border-left: @xf-borderSize solid var(--input-border-light);
+}
+
+.cv6IconPicker-inlineClear {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: @xf-textColorMuted;
+	opacity: 0;
+	pointer-events: none;
+	.m-transition();
+
+	.button-text:empty {
+		display: none;
+	}
+
+	&:hover,
+	&:focus {
+		color: @xf-errorColor;
+		background: @xf-contentAltBg;
+	}
+
+	@media (hover: none) {
+		&:not(.is-hidden) {
+			opacity: 0.75;
+			pointer-events: auto;
+		}
+	}
+}
+
+.inputGroup.cv6IconPicker-trigger > .inputGroup-text.cv6IconPicker-btnAddon {
+	flex-shrink: 0;
+	cursor: pointer;
+	.m-transition();
+
+	&:hover {
+		background-color: @xf-contentHighlightBg;
+
+		.button {
+			color: @xf-textColor;
+		}
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		color: @xf-textColorDimmed;
+		white-space: nowrap;
+
+		&:hover,
+		&:active,
+		&:focus {
+			background: transparent;
+		}
+	}
+
+	.button.cv6IconPicker-toggleBtn--mini {
+		gap: 0;
+
+		.button-text:empty {
+			display: none;
+		}
+	}
+}
+
+.cv6IconPicker-panel {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 400;
+	width: 100%;
+	margin-top: @xf-paddingSmall;
+	background: @xf-contentBg;
+	border: @xf-borderSize solid @xf-borderColorHeavy;
+	border-radius: @xf-borderRadiusMedium;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	overflow: hidden;
+}
+
+.overlay .cv6IconPicker:not(.cv6IconPicker--mini) .cv6IconPicker-panel,
+.cv6IconPicker.is-inlinePanel .cv6IconPicker-panel {
+	position: static;
+	top: auto;
+	left: auto;
+	z-index: auto;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cv6IconPicker-header {
+	display: flex;
+	align-items: center;
+	gap: @xf-paddingSmall;
+	padding: @xf-paddingMedium;
+	background: @xf-contentAltBg;
+	border-bottom: @xf-borderSize solid @xf-borderColorLight;
+}
+
+.cv6IconPicker-searchWrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cv6IconPicker-searchIcon {
+	position: absolute;
+	left: 10px;
+	color: @xf-textColorMuted;
+	pointer-events: none;
+	font-size: 14px;
+}
+
+.cv6IconPicker-searchInput {
+	width: 100%;
+	padding-left: 32px;
+	padding-right: 32px;
+
+	&::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+}
+
+.cv6IconPicker-searchClear {
+	position: absolute;
+	right: 4px;
+	padding: 4px 6px;
+	min-width: 0;
+	color: @xf-textColorMuted;
+
+	&:hover {
+		color: @xf-textColor;
+	}
+}
+
+.cv6IconPicker-removeBtn {
+	flex-shrink: 0;
+	white-space: nowrap;
+
+	&:not([disabled]):not(.is-disabled):hover {
+		color: @xf-errorColor;
+		border-color: @xf-errorColor;
+	}
+}
+
+.cv6IconPicker-providers,
+.cv6IconPicker-categories {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: @xf-paddingSmall @xf-paddingMedium;
+	border-bottom: @xf-borderSize solid @xf-borderColorLight;
+	background: @xf-contentBg;
+}
+
+.cv6IconPicker-providers {
+	background: @xf-contentAltBg;
+}
+
+.cv6IconPicker-pill,
+.cv6IconPicker-catTab {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	flex: 0 0 auto;
+	padding: 5px 10px;
+	border: @xf-borderSize solid @xf-borderColor;
+	border-radius: 999px;
+	background: @xf-contentBg;
+	color: @xf-textColorDimmed;
+	font-size: @xf-fontSizeSmall;
+	font-weight: @xf-fontWeightNormal;
+	line-height: 1.2;
+	cursor: pointer;
+	white-space: nowrap;
+	.m-transition();
+
+	&:hover {
+		border-color: @xf-borderColorFeature;
+		color: @xf-textColor;
+	}
+
+	&:focus-visible {
+		outline: 2px solid @xf-textColorFeature;
+		outline-offset: 1px;
+	}
+
+	&.is-active {
+		background: @xf-contentHighlightBg;
+		border-color: @xf-borderColorFeature;
+		color: @xf-textColorFeature;
+		font-weight: @xf-fontWeightHeavy;
+	}
+
+	svg,
+	.fa--xf {
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+	}
+}
+
+.cv6IconPicker-body {
+	padding: @xf-paddingMedium;
+	max-height: 280px;
+	overflow-y: auto;
+}
+
+.cv6IconPicker-status {
+	padding: @xf-paddingLarge @xf-paddingMedium;
+	text-align: center;
+	font-size: @xf-fontSizeSmall;
+	color: @xf-textColorMuted;
+}
+
+.cv6IconPicker-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+	gap: 6px;
+}
+
+.cv6IconPicker-tile {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 46px;
+	padding: 0;
+	border: @xf-borderSize solid transparent;
+	border-radius: @xf-borderRadiusSmall;
+	background: @xf-contentAltBg;
+	color: @xf-textColor;
+	font-size: 21px;
+	line-height: 1;
+	cursor: pointer;
+	.m-transition();
+
+	svg,
+	.fa--xf {
+		width: 1em;
+		height: 1em;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+	}
+
+	&:hover {
+		background: @xf-contentHighlightBg;
+		border-color: @xf-borderColorFeature;
+		color: @xf-textColorFeature;
+	}
+
+	&:focus-visible {
+		outline: 2px solid @xf-textColorFeature;
+		outline-offset: 1px;
+	}
+
+	&.is-selected {
+		background: @xf-contentHighlightBg;
+		border-color: @xf-textColorFeature;
+		color: @xf-textColorFeature;
+		box-shadow: inset 0 0 0 1px @xf-textColorFeature;
+	}
+}
+
+.cv6IconPicker-moreWrap {
+	margin-top: @xf-paddingMedium;
+	text-align: center;
+}
+
+.cv6IconPicker-footer {
+	min-height: 36px;
+	padding: @xf-paddingSmall @xf-paddingMedium;
+	background: @xf-contentAltBg;
+	border-top: @xf-borderSize solid @xf-borderColorLight;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: @xf-paddingSmall;
+}
+
+.cv6IconPicker-hoverInfo {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: @xf-fontSizeSmaller;
+	color: @xf-textColorMuted;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cv6IconPicker-closeBtn {
+	flex-shrink: 0;
+}
+
+@media (max-width: @xf-responsiveNarrow) {
+	.cv6IconPicker-toggleBtn .js-cv6IconPickerToggleLabel {
+		display: none;
+	}
+
+	.cv6IconPicker-providers,
+	.cv6IconPicker-categories {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+
+	.cv6IconPicker-body {
+		max-height: 240px;
+	}
+}
+]]></template>
   <template type="public" title="cv6_index_filter" version_id="1000170" version_string="1.0.1"><![CDATA[<xf:macro name="letters" arg-index="!" arg-class="{{ false }}" arg-route="!" arg-params="{{ [] }}" arg-number="0">
     <div class="block-cv6-letterindex hScroller" data-xf-init="h-scroller" data-auto-scroll=".active">
         <span class="hScroller-scroll">

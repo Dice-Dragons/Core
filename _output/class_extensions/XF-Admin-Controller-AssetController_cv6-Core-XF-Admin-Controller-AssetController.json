@@ -1,0 +1,6 @@
+{
+    "from_class": "XF\\Admin\\Controller\\AssetController",
+    "to_class": "cv6\\Core\\XF\\Admin\\Controller\\AssetController",
+    "execute_order": 5,
+    "active": true
+}

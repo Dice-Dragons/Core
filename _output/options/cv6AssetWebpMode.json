@@ -1,0 +1,13 @@
+{
+    "edit_format": "select",
+    "edit_format_params": "follow_xf={{phrase('cv6_core_asset_webp_follow_xf')}}\nalways={{phrase('cv6_core_asset_webp_always')}}\nnever={{phrase('cv6_core_asset_webp_never')}}",
+    "data_type": "string",
+    "sub_options": [],
+    "validation_class": "",
+    "validation_method": "",
+    "advanced": false,
+    "default_value": "follow_xf",
+    "relations": {
+        "cv6Core": 200
+    }
+}

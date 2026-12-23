@@ -1,0 +1,18 @@
+[B]Release 1.7.0[/B]
+
+[HEADING=2]Added[/HEADING]
+[LIST]
+[*][B]Frontend Icon Picker ([I]public:cv6_icon_picker[/I])[/B]: Added a visual-first, non-technical frontend icon picker macro ([I]cv6_icon_picker::row[/I] and [I]cv6_icon_picker::input[/I]) with three size variants ([I]full[/I], [I]compact[/I], [I]mini[/I]), curated language-agnostic categories, recent icons via [I]localStorage[/I], preset suggestions, inline hover-clear, floating popover on regular pages with automatic inline flow inside XF modals, smooth [I]XF.Animate[/I] transitions, and server-side validation ([I]cv6\Core\Service\Icon\FrontendPicker[/I]).
+[*][B]Frontend Icon Provider & Debug Options[/B]: Added [I]cv6FrontendIconProviders[/I] (inheriting active providers from [I]cv6AllowedIconProviders[/I] by default), debug preview option [I]cv6FrontendIconSample[/I], templater helpers [I]cv6_frontend_icon_providers()[/I] and [I]cv6_icon_label()[/I], and code event [I]cv6_icon_search_query[/I].
+[*][B]Shared Google Gemini API Subsystem[/B]: Added ACP option group [I][DD] Gemini API[/I] ([I]cv6Gemini[/I]) with API key override detection, default model & API version settings, live ACP connector test ([I]admin:cv6-gemini/test[/I]), and reusable REST client [I]cv6\Core\Service\Gemini\Client[/I] (Interactions API).
+[*][B]Central Config Helper ([I]cv6\Core\Helper\Config[/I])[/B]: Added nested [I]$config['cv6'][...][/I] accessor (e.g. [I]$config['cv6']['GeminiApiKey'][/I]) for clean [I]src/config.php[/I] overrides across all cv6 add-ons.
+[*][B]Central AI Permissions[/B]: Added permission interface group [I]cv6AiPermissions[/I] ([I][DD] AI permissions[/I]) and master permission [I]cv6Ai:useAi[/I] (Administrators enabled by default via [I]Setup.php[/I] and [I]SetupTrait::applyAdminDefaultPermission()[/I]) as a shared dependency for AI features across the cv6 suite.
+[*][B]Central Asset Management ([I]cv6_asset_types[/I] & [I]cv6\Core\Service\Asset\Manager[/I])[/B]: Added a centralized, collision-free asset upload & processing system supporting static and dynamic pattern-based asset types, ACP-aware WebP conversion ([I]cv6AssetWebpMode[/I], [I]cv6AssetWebpQuality[/I]), optional aspect-preserving resize, raster & SVG dimension detection ([I]width[/I]/[I]height[/I]), safe two-stage finalization ([I]tmp_*[/I] → [I]finalizeAsset()[/I]), and conservative daily cron cleanup ([I]cv6CoreAssetCleanup[/I]).
+[/LIST]
+
+[HEADING=2]Fixed[/HEADING]
+[LIST]
+[*][B]LESS Icon Variables with Hyphens[/B]: Fixed [I]cv6\Core\XF\CssRenderer::processIconVariables()[/I] so multi-part icon names with hyphens (e.g. [I]@gi-var-dragon-head[/I], [I]@lu-var-chevron-down[/I]) resolve properly against registered provider styles instead of falling back to a missing icon.
+[*][B]FontAwesome Style Prefix Duplication[/B]: Fixed [I]FontAwesomeProvider::render()[/I] and [I]FrontendPicker[/I] so full icon classes including a style prefix (e.g. [I]fas fa-folder[/I]) are never double-prefixed as [I]fa-fas[/I].
+[*][B]ACP Icon Autocomplete Re-Open[/B]: Fixed an issue in [I]cv6/core/icon.js[/I] where selecting an autocomplete item briefly closed and immediately re-opened the dropdown.
+[/LIST]

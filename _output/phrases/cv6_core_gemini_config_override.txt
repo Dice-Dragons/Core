@@ -1,0 +1,1 @@
+An API key override is currently set in src/config.php ($config['cv6']['GeminiApiKey']) and takes precedence over the stored option value.

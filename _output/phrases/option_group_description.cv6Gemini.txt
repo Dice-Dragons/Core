@@ -1,0 +1,1 @@
+Shared Google Gemini API credentials, default model, and connector test for cv6 add-ons.

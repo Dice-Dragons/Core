@@ -1,0 +1,1 @@
+Tests the currently entered (or saved) credentials, API version, and default model with a lightweight request.

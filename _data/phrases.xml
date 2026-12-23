@@ -3,6 +3,7 @@
   <phrase title="admin_navigation.cv6IconMigration" version_id="1050270" version_string="1.5.2"><![CDATA[Migration]]></phrase>
   <phrase title="admin_navigation.cv6Icons" version_id="1050270" version_string="1.5.2"><![CDATA[Icons
 ]]></phrase>
+  <phrase title="cron_entry.cv6CoreAssetCleanup" version_id="1060470" version_string="1.6.4"><![CDATA[[DD] Core: Clean up orphaned temporary assets]]></phrase>
   <phrase title="custom_bb_code_desc.book" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[]]></phrase>
   <phrase title="custom_bb_code_example.book" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[]]></phrase>
   <phrase title="custom_bb_code_output.book" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[]]></phrase>
@@ -22,6 +23,10 @@
 ]]></phrase>
   <phrase title="cv6_core_alphabet_latin" version_id="1040370" version_string="1.4.3"><![CDATA[Latin (A–Z)
 ]]></phrase>
+  <phrase title="cv6_core_asset_svg_not_allowed" version_id="1060470" version_string="1.6.4"><![CDATA[SVG files are not allowed for this asset type.]]></phrase>
+  <phrase title="cv6_core_asset_webp_always" version_id="1060470" version_string="1.6.4"><![CDATA[Always convert raster assets (PNG/JPG) to WebP]]></phrase>
+  <phrase title="cv6_core_asset_webp_follow_xf" version_id="1060470" version_string="1.6.4"><![CDATA[Follow XenForo image optimization setting]]></phrase>
+  <phrase title="cv6_core_asset_webp_never" version_id="1060470" version_string="1.6.4"><![CDATA[Keep original image format]]></phrase>
   <phrase title="cv6_core_change_target_icon" version_id="1050270" version_string="1.5.2"><![CDATA[Change target icon
 ]]></phrase>
   <phrase title="cv6_core_choose_target_icon" version_id="1050270" version_string="1.5.2"><![CDATA[Choose target icon
@@ -30,10 +35,45 @@
 ]]></phrase>
   <phrase title="cv6_core_execute_migration" version_id="1050270" version_string="1.5.2"><![CDATA[Execute Migration
 ]]></phrase>
+  <phrase title="cv6_core_gemini_api_key_placeholder" version_id="1060470" version_string="1.6.4"><![CDATA[Enter Gemini API key (AIza...)]]></phrase>
+  <phrase title="cv6_core_gemini_config_override" version_id="1060470" version_string="1.6.4"><![CDATA[An API key override is currently set in src/config.php ($config['cv6']['GeminiApiKey']) and takes precedence over the stored option value.]]></phrase>
+  <phrase title="cv6_core_gemini_invalid_model" version_id="1060470" version_string="1.6.4"><![CDATA[Please select or enter a valid Gemini model identifier.]]></phrase>
+  <phrase title="cv6_core_gemini_test_button" version_id="1060470" version_string="1.6.4"><![CDATA[Test connection]]></phrase>
+  <phrase title="cv6_core_gemini_test_failed" version_id="1060470" version_string="1.6.4"><![CDATA[Connection failed (HTTP {status}): {error}]]></phrase>
+  <phrase title="cv6_core_gemini_test_invalid_response" version_id="1060470" version_string="1.6.4"><![CDATA[Unexpected response received from Gemini API.]]></phrase>
+  <phrase title="cv6_core_gemini_test_missing_key" version_id="1060470" version_string="1.6.4"><![CDATA[No Gemini API key is configured. Enter a key above or define $config['cv6']['GeminiApiKey'] in src/config.php.]]></phrase>
+  <phrase title="cv6_core_gemini_test_network_error" version_id="1060470" version_string="1.6.4"><![CDATA[Request failed before receiving a valid response: {error}]]></phrase>
+  <phrase title="cv6_core_gemini_test_reply_label" version_id="1060470" version_string="1.6.4"><![CDATA[Reply:]]></phrase>
+  <phrase title="cv6_core_gemini_test_status_configured_config" version_id="1060470" version_string="1.6.4"><![CDATA[Source: src/config.php]]></phrase>
+  <phrase title="cv6_core_gemini_test_status_configured_option" version_id="1060470" version_string="1.6.4"><![CDATA[Source: ACP option]]></phrase>
+  <phrase title="cv6_core_gemini_test_status_missing" version_id="1060470" version_string="1.6.4"><![CDATA[Missing key]]></phrase>
+  <phrase title="cv6_core_gemini_test_success" version_id="1060470" version_string="1.6.4"><![CDATA[Connection successful (model: {model}, API: {version}, {latency} ms).]]></phrase>
+  <phrase title="cv6_core_gemini_test_testing" version_id="1060470" version_string="1.6.4"><![CDATA[Testing connection...]]></phrase>
   <phrase title="cv6_core_icon_migration_settings" version_id="1050270" version_string="1.5.2"><![CDATA[Migration Configuration
 ]]></phrase>
   <phrase title="cv6_core_icon_migration_title" version_id="1050270" version_string="1.5.2"><![CDATA[Icon Migration
 ]]></phrase>
+  <phrase title="cv6_core_icon_picker_all_sets" version_id="1060470" version_string="1.6.4"><![CDATA[All sets]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_docs" version_id="1060470" version_string="1.6.4"><![CDATA[Documents & UI]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_people" version_id="1060470" version_string="1.6.4"><![CDATA[People & Social]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_places" version_id="1060470" version_string="1.6.4"><![CDATA[Places & Nature]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_popular" version_id="1060470" version_string="1.6.4"><![CDATA[Popular]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_recent" version_id="1060470" version_string="1.6.4"><![CDATA[Recent]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_rpg" version_id="1060470" version_string="1.6.4"><![CDATA[Fantasy & RPG]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_status" version_id="1060470" version_string="1.6.4"><![CDATA[Symbols & Status]]></phrase>
+  <phrase title="cv6_core_icon_picker_cat_suggested" version_id="1060470" version_string="1.6.4"><![CDATA[Suggested]]></phrase>
+  <phrase title="cv6_core_icon_picker_change" version_id="1060470" version_string="1.6.4"><![CDATA[Change icon]]></phrase>
+  <phrase title="cv6_core_icon_picker_choose" version_id="1060470" version_string="1.6.4"><![CDATA[Choose icon]]></phrase>
+  <phrase title="cv6_core_icon_picker_close" version_id="1060470" version_string="1.6.4"><![CDATA[Close]]></phrase>
+  <phrase title="cv6_core_icon_picker_invalid_frontend_icon" version_id="1060470" version_string="1.6.4"><![CDATA[Please select a valid icon from the available icon sets.]]></phrase>
+  <phrase title="cv6_core_icon_picker_load_more" version_id="1060470" version_string="1.6.4"><![CDATA[Load more icons]]></phrase>
+  <phrase title="cv6_core_icon_picker_loading" version_id="1060470" version_string="1.6.4"><![CDATA[Loading icons...]]></phrase>
+  <phrase title="cv6_core_icon_picker_no_recent" version_id="1060470" version_string="1.6.4"><![CDATA[Icons you select will appear here for quick access.]]></phrase>
+  <phrase title="cv6_core_icon_picker_no_results" version_id="1060470" version_string="1.6.4"><![CDATA[No matching icons found. Try a different English keyword or choose a category.]]></phrase>
+  <phrase title="cv6_core_icon_picker_none" version_id="1060470" version_string="1.6.4"><![CDATA[No icon selected]]></phrase>
+  <phrase title="cv6_core_icon_picker_remove" version_id="1060470" version_string="1.6.4"><![CDATA[Remove]]></phrase>
+  <phrase title="cv6_core_icon_picker_search_clear" version_id="1060470" version_string="1.6.4"><![CDATA[Clear search]]></phrase>
+  <phrase title="cv6_core_icon_picker_search_placeholder" version_id="1060470" version_string="1.6.4"><![CDATA[Search icons (English, e.g. dragon, folder)...]]></phrase>
   <phrase title="cv6_core_icon_provider_fa_hint" version_id="1050270" version_string="1.5.2"><![CDATA[Default XenForo icon provider
 ]]></phrase>
   <phrase title="cv6_core_icon_provider_missing_explain" version_id="1050270" version_string="1.5.2"><![CDATA[Icon '{classes}' cannot be rendered because the corresponding icon provider is disabled or unavailable.
@@ -153,10 +193,18 @@
   <phrase title="cv6_xf_core" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[All XF Core and XF AddOn fields]]></phrase>
   <phrase title="option.cv6AllowedIconProviders" version_id="1050270" version_string="1.5.2"><![CDATA[Allowed icon providers
 ]]></phrase>
+  <phrase title="option.cv6AssetWebpMode" version_id="1060470" version_string="1.6.4"><![CDATA[Asset WebP conversion]]></phrase>
+  <phrase title="option.cv6AssetWebpQuality" version_id="1060470" version_string="1.6.4"><![CDATA[Asset WebP quality]]></phrase>
   <phrase title="option.cv6CoreFaAnimation" version_id="1000070" version_string="1.0.0"><![CDATA[Icon animation]]></phrase>
   <phrase title="option.cv6CoreFaRotation" version_id="1000070" version_string="1.0.0"><![CDATA[Icon rotation]]></phrase>
   <phrase title="option.cv6CoreFaStyle" version_id="1000070" version_string="1.0.0"><![CDATA[Icon styles]]></phrase>
   <phrase title="option.cv6CoreImageSample" version_id="1000070" version_string="1.0.0"><![CDATA[Asset Upload]]></phrase>
+  <phrase title="option.cv6FrontendIconProviders" version_id="1060470" version_string="1.6.4"><![CDATA[Allowed frontend icon providers]]></phrase>
+  <phrase title="option.cv6FrontendIconSample" version_id="1060470" version_string="1.6.4"><![CDATA[Sample frontend icon picker]]></phrase>
+  <phrase title="option.cv6GeminiApiKey" version_id="1060470" version_string="1.6.4"><![CDATA[Gemini API key]]></phrase>
+  <phrase title="option.cv6GeminiApiVersion" version_id="1060470" version_string="1.6.4"><![CDATA[Gemini API version]]></phrase>
+  <phrase title="option.cv6GeminiConnectorTest" version_id="1060470" version_string="1.6.4"><![CDATA[Connector test]]></phrase>
+  <phrase title="option.cv6GeminiDefaultModel" version_id="1060470" version_string="1.6.4"><![CDATA[Default Gemini model]]></phrase>
   <phrase title="option.cv6IconSample" version_id="1000070" version_string="1.0.0"><![CDATA[FA icon]]></phrase>
   <phrase title="option.cv6LetterRegExp" version_id="1010070" version_string="1.1.0"><![CDATA[Letter RegExp]]></phrase>
   <phrase title="option.cv6MarkEmptyLetter" version_id="1020053" version_string="1.2.0 Release Candidate 3"><![CDATA[mark empty tabs]]></phrase>
@@ -168,10 +216,19 @@
   <phrase title="option.cv6extraFaIcons" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Additional cv6 icons to include in sprites]]></phrase>
   <phrase title="option_explain.cv6AllowedIconProviders" version_id="1050270" version_string="1.5.2"><![CDATA[Choose which icon providers are active and selectable across the community. If only one provider is selected, the icon picker operates in single-provider mode.
 ]]></phrase>
+  <phrase title="option_explain.cv6AssetWebpMode" version_id="1060470" version_string="1.6.4"><![CDATA[Controls whether raster images (PNG/JPG) uploaded via cv6/Core asset types are converted to WebP. SVG, GIF, and WebP files are preserved. Individual asset types can override this setting.]]></phrase>
+  <phrase title="option_explain.cv6AssetWebpQuality" version_id="1060470" version_string="1.6.4"><![CDATA[Compression quality (1-100) for WebP images converted by cv6/Core asset uploads. Individual asset types can override this setting.]]></phrase>
   <phrase title="option_explain.cv6CoreFaAnimation" version_id="1000070" version_string="1.0.0"><![CDATA[Used to identify the allowed animations for Font Awesome Icons]]></phrase>
   <phrase title="option_explain.cv6CoreFaRotation" version_id="1000070" version_string="1.0.0"><![CDATA[Used to identify the allowed rotations for Font Awesome Icons]]></phrase>
   <phrase title="option_explain.cv6CoreFaStyle" version_id="1000070" version_string="1.0.0"><![CDATA[Used to identify the allowed styles for Font Awesome Icons]]></phrase>
   <phrase title="option_explain.cv6CoreImageSample" version_id="1000070" version_string="1.0.0"><![CDATA[just a sample]]></phrase>
+  <phrase title="option_explain.cv6FrontendIconProviders" version_id="1060470" version_string="1.6.4"><![CDATA[Select which icon providers are available in the public frontend icon picker. By default, active providers from the main icon provider option are inherited.]]></phrase>
+  <phrase title="option_explain.cv6FrontendIconSample" version_id="1060470" version_string="1.6.4"><![CDATA[Interactive debug preview of the public frontend icon picker macro inside the AdminCP.]]></phrase>
+  <phrase title="option_explain.cv6GeminiApiKey" version_id="1060470" version_string="1.6.4"><![CDATA[Shared Google Gemini API key used by cv6 add-ons. Can also be overridden in <code>src/config.php</code> via <code>$config['cv6']['GeminiApiKey']</code>.<br />
+<strong>How to get a key:</strong> Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio (API keys)</a>, sign in with your Google account, click <em>Create API key</em>, and paste the generated key here.]]></phrase>
+  <phrase title="option_explain.cv6GeminiApiVersion" version_id="1060470" version_string="1.6.4"><![CDATA[Default REST API version for shared Interactions API requests.]]></phrase>
+  <phrase title="option_explain.cv6GeminiConnectorTest" version_id="1060470" version_string="1.6.4"><![CDATA[Tests the currently entered (or saved) credentials, API version, and default model with a lightweight request.]]></phrase>
+  <phrase title="option_explain.cv6GeminiDefaultModel" version_id="1060470" version_string="1.6.4"><![CDATA[Default model identifier used by cv6 add-ons when no add-on-specific model override is set.]]></phrase>
   <phrase title="option_explain.cv6IconSample" version_id="1000070" version_string="1.0.0"><![CDATA[at the end only a sample]]></phrase>
   <phrase title="option_explain.cv6LetterRegExp" version_id="1010070" version_string="1.1.0"><![CDATA[Definition to identify the letters for the index]]></phrase>
   <phrase title="option_explain.cv6MarkEmptyLetter" version_id="1020053" version_string="1.2.0 Release Candidate 3"><![CDATA[If you want to mark empty letters, activate this option. This can have impact on the performance.]]></phrase>
@@ -182,10 +239,14 @@
   <phrase title="option_explain.cv6ShowOthersTab" version_id="1010051" version_string="1.1.0 Release Candidate 1"><![CDATA[If you have threads starting neither with a number nor a letter, they will displayed under this tab. If enabled, type the Letter in the textfield, which should be shown on the tab. Default: <strong>?</strong>]]></phrase>
   <phrase title="option_explain.cv6extraFaIcons" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Like the original Option, but this one is used for my AddOns and will be also filled automatically. Please be careful with removing Icons.]]></phrase>
   <phrase title="option_group.cv6Core" version_id="1030031" version_string="1.3.0 Beta 1"><![CDATA[[DD] Core]]></phrase>
+  <phrase title="option_group.cv6Gemini" version_id="1060470" version_string="1.6.4"><![CDATA[[DD] Gemini API]]></phrase>
   <phrase title="option_group.cv6LetterIndex" version_id="1030031" version_string="1.3.0 Beta 1"><![CDATA[[DD] Letter index]]></phrase>
   <phrase title="option_group_description.cv6Core" version_id="1030031" version_string="1.3.0 Beta 1"><![CDATA[a few basic settings, Formerly known as [cv6] Core]]></phrase>
+  <phrase title="option_group_description.cv6Gemini" version_id="1060470" version_string="1.6.4"><![CDATA[Shared Google Gemini API credentials, default model, and connector test for cv6 add-ons.]]></phrase>
   <phrase title="option_group_description.cv6LetterIndex" version_id="1020053" version_string="1.2.0 Release Candidate 3"><![CDATA[Options for the letter index tabs<br />
 <em>This will only have efefct if you have any index addon from me installed.</em>]]></phrase>
+  <phrase title="permission.cv6Ai_useAi" version_id="1060470" version_string="1.6.4"><![CDATA[Can use AI features]]></phrase>
+  <phrase title="permission_interface.cv6AiPermissions" version_id="1060470" version_string="1.6.4"><![CDATA[[DD] AI permissions]]></phrase>
   <phrase title="style_prop.cv6IndexTabActive" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Active Index Tab]]></phrase>
   <phrase title="style_prop.cv6IndexTabBasic" version_id="1000170" version_string="1.0.1"><![CDATA[Basic Tab styling]]></phrase>
   <phrase title="style_prop.cv6IndexTabHover" version_id="1020031" version_string="1.2.0 Beta 1"><![CDATA[Hover Index Tab]]></phrase>

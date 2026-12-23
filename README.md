@@ -1,7 +1,7 @@
 # [DD] - Core Library
 *This documentation is also available in: [Deutsch](README.de.md)*
 
-![Version](https://img.shields.io/badge/version-1.6.4-blue.svg) ![XenForo](https://img.shields.io/badge/XenForo-2.3%2B-orange.svg) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-qt.svg)
+![Version](https://img.shields.io/badge/version-1.7.0-blue.svg) ![XenForo](https://img.shields.io/badge/XenForo-2.3%2B-orange.svg) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-qt.svg)
 
 **[DD] - Core Library** is the foundational framework required for (nearly) all cv6 / Dice Dragons add-ons. It provides a rich set of shared resources, UI components, and developer tools to ensure stability and reduce code duplication.
 
@@ -23,7 +23,16 @@ This library includes essential tools for XenForo development:
 * **Core Extensions & Fallback Protection**: Extends `XF\IconRenderer` and `XF\CssRenderer` for automatic delegation, missing-provider fallback icons, and dynamic `@<prefix>-var-<name>` Data-URI mask generation in LESS.
 * **4-Step Icon Migration Wizard**: Guided ACP tool (`admin.php?cv6-core/migrate`) for converting icons across Database, Style Properties, and Phrases between any registered providers with interactive override modals.
 * **Universal Multi-Provider Icon Chooser & Live Autocomplete**: Enhanced `cv6_inputIcon` macro and `cv6/core/icon.js` with provider switching and live Ajax SVG previews.
+* **Frontend Icon Picker (`public:cv6_icon_picker`)**: Visual-first icon picker (`row` / `input` macros in `full`, `compact`, and `mini` sizes) with curated language-agnostic categories, recent icons, preset suggestions, floating popover / modal-inline flow, `XF.Animate` transitions, `cv6FrontendIconProviders` option, and server-side validation (`cv6\Core\Service\Icon\FrontendPicker`).
 * **Additional Icon Sets**: Further icon set add-ons (Material Symbols, Game Icons, etc.) can be downloaded at [Dice Dragons Icon Interfaces](https://forum.dice-dragons.de/downloads/categories/icon-interfaces.61/).
+
+### Shared Gemini API, AI Permissions & Central Config
+* **Shared Gemini API Client (`cv6\Core\Service\Gemini\Client`)**: Reusable Interactions REST API client with `[DD] Gemini API` ACP options (`cv6Gemini`), live ACP connector test, and API key override support.
+* **Central Config Helper (`cv6\Core\Helper\Config`)**: Standardized `$config['cv6'][...]` namespace accessor (e.g. `$config['cv6']['GeminiApiKey']`).
+* **Central AI Permissions (`cv6AiPermissions`)**: Shared master permission `cv6Ai:useAi` (Administrators enabled by default) used as `depend_permission_id` across cv6 add-on AI features.
+
+### Central Asset Management (`cv6_asset_types`)
+* **Asset Manager (`cv6\Core\Service\Asset\Manager`)**: Collision-free asset upload & processing for static and dynamic pattern-based asset types registered via `cv6_asset_types`, featuring ACP-aware WebP conversion (`cv6AssetWebpMode`, `cv6AssetWebpQuality`), optional downscale resize, raster & SVG dimension detection (`width`/`height`), two-stage `tmp_*` finalization (`finalizeAsset()`), and daily orphaned temp cleanup (`cv6CoreAssetCleanup`).
 
 ### UI Components & Templates
 * **Multi-Toggle & Collapsible Rows (`cv6-multi-toggle`)**: Standardized multi-target collapse handler for AdminCP tables (`.dataList-row--childRow`) and lists. Features synchronized table row sliding via `XF.Animate`, atomic cross-page state persistence in `localStorage`, and zero-FOUC initialization.

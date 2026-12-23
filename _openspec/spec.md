@@ -3,7 +3,7 @@
 ## 1. Metadata & Scope
 * **Add-On ID**: `cv6/Core`
 * **Title**: `[DD] - Core Library`
-* **Current Version**: `1.6.4` (Version ID: `1060470`)
+* **Current Version**: `1.7.0` (Version ID: `1070070`)
 * **Vendor**: `cv6` / Hoffi
 * **Target Environment**: XenForo 2.3.0+, PHP 8.2.0+
 * **Dependencies**: None (Core foundational library for all `cv6/*` add-ons)
@@ -91,6 +91,22 @@
 * **Safe Table Rename (`renameTableIfExists($oldTable, $newTable)`)**: Verifies old table exists and new table does not exist before renaming.
 * **Safe Column Rename (`renameColumnIfExists($table, $oldColumn, $newColumn, ?\Closure $definition = null)`)**: Checks presence of `$oldColumn` and absence of `$newColumn` before renaming.
 * **Widget Cleanup (`deleteWidgets(array $keys)`)**: Automatically removes widget definitions and positions by key on uninstall or upgrade.
+* **Admin Default Permission (`applyAdminDefaultPermission($groupId, $permId)`)**: Idempotently grants a flag permission to `User::GROUP_ADMIN` while keeping all other groups on Inherit.
+
+### F. Frontend Icon Picker (`public:cv6_icon_picker`)
+* **Macros**: `public:cv6_icon_picker::row` and `public:cv6_icon_picker::input` (`arg-size`: `full`, `compact`, `mini`; `arg-optional`, `arg-providers`, `arg-presets`, `arg-defaultcategory`).
+* **Service & Endpoints**: `cv6\Core\Service\Icon\FrontendPicker` (`browse()`, `hydrateIcons()`, `validateIcon()`, `formatLabel()`), served via `cv6-core/picker-browse` (registered users only in Public; also exposed in AdminCP for `cv6FrontendIconSample`).
+* **UX & Animation**: Native `inputGroup--joined` trigger bar, inline hover-clear `×`, floating popover on regular pages with automatic `position: static` inline flow inside XF modals, smooth `XF.Animate` open/close/resize transitions, `localStorage` recents, and code event `cv6_icon_search_query`.
+
+### G. Shared Google Gemini API, AI Permissions & Config Namespace
+* **Config Helper**: `cv6\Core\Helper\Config::get()` / `getString()` reading nested `$config['cv6'][...]` entries in `src/config.php`.
+* **Gemini REST Client**: `cv6\Core\Service\Gemini\Client` (Interactions REST API, `x-goog-api-key`, `$config['cv6']['GeminiApiKey']` override priority, `steps`/`model_output` extraction, `canUseAi()`, `testConnection()`), backed by option group `cv6Gemini` and `Admin\Controller\Gemini::actionTest()`.
+* **AI Permissions**: Interface group `cv6AiPermissions` and master permission `cv6Ai:useAi` (`Setup.php` grants `allow` to `GROUP_ADMIN` on install/upgrade `1070070`).
+
+### H. Central Asset Management (`cv6_asset_types`)
+* **Service**: `cv6\Core\Service\Asset\Manager` (`resolveType()`, `upload()`, `finalizeAsset()`, `finalizeAssetWithMeta()`, `deleteAsset()`, `cleanupOrphanedTempFiles()`, `detectImageDimensions()`).
+* **Registration**: Code event `cv6_asset_types` supporting static types and dynamic regex `pattern` + `resolver` callbacks; `XF\Admin\Controller\AssetController` (`execute_order: 5`) delegates registered types automatically and preserves unregistered types via `parent::actionUpload()`.
+* **Lifecycle & Cleanup**: `twoStage => false` (default) writes permanent collision-free `<prefix><16-hex>.<ext>`; `twoStage => true` writes `tmp_<prefix><16-hex>.<ext>` finalized on save and cleaned conservatively (> `tempTtl`, min 1h, default 24h) by daily cron `cv6CoreAssetCleanup` (`cv6\Core\Cron\AssetCleanup::runDaily`).
 
 ---
 
@@ -106,13 +122,24 @@
 | `cv6CoreFaRotation` | `string` | `select` | `0` | Default FontAwesome rotation degree. |
 | `cv6extraFaIcons` | `array` | - | `[]` | Additional custom FA icons registered in the system. |
 | `cv6AllowedIconProviders` | `array` | `callback` (`cv6\Core\Option\IconProvider::renderCheckbox`) | `['fa' => true]` | Select active icon providers available in the system. |
+| `cv6FrontendIconProviders` | `array` | `callback` (`cv6\Core\Option\IconProvider::renderFrontendCheckbox`) | `[]` (inherits `cv6AllowedIconProviders`) | Select icon providers available in the public frontend icon picker. |
+| `cv6FrontendIconSample` | `string` | `cv6_options_template_frontend_icon` | `fa-dragon` | Debug preview of the public frontend icon picker in ACP. |
+| `cv6AssetWebpMode` | `string` | `select` | `follow_xf` | Controls WebP conversion for `cv6_asset_types` raster uploads (`follow_xf`, `always`, `never`). |
+| `cv6AssetWebpQuality` | `unsigned_integer` | `spinbox` (`1–100`) | `85` | Default WebP compression quality for `cv6_asset_types` uploads. |
+| `cv6GeminiApiKey` | `string` | `callback` (`cv6\Core\Option\Gemini::renderApiKey`) | `""` | Shared Google Gemini API key (overridable via `$config['cv6']['GeminiApiKey']`). |
+| `cv6GeminiDefaultModel` | `string` | `select` | `gemini-4-hydrogen` | Default Gemini model identifier for cv6 add-ons. |
+| `cv6GeminiApiVersion` | `string` | `select` | `v1beta` | Default Gemini Interactions REST API version (`v1beta`, `v1`). |
+| `cv6GeminiConnectorTest` | `string` | `callback` (`cv6\Core\Option\Gemini::renderConnectorTest`) | `""` | Live ACP connection test button for Gemini API credentials. |
 | `cv6ShowIconHelper` | `boolean` | `onoff` | `true` | Display helper tools for icon selection in ACP. |
 
 ### Build Process & Static Assets (`build.json`)
 * **Additional Files**:
   * `js/cv6/core/asset.js`
   * `js/cv6/core/combosort.js`
+  * `js/cv6/core/editor.js`
+  * `js/cv6/core/gemini-test.js`
   * `js/cv6/core/icon.js`
+  * `js/cv6/core/icon-picker.js`
   * `js/cv6/core/phrase.js`
   * `js/cv6/core/toggle.js`
   * `styles/cv6/core` (includes `sample.png` and future static style assets)

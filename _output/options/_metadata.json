@@ -1,4 +1,10 @@
 {
+    "cv6AssetWebpMode.json": {
+        "hash": "7b2b4355b352e80429fbd09e3eecd8f6"
+    },
+    "cv6AssetWebpQuality.json": {
+        "hash": "f0f4b57e73754e265a114ff1c17d0b78"
+    },
     "cv6CoreFaAnimation.json": {
         "hash": "3da7b0ada934fd0de9e5b5d35e16250f"
     },
@@ -10,6 +16,24 @@
     },
     "cv6CoreImageSample.json": {
         "hash": "a671ca02af1e43515655ffc84c09ec9a"
+    },
+    "cv6FrontendIconProviders.json": {
+        "hash": "5ae09090051d3fa75a74cc1f63e917ce"
+    },
+    "cv6FrontendIconSample.json": {
+        "hash": "9e562269564cafc2822b15c0c0bae177"
+    },
+    "cv6GeminiApiKey.json": {
+        "hash": "4fa2938704f1c6c036773f56a879e759"
+    },
+    "cv6GeminiApiVersion.json": {
+        "hash": "b95d095d3e5744a53b2cada5ae15ddb7"
+    },
+    "cv6GeminiConnectorTest.json": {
+        "hash": "83565e850becf9bef6152d8b51e5e427"
+    },
+    "cv6GeminiDefaultModel.json": {
+        "hash": "06fc700726504b6a90f83869cdc22f6f"
     },
     "cv6IconSample.json": {
         "hash": "2daa405710b4f67706472968788d8a9a"

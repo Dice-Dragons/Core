@@ -1,0 +1,15 @@
+{
+    "edit_format": "callback",
+    "edit_format_params": "cv6\\Core\\Option\\IconProvider::renderFrontendCheckbox",
+    "data_type": "array",
+    "sub_options": [
+        "*"
+    ],
+    "validation_class": "cv6\\Core\\Option\\IconProvider",
+    "validation_method": "verifyFrontendOption",
+    "advanced": false,
+    "default_value": "[]",
+    "relations": {
+        "cv6Core": 106
+    }
+}

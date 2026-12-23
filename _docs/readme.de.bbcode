@@ -1,4 +1,4 @@
-[SIZE=6][B][DD] - Core Library v1.6.4[/B][/SIZE]
+[SIZE=6][B][DD] - Core Library v1.7.0[/B][/SIZE]
 
 [B][DD] - Core Library[/B] ist das grundlegende Framework für fast alle cv6 / Dice Dragons Add-Ons. Es stellt gemeinsam genutzte Ressourcen, UI-Komponenten und Entwickler-Tools bereit, um Stabilität zu gewährleisten und Code-Duplizierung zu vermeiden.
 
@@ -19,7 +19,15 @@
 [*][B]Core-Erweiterungen & Fallback-Schutz[/B]: Erweitert [I]XF\IconRenderer[/I] und [I]XF\CssRenderer[/I] für automatische Rendering-Delegation, Ausfallschutz-Platzhalter bei deaktivierten Providern und dynamische [I]@<prefix>-var-<name>[/I] Data-URI-Masken in LESS.
 [*][B]4-Stufen Icon-Migrations-Assistent[/B]: Geführtes ACP-Tool ([I]admin.php?cv6-core/migrate[/I]) zur automatischen Konvertierung von Icons über Datenbank, Stileigenschaften und Phrasen zwischen zwei beliebigen Providern mit interaktivem Übersteuerungs-Modal.
 [*][B]Universeller Multi-Provider Icon Chooser & Live-Autovervollständigung[/B]: Erweitertes [I]cv6_inputIcon[/I]-Makro und [I]cv6/core/icon.js[/I] mit Provider-Umschaltung, Style-Auswahl und Ajax-SVG-Vorschau.
+[*][B]Frontend Icon Picker ([I]public:cv6_icon_picker[/I])[/B]: Visueller Frontend-Icon-Picker ([I]row[/I]- / [I]input[/I]-Makros in [I]full[/I], [I]compact[/I] und [I]mini[/I]) mit kuratierten Kategorien, [I]Zuletzt genutzt[/I], Preset-Vorschlägen, Popover- & Modal-Inline-Modus, [I]XF.Animate[/I]-Übergängen und Server-Validierung.
 [*][B]Weitere Icon-Sets[/B]: Zusätzliche Icon-Set Add-Ons (z. B. Material Symbols, Game Icons) stehen unter [URL='https://forum.dice-dragons.de/downloads/categories/icon-interfaces.61/']Dice Dragons Icon Interfaces[/URL] zur Verfügung.
+[/LIST]
+
+[HEADING=3]Gemeinsame Gemini-API, KI-Berechtigungen & Zentrales Asset-Management[/HEADING]
+[LIST]
+[*][B]Gemini-API-Client ([I]cv6\Core\Service\Gemini\Client[/I])[/B]: Wiederverwendbarer Interactions-REST-Client mit [I][DD] Gemini API[/I]-Optionen, Live-Verbindungstest und [I]$config['cv6']['GeminiApiKey'][/I]-Override über [I]cv6\Core\Helper\Config[/I].
+[*][B]Zentrale KI-Berechtigungen ([I]cv6AiPermissions[/I])[/B]: Master-Berechtigung [I]cv6Ai:useAi[/I] (Administratoren standardmäßig erlaubt) als zentrale Abhängigkeit für alle cv6-Add-ons.
+[*][B]Zentrales Asset-Management ([I]cv6_asset_types[/I] & [I]cv6\Core\Service\Asset\Manager[/I])[/B]: Kollisionsfreie statische & dynamische Asset-Uploads mit ACP-gesteuerter WebP-Konvertierung, optionalem Resize, Raster- & SVG-Dimensionserkennung, zweistufiger [I]tmp_*[/I]-Finalisierung und täglichem Cleanup-Cron.
 [/LIST]
 
 [HEADING=3]UI-Komponenten & Templates[/HEADING]

@@ -1,0 +1,1 @@
+No Gemini API key is configured. Enter a key above or define $config['cv6']['GeminiApiKey'] in src/config.php.

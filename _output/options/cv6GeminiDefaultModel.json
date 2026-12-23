@@ -1,0 +1,13 @@
+{
+    "edit_format": "select",
+    "edit_format_params": "gemini-4-hydrogen=Gemini 4 Hydrogen (Fast, balanced \u2014 Free Tier)\ngemini-3.5-flash-lite=Gemini 3.5 Flash-Lite (Fastest, lightweight \u2014 Free Tier)\ngemini-3.8-flash=Gemini 3.8 Flash (High intelligence \u2014 Free Tier)\ngemini-4-neon=Gemini 4 Neon (Frontier speed)\ngemini-4-carbon=Gemini 4 Carbon (Strongest reasoning)\ngemma-4-31b-it=Gemma 4 31B (Open model \u2014 Free Tier)\ngemma-4-26b-a4b-it=Gemma 4 26B MoE (Open model \u2014 Free Tier)",
+    "data_type": "string",
+    "sub_options": [],
+    "validation_class": "cv6\\Core\\Option\\Gemini",
+    "validation_method": "verifyModel",
+    "advanced": false,
+    "default_value": "gemini-4-hydrogen",
+    "relations": {
+        "cv6Gemini": 200
+    }
+}

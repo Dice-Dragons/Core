@@ -1,548 +1,908 @@
 {
-    "admin_navigation.cv6IconMigration.txt": {
-        "global_cache": false,
-        "version_id": 1050270,
-        "version_string": "1.5.2",
-        "hash": "19f59b74448f6a27519db281a44e4b12"
-    },
-    "custom_bb_code_desc.book.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "custom_bb_code_example.book.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "custom_bb_code_output.book.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "custom_bb_code_title.book.txt": {
-        "global_cache": false,
-        "version_id": 1060370,
-        "version_string": "1.6.3",
-        "hash": "c148d619a2f2c850d846de0297621b0c"
-    },
-    "cv6_active.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "4d3d769b812b6faa6b76e1a8abaece2d"
-    },
-    "cv6_active_hint.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "cv6_all_cv6_addons.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "75a0d21d01fa82dea2ddd14b8b40f86a"
-    },
-    "cv6_az.txt": {
-        "global_cache": false,
-        "version_id": 1020070,
-        "version_string": "1.2.0",
-        "hash": "07e8096578033a82e68e57f2d0d288b7"
-    },
-    "cv6_copyright_base.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "9970388838f6cab853bb6bda4ae3cbc5"
-    },
-    "cv6_delete_selected.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "d3b206d196cd6be3a2764c1fb90b200f"
-    },
-    "cv6_description.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "b5a7adde1af5c87d7fd797b6245c2a39"
-    },
-    "cv6_fa_animation.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "d6b6b668dbca9d4fe774bb654226ebe3"
-    },
-    "cv6_fa_fa_flip_horizontal.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "2f96dd2b9788ed9ecbc6f41c312bf455"
-    },
-    "cv6_fa_fa_flip_vertical.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "8373d2f18e29920f78459f34d71040ad"
-    },
-    "cv6_fa_fa_pulse.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "ec8374db32bacb4cd9760199ec42819e"
-    },
-    "cv6_fa_fa_rotate_180.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "21309901777804a1544feb60223f2acf"
-    },
-    "cv6_fa_fa_rotate_270.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "785cc9e7c3bff6a08f012f0b776b161b"
-    },
-    "cv6_fa_fa_rotate_90.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "fa85e556375bb0c120972b0ba510c264"
-    },
-    "cv6_fa_fa_spin.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "b1fa8861c9c88ba7c0fbc872a82e5036"
-    },
-    "cv6_fa_fab.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "d6ebe4a06f770f4ccb28ae623d768279"
-    },
-    "cv6_fa_fad.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "7d7cec92dc77e6966e81fb5fce81bee5"
-    },
-    "cv6_fa_fal.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "9914a0ce04a7b7b6a8e39bec55064b82"
-    },
-    "cv6_fa_far.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "d2203cb1237cb6460cbad94564e39345"
-    },
-    "cv6_fa_fas.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "e41480b6bbfbf7407974a88d3d34f4fa"
-    },
-    "cv6_fa_format.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "ebd9bec4d70abc789d439c1f136b0538"
-    },
-    "cv6_fa_rotation.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "f1a42bd417390fc63b030a519624607a"
-    },
-    "cv6_fa_solid.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "e41480b6bbfbf7407974a88d3d34f4fa"
-    },
-    "cv6_fa_style.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "ae284f900f9d6e21ba69144cfc91e41b"
-    },
-    "cv6_icon_style_based.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "e97036c615b0af6a79f0bc293cdb6442"
-    },
-    "cv6_invalid_class.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "49dcb266603ea51919c2dd020e4a55f2"
-    },
-    "cv6_is_active.txt": {
-        "global_cache": false,
-        "version_id": 1020051,
-        "version_string": "1.2.0 Release Candidate 1",
-        "hash": "e4411398537249e5360d11a70b01ecbf"
-    },
-    "cv6_letter_filter.txt": {
-        "global_cache": false,
-        "version_id": 1010051,
-        "version_string": "1.1.0 Release Candidate 1",
-        "hash": "13a4a02c365a44407beebb73dddbc554"
-    },
-    "cv6_logo.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "8c2857a9ad1d8f31659e35e904e20fa6"
-    },
-    "cv6_no_style.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d0b7ad4f3f230828955baad752602514"
-    },
-    "cv6_please_enter_only_one_icon_class.txt": {
-        "global_cache": false,
-        "version_id": 1030031,
-        "version_string": "1.3.0 Beta 1",
-        "hash": "7c1531977bb3532ec25e2b05767964b5"
-    },
-    "cv6_please_enter_valid_icon_classes.txt": {
-        "global_cache": false,
-        "version_id": 1030031,
-        "version_string": "1.3.0 Beta 1",
-        "hash": "a973a5434a10dc5395aa7b8cb3dedb69"
-    },
-    "cv6_please_enter_valid_tag.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "424a6f9f65f63ad1fcb450df05af80a8"
-    },
-    "cv6_please_remove_disallowed_icon_classes_x.txt": {
-        "global_cache": false,
-        "version_id": 1040170,
-        "version_string": "1.4.1",
-        "hash": "d6fd4faa6ec5d3d4f89ffb11022451e6"
-    },
-    "cv6_please_remove_unknown_icon_classes_x.txt": {
-        "global_cache": false,
-        "version_id": 1030031,
-        "version_string": "1.3.0 Beta 1",
-        "hash": "e9b6b644ea9bed3a0dbc58b861dd5ca8"
-    },
-    "cv6_remove_filter.txt": {
-        "global_cache": false,
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "hash": "481656bd7338a059d555ff8a623c855c"
-    },
-    "cv6_slug_must_be_unique.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "88527f107fe355b1518fd6fcebcf0e13"
-    },
-    "cv6_sort_abc.txt": {
-        "global_cache": false,
-        "version_id": 1020170,
-        "version_string": "1.2.1",
-        "hash": "9cb6d4aa439286915d68645ba8d56a8e"
-    },
-    "cv6_system_field_cannot_deleted.txt": {
-        "global_cache": false,
-        "version_id": 1020052,
-        "version_string": "1.2.0 Release Candidate 2",
-        "hash": "e1fd4e861ed58403d135b1fe1dfb5e6f"
-    },
-    "cv6_tag.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "c101058e7ea21bbbf2a5ac893088e90b"
-    },
-    "cv6_unknown_fa_icon.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "7cea106b792b1db6db53fddda36971b4"
-    },
-    "cv6_xf_core.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "3398480aa52f0abfc5523340f32916e9"
-    },
-    "option.cv6CoreFaAnimation.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "54d6e900315f9ee993c1757946141ce9"
-    },
-    "option.cv6CoreFaRotation.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "d55ddaf9bdb211acb3561e85e31ca390"
-    },
-    "option.cv6CoreFaStyle.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "7dc6075bbd19f38e0f7b6ab0361e9fa6"
-    },
-    "option.cv6CoreImageSample.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "08d94764ed529234818eea564cb1847e"
-    },
-    "option.cv6IconSample.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "efad35f54c963a60e5143302f17c3019"
-    },
-    "option.cv6LetterRegExp.txt": {
-        "global_cache": false,
-        "version_id": 1010070,
-        "version_string": "1.1.0",
-        "hash": "2d562e494977fe835b73c67ffb2dd4c2"
-    },
-    "option.cv6MarkEmptyLetter.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "fb80ff71052127669969ec4a7e99460b"
-    },
-    "option.cv6RemoveTab.txt": {
-        "global_cache": false,
-        "version_id": 1010070,
-        "version_string": "1.1.0",
-        "hash": "3d6af8ad7e8ccceece1d844b570e7cb6"
-    },
-    "option.cv6ReplaceXF.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "2b81389ec37399b30da54fd1ad297897"
-    },
-    "option.cv6ShowIconHelper.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "014dfd2ca61f4dc34d4881ede54035a5"
-    },
-    "option.cv6ShowNumberTab.txt": {
-        "global_cache": false,
-        "version_id": 1010051,
-        "version_string": "1.1.0 Release Candidate 1",
-        "hash": "37f27069b6b0cc85c6641bc44772926c"
-    },
-    "option.cv6ShowOthersTab.txt": {
-        "global_cache": false,
-        "version_id": 1010051,
-        "version_string": "1.1.0 Release Candidate 1",
-        "hash": "29b1a40f8550f43a26cd20fd8e2731b7"
-    },
-    "option.cv6extraFaIcons.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d1758444a6dfbc2f51f30e5069c0bbec"
-    },
-    "option_explain.cv6CoreFaAnimation.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "6327518e69c6202b3b4e862308eb4023"
-    },
-    "option_explain.cv6CoreFaRotation.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "523baec9cdfa31e073539fb32f6f5e0c"
-    },
-    "option_explain.cv6CoreFaStyle.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "ddf13684d4be36e182b0f9fb2fe83d98"
-    },
-    "option_explain.cv6CoreImageSample.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "fa33cb2a5f0d7178d2948b9a51b2c8a9"
-    },
-    "option_explain.cv6IconSample.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "31bad84d932bd1a4ce30ad33c7eb40f3"
-    },
-    "option_explain.cv6LetterRegExp.txt": {
-        "global_cache": false,
-        "version_id": 1010070,
-        "version_string": "1.1.0",
-        "hash": "b46824af80c302267a23568fd2d4e5f6"
-    },
-    "option_explain.cv6MarkEmptyLetter.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "56e79de3c4f4261c13768f5008b6d158"
-    },
-    "option_explain.cv6RemoveTab.txt": {
-        "global_cache": false,
-        "version_id": 1010070,
-        "version_string": "1.1.0",
-        "hash": "bc777290b3ca2d12907e4b4271b477cc"
-    },
-    "option_explain.cv6ReplaceXF.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "753a89fac15037d1e281530e253ace29"
-    },
-    "option_explain.cv6ShowIconHelper.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "33c2c13cffb77b83355b357d2d956278"
-    },
-    "option_explain.cv6ShowNumberTab.txt": {
-        "global_cache": false,
-        "version_id": 1010051,
-        "version_string": "1.1.0 Release Candidate 1",
-        "hash": "2a6da9c225a34b69e71fafe3d431bac4"
-    },
-    "option_explain.cv6ShowOthersTab.txt": {
-        "global_cache": false,
-        "version_id": 1010051,
-        "version_string": "1.1.0 Release Candidate 1",
-        "hash": "a194254214680bb8fa2267c1c485a2e7"
-    },
-    "option_explain.cv6extraFaIcons.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "0afd48da890154e05fe00c5fa12ced65"
-    },
-    "option_group.cv6Core.txt": {
-        "global_cache": false,
-        "version_id": 1030031,
-        "version_string": "1.3.0 Beta 1",
-        "hash": "b9ab33dca692b0aae005166d23d56c68"
-    },
-    "option_group.cv6LetterIndex.txt": {
-        "global_cache": false,
-        "version_id": 1030031,
-        "version_string": "1.3.0 Beta 1",
-        "hash": "95c91b4bc7159f649bed8f12c4785c4b"
-    },
-    "option_group_description.cv6Core.txt": {
-        "global_cache": false,
-        "version_id": 1030031,
-        "version_string": "1.3.0 Beta 1",
-        "hash": "0c9dfdb270977e649bc8cf0009a1f250"
-    },
-    "option_group_description.cv6LetterIndex.txt": {
-        "global_cache": false,
-        "version_id": 1020053,
-        "version_string": "1.2.0 Release Candidate 3",
-        "hash": "5fc6078aee0e64f092ce9d056bff4aed"
-    },
-    "style_prop.cv6IndexTabActive.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "c668258db520c6994222ea7556c24af0"
-    },
-    "style_prop.cv6IndexTabBasic.txt": {
-        "global_cache": false,
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "hash": "0cbf55cd4fa859bb022dbebca1f5a38d"
-    },
-    "style_prop.cv6IndexTabHover.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "b56ba99fedb8ef2e1bc71741dd98e30b"
-    },
-    "style_prop.cv6IndexTabNoResult.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "f32f799146d4b29541230baad88283ea"
-    },
-    "style_prop.cv6IndexTabSize.txt": {
-        "global_cache": false,
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "hash": "db95b12b2514ab0500e626797e895fdc"
-    },
-    "style_prop_desc.cv6IndexTabActive.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "style_prop_desc.cv6IndexTabBasic.txt": {
-        "global_cache": false,
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "hash": "ee907ba034052d96786fae0e1275ee0c"
-    },
-    "style_prop_desc.cv6IndexTabHover.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "style_prop_desc.cv6IndexTabNoResult.txt": {
-        "global_cache": false,
-        "version_id": 1020031,
-        "version_string": "1.2.0 Beta 1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "style_prop_desc.cv6IndexTabSize.txt": {
-        "global_cache": false,
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "hash": "d41d8cd98f00b204e9800998ecf8427e"
-    },
-    "style_prop_group.cv6Core.txt": {
-        "global_cache": false,
-        "version_id": 1020070,
-        "version_string": "1.2.0",
-        "hash": "024d3be90ea2141a95a482761c5b9133"
-    },
-    "style_prop_group.cv6Indexable.txt": {
-        "global_cache": false,
-        "version_id": 1020070,
-        "version_string": "1.2.0",
-        "hash": "127ce1d807a14e35cf4dc5d7bc1dbc29"
-    },
-    "style_prop_group_desc.cv6Core.txt": {
-        "global_cache": false,
-        "version_id": 1000070,
-        "version_string": "1.0.0",
-        "hash": "8415ab619d6c1271e1e4dbc53a02f52f"
-    },
-    "style_prop_group_desc.cv6Indexable.txt": {
-        "global_cache": false,
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "hash": "55d11f1bca24d88e7d31b73040d4835f"
-    }
+    "admin_navigation.cv6IconMigration.txt":  {
+                                                  "global_cache":  false,
+                                                  "version_id":  1050270,
+                                                  "version_string":  "1.5.2",
+                                                  "hash":  "19f59b74448f6a27519db281a44e4b12"
+                                              },
+    "cron_entry.cv6CoreAssetCleanup.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1060470,
+                                               "version_string":  "1.6.4",
+                                               "hash":  "e63f594f28309959f33f712b4eb1c6f7"
+                                           },
+    "custom_bb_code_desc.book.txt":  {
+                                         "global_cache":  false,
+                                         "version_id":  1020031,
+                                         "version_string":  "1.2.0 Beta 1",
+                                         "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                     },
+    "custom_bb_code_example.book.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1020031,
+                                            "version_string":  "1.2.0 Beta 1",
+                                            "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                        },
+    "custom_bb_code_output.book.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1020031,
+                                           "version_string":  "1.2.0 Beta 1",
+                                           "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                       },
+    "custom_bb_code_title.book.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1060370,
+                                          "version_string":  "1.6.3",
+                                          "hash":  "c148d619a2f2c850d846de0297621b0c"
+                                      },
+    "cv6_active.txt":  {
+                           "global_cache":  false,
+                           "version_id":  1020053,
+                           "version_string":  "1.2.0 Release Candidate 3",
+                           "hash":  "4d3d769b812b6faa6b76e1a8abaece2d"
+                       },
+    "cv6_active_hint.txt":  {
+                                "global_cache":  false,
+                                "version_id":  1020053,
+                                "version_string":  "1.2.0 Release Candidate 3",
+                                "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                            },
+    "cv6_all_cv6_addons.txt":  {
+                                   "global_cache":  false,
+                                   "version_id":  1020031,
+                                   "version_string":  "1.2.0 Beta 1",
+                                   "hash":  "75a0d21d01fa82dea2ddd14b8b40f86a"
+                               },
+    "cv6_az.txt":  {
+                       "global_cache":  false,
+                       "version_id":  1020070,
+                       "version_string":  "1.2.0",
+                       "hash":  "07e8096578033a82e68e57f2d0d288b7"
+                   },
+    "cv6_copyright_base.txt":  {
+                                   "global_cache":  false,
+                                   "version_id":  1020053,
+                                   "version_string":  "1.2.0 Release Candidate 3",
+                                   "hash":  "9970388838f6cab853bb6bda4ae3cbc5"
+                               },
+    "cv6_core_asset_svg_not_allowed.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1060470,
+                                               "version_string":  "1.6.4",
+                                               "hash":  "be9547a3676ff52904460316f571a01d"
+                                           },
+    "cv6_core_asset_webp_always.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1060470,
+                                           "version_string":  "1.6.4",
+                                           "hash":  "ef4bef103c21f57a5ef3914107be0bd8"
+                                       },
+    "cv6_core_asset_webp_follow_xf.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1060470,
+                                              "version_string":  "1.6.4",
+                                              "hash":  "327161e29411bdea0819207dee5b5f4e"
+                                          },
+    "cv6_core_asset_webp_never.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1060470,
+                                          "version_string":  "1.6.4",
+                                          "hash":  "8530196d8e8545aa0296eb3c236ebfc3"
+                                      },
+    "cv6_core_gemini_api_key_placeholder.txt":  {
+                                                    "global_cache":  false,
+                                                    "version_id":  1060470,
+                                                    "version_string":  "1.6.4",
+                                                    "hash":  "ec45db4a2532d82b1e5a2a38612572e1"
+                                                },
+    "cv6_core_gemini_config_override.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "94197ee161266801aa6b31c75cbe2766"
+                                            },
+    "cv6_core_gemini_invalid_model.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1060470,
+                                              "version_string":  "1.6.4",
+                                              "hash":  "5bbb3a3c83f725f3db920ee0f404f981"
+                                          },
+    "cv6_core_gemini_test_button.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1060470,
+                                            "version_string":  "1.6.4",
+                                            "hash":  "39838db537c95bc8df810c5601601d5b"
+                                        },
+    "cv6_core_gemini_test_failed.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1060470,
+                                            "version_string":  "1.6.4",
+                                            "hash":  "6aba596af5d35ccae4f719445f182fbf"
+                                        },
+    "cv6_core_gemini_test_invalid_response.txt":  {
+                                                      "global_cache":  false,
+                                                      "version_id":  1060470,
+                                                      "version_string":  "1.6.4",
+                                                      "hash":  "26ba50c67662cb112456e56d11544337"
+                                                  },
+    "cv6_core_gemini_test_missing_key.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1060470,
+                                                 "version_string":  "1.6.4",
+                                                 "hash":  "ffb32c168e9030b32c642b63d7d3f498"
+                                             },
+    "cv6_core_gemini_test_network_error.txt":  {
+                                                   "global_cache":  false,
+                                                   "version_id":  1060470,
+                                                   "version_string":  "1.6.4",
+                                                   "hash":  "c5964a72c5c47f691ffa33e25a5a10ab"
+                                               },
+    "cv6_core_gemini_test_reply_label.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1060470,
+                                                 "version_string":  "1.6.4",
+                                                 "hash":  "75a8a525135b0815030da2c4d4fce67c"
+                                             },
+    "cv6_core_gemini_test_status_configured_config.txt":  {
+                                                              "global_cache":  false,
+                                                              "version_id":  1060470,
+                                                              "version_string":  "1.6.4",
+                                                              "hash":  "2af42dc2f2464de285cdbb662e9788f5"
+                                                          },
+    "cv6_core_gemini_test_status_configured_option.txt":  {
+                                                              "global_cache":  false,
+                                                              "version_id":  1060470,
+                                                              "version_string":  "1.6.4",
+                                                              "hash":  "0d9fde2b90e919b2cfeb4af4780f9f4a"
+                                                          },
+    "cv6_core_gemini_test_status_missing.txt":  {
+                                                    "global_cache":  false,
+                                                    "version_id":  1060470,
+                                                    "version_string":  "1.6.4",
+                                                    "hash":  "c2e282c75b50df6588742ff875cbc1d5"
+                                                },
+    "cv6_core_gemini_test_success.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1060470,
+                                             "version_string":  "1.6.4",
+                                             "hash":  "ec088170be12267461cdbb4462cee782"
+                                         },
+    "cv6_core_gemini_test_testing.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1060470,
+                                             "version_string":  "1.6.4",
+                                             "hash":  "2df77e35e4fc4fa11555116f1c3eb58f"
+                                         },
+    "cv6_core_icon_picker_all_sets.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1060470,
+                                              "version_string":  "1.6.4",
+                                              "hash":  "1e77db830e19e726b1484bd3cf05868a"
+                                          },
+    "cv6_core_icon_picker_cat_docs.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1060470,
+                                              "version_string":  "1.6.4",
+                                              "hash":  "5f41d21713910b027059607022510239"
+                                          },
+    "cv6_core_icon_picker_cat_people.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "f37cd184cd136d9f5b281b16ea4d6fbd"
+                                            },
+    "cv6_core_icon_picker_cat_places.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "7d3aab9704955d1d52c4a5250be20ec4"
+                                            },
+    "cv6_core_icon_picker_cat_popular.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1060470,
+                                                 "version_string":  "1.6.4",
+                                                 "hash":  "2cc1943d4c0b46bfcf503a75c44f988b"
+                                             },
+    "cv6_core_icon_picker_cat_recent.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "dae52b80711ee1029c7006f95018d300"
+                                            },
+    "cv6_core_icon_picker_cat_rpg.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1060470,
+                                             "version_string":  "1.6.4",
+                                             "hash":  "6be628c579184931cfb98b23daf16570"
+                                         },
+    "cv6_core_icon_picker_cat_status.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "78700f809e32ee400ef45d74331471e2"
+                                            },
+    "cv6_core_icon_picker_cat_suggested.txt":  {
+                                                   "global_cache":  false,
+                                                   "version_id":  1060470,
+                                                   "version_string":  "1.6.4",
+                                                   "hash":  "d67bbcea2a24d106bd77e14978b44691"
+                                               },
+    "cv6_core_icon_picker_change.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1060470,
+                                            "version_string":  "1.6.4",
+                                            "hash":  "d38b0283d6edb888912c732fc5f0ecfa"
+                                        },
+    "cv6_core_icon_picker_choose.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1060470,
+                                            "version_string":  "1.6.4",
+                                            "hash":  "d15e29a70a0e21f0c31c2acd2eccf3ee"
+                                        },
+    "cv6_core_icon_picker_close.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1060470,
+                                           "version_string":  "1.6.4",
+                                           "hash":  "d3d2e617335f08df83599665eef8a418"
+                                       },
+    "cv6_core_icon_picker_invalid_frontend_icon.txt":  {
+                                                           "global_cache":  false,
+                                                           "version_id":  1060470,
+                                                           "version_string":  "1.6.4",
+                                                           "hash":  "e036caed62bb64b13c02d5b6fbc0f2f1"
+                                                       },
+    "cv6_core_icon_picker_load_more.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1060470,
+                                               "version_string":  "1.6.4",
+                                               "hash":  "a2228ccbe0369c108c0a2d522670b7de"
+                                           },
+    "cv6_core_icon_picker_loading.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1060470,
+                                             "version_string":  "1.6.4",
+                                             "hash":  "604f42d7e638be17a281b6bc1c9b5e00"
+                                         },
+    "cv6_core_icon_picker_no_recent.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1060470,
+                                               "version_string":  "1.6.4",
+                                               "hash":  "3025778f970634409b0f48064e561798"
+                                           },
+    "cv6_core_icon_picker_no_results.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "ed0bcbf9dbb8a52a9eba0a526a8acc69"
+                                            },
+    "cv6_core_icon_picker_none.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1060470,
+                                          "version_string":  "1.6.4",
+                                          "hash":  "53bfe083ba87cd5c5abe417d952fd63e"
+                                      },
+    "cv6_core_icon_picker_remove.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1060470,
+                                            "version_string":  "1.6.4",
+                                            "hash":  "1063e38cb53d94d386f21227fcd84717"
+                                        },
+    "cv6_core_icon_picker_search_clear.txt":  {
+                                                  "global_cache":  false,
+                                                  "version_id":  1060470,
+                                                  "version_string":  "1.6.4",
+                                                  "hash":  "9983381c21069a3d6e4432e0aaea0079"
+                                              },
+    "cv6_core_icon_picker_search_placeholder.txt":  {
+                                                        "global_cache":  false,
+                                                        "version_id":  1060470,
+                                                        "version_string":  "1.6.4",
+                                                        "hash":  "ce73558bd7f84f586253a2570c9ada63"
+                                                    },
+    "cv6_delete_selected.txt":  {
+                                    "global_cache":  false,
+                                    "version_id":  1020053,
+                                    "version_string":  "1.2.0 Release Candidate 3",
+                                    "hash":  "d3b206d196cd6be3a2764c1fb90b200f"
+                                },
+    "cv6_description.txt":  {
+                                "global_cache":  false,
+                                "version_id":  1020053,
+                                "version_string":  "1.2.0 Release Candidate 3",
+                                "hash":  "b5a7adde1af5c87d7fd797b6245c2a39"
+                            },
+    "cv6_fa_animation.txt":  {
+                                 "global_cache":  false,
+                                 "version_id":  1000070,
+                                 "version_string":  "1.0.0",
+                                 "hash":  "d6b6b668dbca9d4fe774bb654226ebe3"
+                             },
+    "cv6_fa_fa_flip_horizontal.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1000070,
+                                          "version_string":  "1.0.0",
+                                          "hash":  "2f96dd2b9788ed9ecbc6f41c312bf455"
+                                      },
+    "cv6_fa_fa_flip_vertical.txt":  {
+                                        "global_cache":  false,
+                                        "version_id":  1000070,
+                                        "version_string":  "1.0.0",
+                                        "hash":  "8373d2f18e29920f78459f34d71040ad"
+                                    },
+    "cv6_fa_fa_pulse.txt":  {
+                                "global_cache":  false,
+                                "version_id":  1000070,
+                                "version_string":  "1.0.0",
+                                "hash":  "ec8374db32bacb4cd9760199ec42819e"
+                            },
+    "cv6_fa_fa_rotate_180.txt":  {
+                                     "global_cache":  false,
+                                     "version_id":  1000070,
+                                     "version_string":  "1.0.0",
+                                     "hash":  "21309901777804a1544feb60223f2acf"
+                                 },
+    "cv6_fa_fa_rotate_270.txt":  {
+                                     "global_cache":  false,
+                                     "version_id":  1000070,
+                                     "version_string":  "1.0.0",
+                                     "hash":  "785cc9e7c3bff6a08f012f0b776b161b"
+                                 },
+    "cv6_fa_fa_rotate_90.txt":  {
+                                    "global_cache":  false,
+                                    "version_id":  1000070,
+                                    "version_string":  "1.0.0",
+                                    "hash":  "fa85e556375bb0c120972b0ba510c264"
+                                },
+    "cv6_fa_fa_spin.txt":  {
+                               "global_cache":  false,
+                               "version_id":  1000070,
+                               "version_string":  "1.0.0",
+                               "hash":  "b1fa8861c9c88ba7c0fbc872a82e5036"
+                           },
+    "cv6_fa_fab.txt":  {
+                           "global_cache":  false,
+                           "version_id":  1000070,
+                           "version_string":  "1.0.0",
+                           "hash":  "d6ebe4a06f770f4ccb28ae623d768279"
+                       },
+    "cv6_fa_fad.txt":  {
+                           "global_cache":  false,
+                           "version_id":  1000070,
+                           "version_string":  "1.0.0",
+                           "hash":  "7d7cec92dc77e6966e81fb5fce81bee5"
+                       },
+    "cv6_fa_fal.txt":  {
+                           "global_cache":  false,
+                           "version_id":  1000070,
+                           "version_string":  "1.0.0",
+                           "hash":  "9914a0ce04a7b7b6a8e39bec55064b82"
+                       },
+    "cv6_fa_far.txt":  {
+                           "global_cache":  false,
+                           "version_id":  1000070,
+                           "version_string":  "1.0.0",
+                           "hash":  "d2203cb1237cb6460cbad94564e39345"
+                       },
+    "cv6_fa_fas.txt":  {
+                           "global_cache":  false,
+                           "version_id":  1000070,
+                           "version_string":  "1.0.0",
+                           "hash":  "e41480b6bbfbf7407974a88d3d34f4fa"
+                       },
+    "cv6_fa_format.txt":  {
+                              "global_cache":  false,
+                              "version_id":  1000070,
+                              "version_string":  "1.0.0",
+                              "hash":  "ebd9bec4d70abc789d439c1f136b0538"
+                          },
+    "cv6_fa_rotation.txt":  {
+                                "global_cache":  false,
+                                "version_id":  1000070,
+                                "version_string":  "1.0.0",
+                                "hash":  "f1a42bd417390fc63b030a519624607a"
+                            },
+    "cv6_fa_solid.txt":  {
+                             "global_cache":  false,
+                             "version_id":  1000070,
+                             "version_string":  "1.0.0",
+                             "hash":  "e41480b6bbfbf7407974a88d3d34f4fa"
+                         },
+    "cv6_fa_style.txt":  {
+                             "global_cache":  false,
+                             "version_id":  1000070,
+                             "version_string":  "1.0.0",
+                             "hash":  "ae284f900f9d6e21ba69144cfc91e41b"
+                         },
+    "cv6_icon_style_based.txt":  {
+                                     "global_cache":  false,
+                                     "version_id":  1000070,
+                                     "version_string":  "1.0.0",
+                                     "hash":  "e97036c615b0af6a79f0bc293cdb6442"
+                                 },
+    "cv6_invalid_class.txt":  {
+                                  "global_cache":  false,
+                                  "version_id":  1020031,
+                                  "version_string":  "1.2.0 Beta 1",
+                                  "hash":  "49dcb266603ea51919c2dd020e4a55f2"
+                              },
+    "cv6_is_active.txt":  {
+                              "global_cache":  false,
+                              "version_id":  1020051,
+                              "version_string":  "1.2.0 Release Candidate 1",
+                              "hash":  "e4411398537249e5360d11a70b01ecbf"
+                          },
+    "cv6_letter_filter.txt":  {
+                                  "global_cache":  false,
+                                  "version_id":  1010051,
+                                  "version_string":  "1.1.0 Release Candidate 1",
+                                  "hash":  "13a4a02c365a44407beebb73dddbc554"
+                              },
+    "cv6_logo.txt":  {
+                         "global_cache":  false,
+                         "version_id":  1020053,
+                         "version_string":  "1.2.0 Release Candidate 3",
+                         "hash":  "8c2857a9ad1d8f31659e35e904e20fa6"
+                     },
+    "cv6_no_style.txt":  {
+                             "global_cache":  false,
+                             "version_id":  1020031,
+                             "version_string":  "1.2.0 Beta 1",
+                             "hash":  "d0b7ad4f3f230828955baad752602514"
+                         },
+    "cv6_please_enter_only_one_icon_class.txt":  {
+                                                     "global_cache":  false,
+                                                     "version_id":  1030031,
+                                                     "version_string":  "1.3.0 Beta 1",
+                                                     "hash":  "7c1531977bb3532ec25e2b05767964b5"
+                                                 },
+    "cv6_please_enter_valid_icon_classes.txt":  {
+                                                    "global_cache":  false,
+                                                    "version_id":  1030031,
+                                                    "version_string":  "1.3.0 Beta 1",
+                                                    "hash":  "a973a5434a10dc5395aa7b8cb3dedb69"
+                                                },
+    "cv6_please_enter_valid_tag.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1020053,
+                                           "version_string":  "1.2.0 Release Candidate 3",
+                                           "hash":  "424a6f9f65f63ad1fcb450df05af80a8"
+                                       },
+    "cv6_please_remove_disallowed_icon_classes_x.txt":  {
+                                                            "global_cache":  false,
+                                                            "version_id":  1040170,
+                                                            "version_string":  "1.4.1",
+                                                            "hash":  "d6fd4faa6ec5d3d4f89ffb11022451e6"
+                                                        },
+    "cv6_please_remove_unknown_icon_classes_x.txt":  {
+                                                         "global_cache":  false,
+                                                         "version_id":  1030031,
+                                                         "version_string":  "1.3.0 Beta 1",
+                                                         "hash":  "e9b6b644ea9bed3a0dbc58b861dd5ca8"
+                                                     },
+    "cv6_remove_filter.txt":  {
+                                  "global_cache":  false,
+                                  "version_id":  1000170,
+                                  "version_string":  "1.0.1",
+                                  "hash":  "481656bd7338a059d555ff8a623c855c"
+                              },
+    "cv6_slug_must_be_unique.txt":  {
+                                        "global_cache":  false,
+                                        "version_id":  1020053,
+                                        "version_string":  "1.2.0 Release Candidate 3",
+                                        "hash":  "88527f107fe355b1518fd6fcebcf0e13"
+                                    },
+    "cv6_sort_abc.txt":  {
+                             "global_cache":  false,
+                             "version_id":  1020170,
+                             "version_string":  "1.2.1",
+                             "hash":  "9cb6d4aa439286915d68645ba8d56a8e"
+                         },
+    "cv6_system_field_cannot_deleted.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1020052,
+                                                "version_string":  "1.2.0 Release Candidate 2",
+                                                "hash":  "e1fd4e861ed58403d135b1fe1dfb5e6f"
+                                            },
+    "cv6_tag.txt":  {
+                        "global_cache":  false,
+                        "version_id":  1020053,
+                        "version_string":  "1.2.0 Release Candidate 3",
+                        "hash":  "c101058e7ea21bbbf2a5ac893088e90b"
+                    },
+    "cv6_unknown_fa_icon.txt":  {
+                                    "global_cache":  false,
+                                    "version_id":  1020031,
+                                    "version_string":  "1.2.0 Beta 1",
+                                    "hash":  "7cea106b792b1db6db53fddda36971b4"
+                                },
+    "cv6_xf_core.txt":  {
+                            "global_cache":  false,
+                            "version_id":  1020031,
+                            "version_string":  "1.2.0 Beta 1",
+                            "hash":  "3398480aa52f0abfc5523340f32916e9"
+                        },
+    "option.cv6AssetWebpMode.txt":  {
+                                        "global_cache":  false,
+                                        "version_id":  1060470,
+                                        "version_string":  "1.6.4",
+                                        "hash":  "ff50ea09df7ce864b018e25f89a97435"
+                                    },
+    "option.cv6AssetWebpQuality.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1060470,
+                                           "version_string":  "1.6.4",
+                                           "hash":  "06740ff283701e40053c10ea27cdaaea"
+                                       },
+    "option.cv6CoreFaAnimation.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1000070,
+                                          "version_string":  "1.0.0",
+                                          "hash":  "54d6e900315f9ee993c1757946141ce9"
+                                      },
+    "option.cv6CoreFaRotation.txt":  {
+                                         "global_cache":  false,
+                                         "version_id":  1000070,
+                                         "version_string":  "1.0.0",
+                                         "hash":  "d55ddaf9bdb211acb3561e85e31ca390"
+                                     },
+    "option.cv6CoreFaStyle.txt":  {
+                                      "global_cache":  false,
+                                      "version_id":  1000070,
+                                      "version_string":  "1.0.0",
+                                      "hash":  "7dc6075bbd19f38e0f7b6ab0361e9fa6"
+                                  },
+    "option.cv6CoreImageSample.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1000070,
+                                          "version_string":  "1.0.0",
+                                          "hash":  "08d94764ed529234818eea564cb1847e"
+                                      },
+    "option.cv6FrontendIconProviders.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "945e403f458eb9f3da56f91195312b92"
+                                            },
+    "option.cv6FrontendIconSample.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1060470,
+                                             "version_string":  "1.6.4",
+                                             "hash":  "ea8f5ee665468db9a16a65aa260c30d3"
+                                         },
+    "option.cv6GeminiApiKey.txt":  {
+                                       "global_cache":  false,
+                                       "version_id":  1060470,
+                                       "version_string":  "1.6.4",
+                                       "hash":  "ea0f09299c03b2391079a8c255bfdd8b"
+                                   },
+    "option.cv6GeminiApiVersion.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1060470,
+                                           "version_string":  "1.6.4",
+                                           "hash":  "6409ba745a467ff225a621d3e2779504"
+                                       },
+    "option.cv6GeminiConnectorTest.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1060470,
+                                              "version_string":  "1.6.4",
+                                              "hash":  "d46fdae6102c3c9cf8c7de3c525d5d16"
+                                          },
+    "option.cv6GeminiDefaultModel.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1060470,
+                                             "version_string":  "1.6.4",
+                                             "hash":  "31131d0c85c301222a4ebffc3a38299d"
+                                         },
+    "option.cv6IconSample.txt":  {
+                                     "global_cache":  false,
+                                     "version_id":  1000070,
+                                     "version_string":  "1.0.0",
+                                     "hash":  "efad35f54c963a60e5143302f17c3019"
+                                 },
+    "option.cv6LetterRegExp.txt":  {
+                                       "global_cache":  false,
+                                       "version_id":  1010070,
+                                       "version_string":  "1.1.0",
+                                       "hash":  "2d562e494977fe835b73c67ffb2dd4c2"
+                                   },
+    "option.cv6MarkEmptyLetter.txt":  {
+                                          "global_cache":  false,
+                                          "version_id":  1020053,
+                                          "version_string":  "1.2.0 Release Candidate 3",
+                                          "hash":  "fb80ff71052127669969ec4a7e99460b"
+                                      },
+    "option.cv6RemoveTab.txt":  {
+                                    "global_cache":  false,
+                                    "version_id":  1010070,
+                                    "version_string":  "1.1.0",
+                                    "hash":  "3d6af8ad7e8ccceece1d844b570e7cb6"
+                                },
+    "option.cv6ReplaceXF.txt":  {
+                                    "global_cache":  false,
+                                    "version_id":  1020031,
+                                    "version_string":  "1.2.0 Beta 1",
+                                    "hash":  "2b81389ec37399b30da54fd1ad297897"
+                                },
+    "option.cv6ShowIconHelper.txt":  {
+                                         "global_cache":  false,
+                                         "version_id":  1000070,
+                                         "version_string":  "1.0.0",
+                                         "hash":  "014dfd2ca61f4dc34d4881ede54035a5"
+                                     },
+    "option.cv6ShowNumberTab.txt":  {
+                                        "global_cache":  false,
+                                        "version_id":  1010051,
+                                        "version_string":  "1.1.0 Release Candidate 1",
+                                        "hash":  "37f27069b6b0cc85c6641bc44772926c"
+                                    },
+    "option.cv6ShowOthersTab.txt":  {
+                                        "global_cache":  false,
+                                        "version_id":  1010051,
+                                        "version_string":  "1.1.0 Release Candidate 1",
+                                        "hash":  "29b1a40f8550f43a26cd20fd8e2731b7"
+                                    },
+    "option.cv6extraFaIcons.txt":  {
+                                       "global_cache":  false,
+                                       "version_id":  1020031,
+                                       "version_string":  "1.2.0 Beta 1",
+                                       "hash":  "d1758444a6dfbc2f51f30e5069c0bbec"
+                                   },
+    "option_explain.cv6AssetWebpMode.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1060470,
+                                                "version_string":  "1.6.4",
+                                                "hash":  "1635c02bbd8aacfb4891a25a167eb582"
+                                            },
+    "option_explain.cv6AssetWebpQuality.txt":  {
+                                                   "global_cache":  false,
+                                                   "version_id":  1060470,
+                                                   "version_string":  "1.6.4",
+                                                   "hash":  "695789bd2649cacc0e4382cefefb2e5a"
+                                               },
+    "option_explain.cv6CoreFaAnimation.txt":  {
+                                                  "global_cache":  false,
+                                                  "version_id":  1000070,
+                                                  "version_string":  "1.0.0",
+                                                  "hash":  "6327518e69c6202b3b4e862308eb4023"
+                                              },
+    "option_explain.cv6CoreFaRotation.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1000070,
+                                                 "version_string":  "1.0.0",
+                                                 "hash":  "523baec9cdfa31e073539fb32f6f5e0c"
+                                             },
+    "option_explain.cv6CoreFaStyle.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1000070,
+                                              "version_string":  "1.0.0",
+                                              "hash":  "ddf13684d4be36e182b0f9fb2fe83d98"
+                                          },
+    "option_explain.cv6CoreImageSample.txt":  {
+                                                  "global_cache":  false,
+                                                  "version_id":  1000070,
+                                                  "version_string":  "1.0.0",
+                                                  "hash":  "fa33cb2a5f0d7178d2948b9a51b2c8a9"
+                                              },
+    "option_explain.cv6FrontendIconProviders.txt":  {
+                                                        "global_cache":  false,
+                                                        "version_id":  1060470,
+                                                        "version_string":  "1.6.4",
+                                                        "hash":  "b8d3028874b648cf7ce6bcc0a0a2bfc3"
+                                                    },
+    "option_explain.cv6FrontendIconSample.txt":  {
+                                                     "global_cache":  false,
+                                                     "version_id":  1060470,
+                                                     "version_string":  "1.6.4",
+                                                     "hash":  "56048b2b5b0c47e4209498959d642d58"
+                                                 },
+    "option_explain.cv6GeminiApiKey.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1060470,
+                                               "version_string":  "1.6.4",
+                                               "hash":  "2850890fd7bb9f4bccc288abb8b808cc"
+                                           },
+    "option_explain.cv6GeminiApiVersion.txt":  {
+                                                   "global_cache":  false,
+                                                   "version_id":  1060470,
+                                                   "version_string":  "1.6.4",
+                                                   "hash":  "a4fa86e38af5ddfae93d7c1c0d4d1ea1"
+                                               },
+    "option_explain.cv6GeminiConnectorTest.txt":  {
+                                                      "global_cache":  false,
+                                                      "version_id":  1060470,
+                                                      "version_string":  "1.6.4",
+                                                      "hash":  "df52ecf498da5835caa8e6f6f4bf5f0f"
+                                                  },
+    "option_explain.cv6GeminiDefaultModel.txt":  {
+                                                     "global_cache":  false,
+                                                     "version_id":  1060470,
+                                                     "version_string":  "1.6.4",
+                                                     "hash":  "f173da3b5604b40c793258f6c0c4a59f"
+                                                 },
+    "option_explain.cv6IconSample.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1000070,
+                                             "version_string":  "1.0.0",
+                                             "hash":  "31bad84d932bd1a4ce30ad33c7eb40f3"
+                                         },
+    "option_explain.cv6LetterRegExp.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1010070,
+                                               "version_string":  "1.1.0",
+                                               "hash":  "b46824af80c302267a23568fd2d4e5f6"
+                                           },
+    "option_explain.cv6MarkEmptyLetter.txt":  {
+                                                  "global_cache":  false,
+                                                  "version_id":  1020053,
+                                                  "version_string":  "1.2.0 Release Candidate 3",
+                                                  "hash":  "56e79de3c4f4261c13768f5008b6d158"
+                                              },
+    "option_explain.cv6RemoveTab.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1010070,
+                                            "version_string":  "1.1.0",
+                                            "hash":  "bc777290b3ca2d12907e4b4271b477cc"
+                                        },
+    "option_explain.cv6ReplaceXF.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1020053,
+                                            "version_string":  "1.2.0 Release Candidate 3",
+                                            "hash":  "753a89fac15037d1e281530e253ace29"
+                                        },
+    "option_explain.cv6ShowIconHelper.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1020031,
+                                                 "version_string":  "1.2.0 Beta 1",
+                                                 "hash":  "33c2c13cffb77b83355b357d2d956278"
+                                             },
+    "option_explain.cv6ShowNumberTab.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1010051,
+                                                "version_string":  "1.1.0 Release Candidate 1",
+                                                "hash":  "2a6da9c225a34b69e71fafe3d431bac4"
+                                            },
+    "option_explain.cv6ShowOthersTab.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1010051,
+                                                "version_string":  "1.1.0 Release Candidate 1",
+                                                "hash":  "a194254214680bb8fa2267c1c485a2e7"
+                                            },
+    "option_explain.cv6extraFaIcons.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1020031,
+                                               "version_string":  "1.2.0 Beta 1",
+                                               "hash":  "0afd48da890154e05fe00c5fa12ced65"
+                                           },
+    "option_group.cv6Core.txt":  {
+                                     "global_cache":  false,
+                                     "version_id":  1030031,
+                                     "version_string":  "1.3.0 Beta 1",
+                                     "hash":  "b9ab33dca692b0aae005166d23d56c68"
+                                 },
+    "option_group.cv6Gemini.txt":  {
+                                       "global_cache":  false,
+                                       "version_id":  1060470,
+                                       "version_string":  "1.6.4",
+                                       "hash":  "5b51257fcbd395ec4cd874a70edfec04"
+                                   },
+    "option_group.cv6LetterIndex.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1030031,
+                                            "version_string":  "1.3.0 Beta 1",
+                                            "hash":  "95c91b4bc7159f649bed8f12c4785c4b"
+                                        },
+    "option_group_description.cv6Core.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1030031,
+                                                 "version_string":  "1.3.0 Beta 1",
+                                                 "hash":  "0c9dfdb270977e649bc8cf0009a1f250"
+                                             },
+    "option_group_description.cv6Gemini.txt":  {
+                                                   "global_cache":  false,
+                                                   "version_id":  1060470,
+                                                   "version_string":  "1.6.4",
+                                                   "hash":  "e08f17b92713a41d143c8142e649822c"
+                                               },
+    "option_group_description.cv6LetterIndex.txt":  {
+                                                        "global_cache":  false,
+                                                        "version_id":  1020053,
+                                                        "version_string":  "1.2.0 Release Candidate 3",
+                                                        "hash":  "5fc6078aee0e64f092ce9d056bff4aed"
+                                                    },
+    "permission.cv6Ai_useAi.txt":  {
+                                       "global_cache":  false,
+                                       "version_id":  1060470,
+                                       "version_string":  "1.6.4",
+                                       "hash":  "afc97dbc13b11c92524cfc1ea1eab09c"
+                                   },
+    "permission_interface.cv6AiPermissions.txt":  {
+                                                      "global_cache":  false,
+                                                      "version_id":  1060470,
+                                                      "version_string":  "1.6.4",
+                                                      "hash":  "e8907bdfdd50e08b0da1120be99820cc"
+                                                  },
+    "style_prop.cv6IndexTabActive.txt":  {
+                                             "global_cache":  false,
+                                             "version_id":  1020031,
+                                             "version_string":  "1.2.0 Beta 1",
+                                             "hash":  "c668258db520c6994222ea7556c24af0"
+                                         },
+    "style_prop.cv6IndexTabBasic.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1000170,
+                                            "version_string":  "1.0.1",
+                                            "hash":  "0cbf55cd4fa859bb022dbebca1f5a38d"
+                                        },
+    "style_prop.cv6IndexTabHover.txt":  {
+                                            "global_cache":  false,
+                                            "version_id":  1020031,
+                                            "version_string":  "1.2.0 Beta 1",
+                                            "hash":  "b56ba99fedb8ef2e1bc71741dd98e30b"
+                                        },
+    "style_prop.cv6IndexTabNoResult.txt":  {
+                                               "global_cache":  false,
+                                               "version_id":  1020031,
+                                               "version_string":  "1.2.0 Beta 1",
+                                               "hash":  "f32f799146d4b29541230baad88283ea"
+                                           },
+    "style_prop.cv6IndexTabSize.txt":  {
+                                           "global_cache":  false,
+                                           "version_id":  1000170,
+                                           "version_string":  "1.0.1",
+                                           "hash":  "db95b12b2514ab0500e626797e895fdc"
+                                       },
+    "style_prop_desc.cv6IndexTabActive.txt":  {
+                                                  "global_cache":  false,
+                                                  "version_id":  1020031,
+                                                  "version_string":  "1.2.0 Beta 1",
+                                                  "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                              },
+    "style_prop_desc.cv6IndexTabBasic.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1000170,
+                                                 "version_string":  "1.0.1",
+                                                 "hash":  "ee907ba034052d96786fae0e1275ee0c"
+                                             },
+    "style_prop_desc.cv6IndexTabHover.txt":  {
+                                                 "global_cache":  false,
+                                                 "version_id":  1020031,
+                                                 "version_string":  "1.2.0 Beta 1",
+                                                 "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                             },
+    "style_prop_desc.cv6IndexTabNoResult.txt":  {
+                                                    "global_cache":  false,
+                                                    "version_id":  1020031,
+                                                    "version_string":  "1.2.0 Beta 1",
+                                                    "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                                },
+    "style_prop_desc.cv6IndexTabSize.txt":  {
+                                                "global_cache":  false,
+                                                "version_id":  1000170,
+                                                "version_string":  "1.0.1",
+                                                "hash":  "d41d8cd98f00b204e9800998ecf8427e"
+                                            },
+    "style_prop_group.cv6Core.txt":  {
+                                         "global_cache":  false,
+                                         "version_id":  1020070,
+                                         "version_string":  "1.2.0",
+                                         "hash":  "024d3be90ea2141a95a482761c5b9133"
+                                     },
+    "style_prop_group.cv6Indexable.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1020070,
+                                              "version_string":  "1.2.0",
+                                              "hash":  "127ce1d807a14e35cf4dc5d7bc1dbc29"
+                                          },
+    "style_prop_group_desc.cv6Core.txt":  {
+                                              "global_cache":  false,
+                                              "version_id":  1000070,
+                                              "version_string":  "1.0.0",
+                                              "hash":  "8415ab619d6c1271e1e4dbc53a02f52f"
+                                          },
+    "style_prop_group_desc.cv6Indexable.txt":  {
+                                                   "global_cache":  false,
+                                                   "version_id":  1000170,
+                                                   "version_string":  "1.0.1",
+                                                   "hash":  "55d11f1bca24d88e7d31b73040d4835f"
+                                               }
 }

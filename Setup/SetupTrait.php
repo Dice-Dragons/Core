@@ -298,5 +298,19 @@ trait SetupTrait
             $widget->delete();
         }
     }
+
+    /**
+     * Grants a flag permission to the Administrators user group (GROUP_ADMIN) by default,
+     * leaving all other user groups at Inherit/No. Existing explicit entries are preserved.
+     */
+    protected function applyAdminDefaultPermission(string $permissionGroupId, string $permissionId): void
+    {
+        $this->db()->query("
+            INSERT IGNORE INTO xf_permission_entry
+                (user_group_id, user_id, permission_group_id, permission_id, permission_value, permission_value_int)
+            VALUES
+                (?, 0, ?, ?, 'allow', 0)
+        ", [\XF\Entity\User::GROUP_ADMIN, $permissionGroupId, $permissionId]);
+    }
 }
 

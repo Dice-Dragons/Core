@@ -41,6 +41,52 @@ class IconProvider extends AbstractOption
         );
     }
 
+    public static function renderFrontendCheckbox(Option $option, array $htmlParams): string
+    {
+        /** @var IconProviderRepo $providerRepo */
+        $providerRepo = \XF::repository(IconProviderRepo::class);
+        $providers = $providerRepo->getAllProviders();
+
+        $optionValue = (array) ($option->option_value ?: []);
+        if (empty($optionValue)) {
+            // Inherit current active providers (cv6AllowedIconProviders) by default
+            $optionValue = (array) (\XF::options()->cv6AllowedIconProviders ?? ['fa' => true]);
+        }
+
+        $choices = [];
+        foreach ($providers as $id => $provider) {
+            $label = $provider->getTitle();
+            $hint = $id === 'fa' ? (string) \XF::phrase('cv6_core_icon_provider_fa_hint') : '';
+
+            $choices[$id] = [
+                'name' => "{$htmlParams['inputName']}[{$id}]",
+                'value' => 1,
+                'selected' => !empty($optionValue[$id]),
+                'label' => $label,
+                'hint' => $hint,
+            ];
+        }
+
+        $rowOptions = static::getRowOptions($option, $htmlParams);
+
+        return static::getTemplater()->formCheckBoxRow(
+            [],
+            $choices,
+            $rowOptions
+        );
+    }
+
+    public static function verifyFrontendOption(&$value, Option $option, string $optionId): bool
+    {
+        if ($option->isInsert() && empty($value)) {
+            $inherited = (array) (\XF::options()->cv6AllowedIconProviders ?? ['fa' => true]);
+            $value = !empty($inherited) ? $inherited : ['fa' => true];
+            return true;
+        }
+
+        return static::verifyOption($value, $option, $optionId);
+    }
+
     public static function verifyOption(&$value, Option $option, string $optionId): bool
     {
         if (!is_array($value)) {

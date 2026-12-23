@@ -1,0 +1,1 @@
+Default model identifier used by cv6 add-ons when no add-on-specific model override is set.

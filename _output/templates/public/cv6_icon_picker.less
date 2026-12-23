@@ -1,0 +1,448 @@
+.cv6IconPicker {
+	position: relative;
+	width: 100%;
+
+	&.is-open {
+		z-index: 401;
+	}
+
+	.is-hidden {
+		display: none !important;
+	}
+}
+
+.cv6IconPicker--compact {
+	.cv6IconPicker-trigger {
+		max-width: 340px;
+	}
+
+	.cv6IconPicker-panel {
+		width: 480px;
+		max-width: 100%;
+	}
+}
+
+.cv6IconPicker--mini {
+	display: inline-flex;
+	align-items: stretch;
+	width: auto;
+	max-width: 100%;
+	vertical-align: middle;
+
+	.cv6IconPicker-trigger {
+		display: inline-flex;
+		align-items: stretch;
+		width: auto;
+		min-height: 35px;
+
+		> .inputGroup-text + .inputGroup-text {
+			border-left: @xf-borderSize solid var(--input-border-light);
+		}
+	}
+
+	.cv6IconPicker-panel {
+		width: 420px;
+		max-width: 90vw;
+	}
+}
+
+.cv6IconPicker-inlineRow {
+	display: flex;
+	align-items: stretch;
+	gap: @xf-paddingMedium;
+
+	> .input {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+}
+
+.cv6IconPicker-trigger {
+	width: 100%;
+}
+
+.cv6IconPicker-preview {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	padding-left: @xf-paddingMedium;
+	padding-right: @xf-paddingMedium;
+	color: @xf-textColor;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+
+	svg,
+	.fa--xf {
+		width: 1em;
+		height: 1em;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.cv6IconPicker-placeholderIcon {
+		color: @xf-textColorMuted;
+		opacity: 0.6;
+	}
+}
+
+.cv6IconPicker-displayWrap {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+
+	> .input.cv6IconPicker-display {
+		width: 100%;
+		border-radius: 0;
+		border-left: @xf-borderSize solid var(--input-border-light);
+		border-right: 0;
+		padding-right: 30px;
+		cursor: pointer;
+		user-select: none;
+		min-width: 0;
+	}
+
+	&:hover .cv6IconPicker-inlineClear:not(.is-hidden),
+	&:focus-within .cv6IconPicker-inlineClear:not(.is-hidden) {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.inputGroup.cv6IconPicker-trigger > .cv6IconPicker-displayWrap + .inputGroup-text {
+	border-left: @xf-borderSize solid var(--input-border-light);
+}
+
+.cv6IconPicker-inlineClear {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: @xf-textColorMuted;
+	opacity: 0;
+	pointer-events: none;
+	.m-transition();
+
+	.button-text:empty {
+		display: none;
+	}
+
+	&:hover,
+	&:focus {
+		color: @xf-errorColor;
+		background: @xf-contentAltBg;
+	}
+
+	@media (hover: none) {
+		&:not(.is-hidden) {
+			opacity: 0.75;
+			pointer-events: auto;
+		}
+	}
+}
+
+.inputGroup.cv6IconPicker-trigger > .inputGroup-text.cv6IconPicker-btnAddon {
+	flex-shrink: 0;
+	cursor: pointer;
+	.m-transition();
+
+	&:hover {
+		background-color: @xf-contentHighlightBg;
+
+		.button {
+			color: @xf-textColor;
+		}
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		color: @xf-textColorDimmed;
+		white-space: nowrap;
+
+		&:hover,
+		&:active,
+		&:focus {
+			background: transparent;
+		}
+	}
+
+	.button.cv6IconPicker-toggleBtn--mini {
+		gap: 0;
+
+		.button-text:empty {
+			display: none;
+		}
+	}
+}
+
+.cv6IconPicker-panel {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 400;
+	width: 100%;
+	margin-top: @xf-paddingSmall;
+	background: @xf-contentBg;
+	border: @xf-borderSize solid @xf-borderColorHeavy;
+	border-radius: @xf-borderRadiusMedium;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	overflow: hidden;
+}
+
+.overlay .cv6IconPicker:not(.cv6IconPicker--mini) .cv6IconPicker-panel,
+.cv6IconPicker.is-inlinePanel .cv6IconPicker-panel {
+	position: static;
+	top: auto;
+	left: auto;
+	z-index: auto;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cv6IconPicker-header {
+	display: flex;
+	align-items: center;
+	gap: @xf-paddingSmall;
+	padding: @xf-paddingMedium;
+	background: @xf-contentAltBg;
+	border-bottom: @xf-borderSize solid @xf-borderColorLight;
+}
+
+.cv6IconPicker-searchWrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cv6IconPicker-searchIcon {
+	position: absolute;
+	left: 10px;
+	color: @xf-textColorMuted;
+	pointer-events: none;
+	font-size: 14px;
+}
+
+.cv6IconPicker-searchInput {
+	width: 100%;
+	padding-left: 32px;
+	padding-right: 32px;
+
+	&::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+}
+
+.cv6IconPicker-searchClear {
+	position: absolute;
+	right: 4px;
+	padding: 4px 6px;
+	min-width: 0;
+	color: @xf-textColorMuted;
+
+	&:hover {
+		color: @xf-textColor;
+	}
+}
+
+.cv6IconPicker-removeBtn {
+	flex-shrink: 0;
+	white-space: nowrap;
+
+	&:not([disabled]):not(.is-disabled):hover {
+		color: @xf-errorColor;
+		border-color: @xf-errorColor;
+	}
+}
+
+.cv6IconPicker-providers,
+.cv6IconPicker-categories {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: @xf-paddingSmall @xf-paddingMedium;
+	border-bottom: @xf-borderSize solid @xf-borderColorLight;
+	background: @xf-contentBg;
+}
+
+.cv6IconPicker-providers {
+	background: @xf-contentAltBg;
+}
+
+.cv6IconPicker-pill,
+.cv6IconPicker-catTab {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	flex: 0 0 auto;
+	padding: 5px 10px;
+	border: @xf-borderSize solid @xf-borderColor;
+	border-radius: 999px;
+	background: @xf-contentBg;
+	color: @xf-textColorDimmed;
+	font-size: @xf-fontSizeSmall;
+	font-weight: @xf-fontWeightNormal;
+	line-height: 1.2;
+	cursor: pointer;
+	white-space: nowrap;
+	.m-transition();
+
+	&:hover {
+		border-color: @xf-borderColorFeature;
+		color: @xf-textColor;
+	}
+
+	&:focus-visible {
+		outline: 2px solid @xf-textColorFeature;
+		outline-offset: 1px;
+	}
+
+	&.is-active {
+		background: @xf-contentHighlightBg;
+		border-color: @xf-borderColorFeature;
+		color: @xf-textColorFeature;
+		font-weight: @xf-fontWeightHeavy;
+	}
+
+	svg,
+	.fa--xf {
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+	}
+}
+
+.cv6IconPicker-body {
+	padding: @xf-paddingMedium;
+	max-height: 280px;
+	overflow-y: auto;
+}
+
+.cv6IconPicker-status {
+	padding: @xf-paddingLarge @xf-paddingMedium;
+	text-align: center;
+	font-size: @xf-fontSizeSmall;
+	color: @xf-textColorMuted;
+}
+
+.cv6IconPicker-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+	gap: 6px;
+}
+
+.cv6IconPicker-tile {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 46px;
+	padding: 0;
+	border: @xf-borderSize solid transparent;
+	border-radius: @xf-borderRadiusSmall;
+	background: @xf-contentAltBg;
+	color: @xf-textColor;
+	font-size: 21px;
+	line-height: 1;
+	cursor: pointer;
+	.m-transition();
+
+	svg,
+	.fa--xf {
+		width: 1em;
+		height: 1em;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+	}
+
+	&:hover {
+		background: @xf-contentHighlightBg;
+		border-color: @xf-borderColorFeature;
+		color: @xf-textColorFeature;
+	}
+
+	&:focus-visible {
+		outline: 2px solid @xf-textColorFeature;
+		outline-offset: 1px;
+	}
+
+	&.is-selected {
+		background: @xf-contentHighlightBg;
+		border-color: @xf-textColorFeature;
+		color: @xf-textColorFeature;
+		box-shadow: inset 0 0 0 1px @xf-textColorFeature;
+	}
+}
+
+.cv6IconPicker-moreWrap {
+	margin-top: @xf-paddingMedium;
+	text-align: center;
+}
+
+.cv6IconPicker-footer {
+	min-height: 36px;
+	padding: @xf-paddingSmall @xf-paddingMedium;
+	background: @xf-contentAltBg;
+	border-top: @xf-borderSize solid @xf-borderColorLight;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: @xf-paddingSmall;
+}
+
+.cv6IconPicker-hoverInfo {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: @xf-fontSizeSmaller;
+	color: @xf-textColorMuted;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cv6IconPicker-closeBtn {
+	flex-shrink: 0;
+}
+
+@media (max-width: @xf-responsiveNarrow) {
+	.cv6IconPicker-toggleBtn .js-cv6IconPickerToggleLabel {
+		display: none;
+	}
+
+	.cv6IconPicker-providers,
+	.cv6IconPicker-categories {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+
+	.cv6IconPicker-body {
+		max-height: 240px;
+	}
+}

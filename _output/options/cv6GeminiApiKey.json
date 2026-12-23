@@ -1,0 +1,13 @@
+{
+    "edit_format": "callback",
+    "edit_format_params": "cv6\\Core\\Option\\Gemini::renderApiKey",
+    "data_type": "string",
+    "sub_options": [],
+    "validation_class": "cv6\\Core\\Option\\Gemini",
+    "validation_method": "verifyApiKey",
+    "advanced": false,
+    "default_value": "",
+    "relations": {
+        "cv6Gemini": 100
+    }
+}

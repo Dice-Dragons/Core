@@ -1,0 +1,13 @@
+{
+    "edit_format": "template",
+    "edit_format_params": "template=cv6_options_template_frontend_icon",
+    "data_type": "string",
+    "sub_options": [],
+    "validation_class": "\\cv6\\Core\\Option\\Check",
+    "validation_method": "verifyValidFrontendIconOptional",
+    "advanced": true,
+    "default_value": "fa-dragon",
+    "relations": {
+        "debug": 3602
+    }
+}
