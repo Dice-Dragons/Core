@@ -1,8 +1,8 @@
 {
     "admin/cv6_admin_macros.html": {
-        "version_id": 1060170,
-        "version_string": "1.6.1",
-        "hash": "d75d18c045dc184c978e173855d6cd05"
+        "version_id": 1070070,
+        "version_string": "1.7.0",
+        "hash": "f1e6b468e029723842514b35c5eece84"
     },
     "admin/cv6_assetupload.html": {
         "version_id": 1050170,
@@ -10,9 +10,9 @@
         "hash": "e6ba6e346b230be029da66c39bb756aa"
     },
     "admin/cv6_core.less": {
-        "version_id": 1060470,
-        "version_string": "1.6.4",
-        "hash": "609042246345d697a848ebae4ef182e9"
+        "version_id": 1070070,
+        "version_string": "1.7.0",
+        "hash": "2a05611f5e63a9bbb305c3795cf5c777"
     },
     "admin/cv6_core_icon_migrate.html": {
         "version_id": 1050270,
@@ -64,6 +64,11 @@
         "version_string": "1.3.3",
         "hash": "44b7bee8fdfb039e3d4e736c6837241d"
     },
+    "admin/cv6_options_template_view_matrix.html": {
+        "version_id": 1070070,
+        "version_string": "1.7.0",
+        "hash": "f013e7b7f738e3cab087ef3d06fd41c2"
+    },
     "admin/cv6_style_fa_icon.html": {
         "version_id": 1040270,
         "version_string": "1.4.2",
@@ -78,6 +83,11 @@
         "version_id": 1040170,
         "version_string": "1.4.1",
         "hash": "f4afc55624bfe740ec53d441b5c45bbb"
+    },
+    "admin/cv6_submit_loading.html": {
+        "version_id": 1070070,
+        "version_string": "1.7.0",
+        "hash": "a49dc6cd071273a3a4ac3e797a9e953b"
     },
     "admin/option_template_cv6_node_select.html": {
         "version_id": 1030031,
@@ -113,5 +123,15 @@
         "version_id": 1020031,
         "version_string": "1.2.0 Beta 1",
         "hash": "da9b577fb3c1ad1d6ec36d514343c1c5"
+    },
+    "public/cv6_submit_loading.html": {
+        "version_id": 1070070,
+        "version_string": "1.7.0",
+        "hash": "a49dc6cd071273a3a4ac3e797a9e953b"
+    },
+    "public/cv6_submit_loading.less": {
+        "version_id": 1070070,
+        "version_string": "1.7.0",
+        "hash": "6494eae7592de08d2940445f8151bd34"
     }
 }

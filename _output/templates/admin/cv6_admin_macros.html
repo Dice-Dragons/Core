@@ -10,6 +10,78 @@
     <xf:js src="cv6/core/toggle.js" min="1" addon="cv6/Core" />
 </xf:macro>
 
+<xf:macro name="view_matrix_js">
+    <xf:css src="cv6_core.less" />
+    <xf:js src="cv6/core/view-matrix.js" min="1" addon="cv6/Core" />
+</xf:macro>
+
+<xf:macro name="view_matrix"
+    arg-inputName="!"
+    arg-items="!"
+    arg-activeValues="{{ [] }}"
+    arg-defaultValue=""
+    arg-label=""
+    arg-hint=""
+    arg-explain=""
+    arg-rowclass=""
+    arg-listedHtml=""
+    arg-viewHeader=""
+    arg-activeHeader=""
+    arg-defaultHeader=""
+    arg-enabledKey="enabled"
+    arg-defaultKey="default"
+    arg-requireOne="{{ true }}">
+    <xf:macro id="cv6_admin_macros::view_matrix_js" />
+    <xf:formrow label="{$label}" hint="{$hint}" explain="{$explain}" rowclass="formRow--cv6ViewMatrix{{ $rowclass ? ' ' . $rowclass : '' }}" rowtype="valueToEdge">
+        <xf:datalist class="cv6-viewMatrix"
+            data-xf-init="cv6-view-matrix"
+            data-require-one="{{ $requireOne ? '1' : '0' }}"
+            data-lock-title="{{ phrase('cv6_core_view_matrix_at_least_one')|for_attr }}">
+            <xf:datarow rowtype="header">
+                <xf:cell>{{ $viewHeader ?: phrase('cv6_core_view') }}</xf:cell>
+                <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">{{ $activeHeader ?: phrase('cv6_active') }}</xf:cell>
+                <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">{{ $defaultHeader ?: phrase('cv6_core_default') }}</xf:cell>
+            </xf:datarow>
+            <xf:foreach loop="$items" value="$item">
+                <xf:set var="$itemKey" value="{$item.key}" />
+                <xf:set var="$isActive" value="{{ ($activeValues && $activeValues.{$itemKey}) ? true : false }}" />
+                <xf:set var="$isDefault" value="{{ $isActive && ($defaultValue == $itemKey) }}" />
+                <xf:datarow rowclass="js-cv6ViewMatrixRow{{ !$isActive ? ' is-disabled' : '' }}" data-view-key="{$itemKey}">
+                    <xf:main label="{$item.label}" explain="{$item.explain}" />
+                    <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">
+                        <xf:checkbox standalone="true">
+                            <xf:option name="{$inputName}[{$enabledKey}][{$itemKey}]"
+                                value="1"
+                                selected="{$isActive}"
+                                class="js-cv6ViewMatrixActive"
+                                label="{{ ($activeHeader ?: phrase('cv6_active')) . ': ' . $item.label }}"
+                                hiddenlabel="true" />
+                        </xf:checkbox>
+                        <input type="hidden"
+                            name="{$inputName}[{$enabledKey}][{$itemKey}]"
+                            value="1"
+                            class="js-cv6ViewMatrixLockInput"
+                            disabled="disabled" />
+                    </xf:cell>
+                    <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">
+                        <xf:radio name="{$inputName}[{$defaultKey}]" standalone="true">
+                            <xf:option value="{$itemKey}"
+                                selected="{$isDefault}"
+                                disabled="{{ !$isActive }}"
+                                class="js-cv6ViewMatrixDefault"
+                                label="{{ ($defaultHeader ?: phrase('cv6_core_default')) . ': ' . $item.label }}"
+                                hiddenlabel="true" />
+                        </xf:radio>
+                    </xf:cell>
+                </xf:datarow>
+            </xf:foreach>
+        </xf:datalist>
+    </xf:formrow>
+    <xf:if is="$listedHtml is not empty">
+        {$listedHtml|raw}
+    </xf:if>
+</xf:macro>
+
 <xf:macro name="operator_select"
     arg-name="operator"
     arg-value=""

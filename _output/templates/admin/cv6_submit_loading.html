@@ -1,0 +1,16 @@
+<xf:macro id="loading_bar"
+	arg-text="!"
+	arg-rowclass=""
+	arg-icon="fa-spinner fa-spin">
+
+	<xf:css src="public:cv6_submit_loading.less" />
+	<xf:js src="cv6/core/submit-loading.js" min="1" addon="cv6/Core" />
+
+	<div class="block-row cv6-submitLoading {$rowclass}" data-xf-init="cv6-submit-loading" role="status" aria-live="polite">
+		<div class="cv6-submitLoading-text">
+			<xf:fa icon="{$icon}" />
+			<span>{$text}</span>
+		</div>
+		<div class="cv6-submitLoading-bar"><span></span></div>
+	</div>
+</xf:macro>

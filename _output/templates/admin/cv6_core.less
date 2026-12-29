@@ -355,3 +355,43 @@ ul.listColumns.cv6-listColumns {
 		color: @xf-textColor;
 	}
 }
+
+.formRow.formRow--cv6ViewMatrix.formRow--valueToEdge {
+	> dd {
+		> .formRow-explain,
+		> .formRow-error {
+			padding-left: @xf-formRowPaddingHInner;
+			padding-right: @xf-formRowPaddingHOuter;
+		}
+	}
+
+	@media (max-width: @xf-formResponsive) {
+		> dd {
+			> .formRow-explain,
+			> .formRow-error {
+				padding-left: @xf-formRowPaddingHOuter;
+				padding-right: @xf-formRowPaddingHOuter;
+			}
+		}
+	}
+}
+
+.cv6-viewMatrix {
+	.cv6-viewMatrix-cell {
+		text-align: center;
+		vertical-align: middle;
+		white-space: nowrap;
+
+		.iconic {
+			display: inline-block;
+			margin: 0;
+			vertical-align: middle;
+		}
+	}
+
+	.js-cv6ViewMatrixRow.is-disabled {
+		.dataList-cell--main {
+			opacity: 0.65;
+		}
+	}
+}

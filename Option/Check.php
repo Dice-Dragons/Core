@@ -22,7 +22,7 @@ class Check extends AbstractOption
             return true;
         }
 
-        $displayStyles = array_keys(\XF::app()->options()->cv6EnableSettingDisplay);
+        $displayStyles = array_keys((array) (\XF::app()->options()->cv6EnableSettingDisplay ?? []));
 
         if (!empty($displayStyles) && !in_array($value, $displayStyles))
         {
@@ -280,5 +280,167 @@ class Check extends AbstractOption
         {
             return static::verifyValidIconOptional($value, $option, $option_id);
         }
+    }
+
+    /**
+     * Normalizes a view-matrix option array into a clean canonical structure:
+     * `[$enabledKey => ['key' => true, ...], $defaultKey => 'key']`.
+     *
+     * Guarantees that when at least one key is known (from input, `$allowedKeys`, or `$fallbackDefault`),
+     * `enabled` contains at least one active key and `default` points to an active key.
+     *
+     * @param mixed $value Raw option value
+     * @param string[]|null $allowedKeys Optional whitelist of valid view keys
+     * @param string|null $fallbackDefault Optional fallback key when input has no active keys
+     * @param string $enabledKey Sub-key name for active flags (default: `enabled`)
+     * @param string $defaultKey Sub-key name for default view (default: `default`)
+     *
+     * @return array<string, mixed>
+     */
+    public static function normalizeViewMatrix(
+        $value,
+        ?array $allowedKeys = null,
+        ?string $fallbackDefault = null,
+        string $enabledKey = 'enabled',
+        string $defaultKey = 'default'
+    ): array {
+        $data = is_array($value) ? $value : [];
+
+        $allowedMap = null;
+        if ($allowedKeys !== null) {
+            $allowedMap = [];
+            foreach ($allowedKeys as $key) {
+                $keyStr = trim((string) $key);
+                if ($keyStr !== '') {
+                    $allowedMap[$keyStr] = true;
+                }
+            }
+        }
+
+        $rawEnabled = isset($data[$enabledKey]) && is_array($data[$enabledKey])
+            ? $data[$enabledKey]
+            : [];
+
+        $enabled = [];
+        foreach ($rawEnabled as $key => $flag) {
+            if (empty($flag)) {
+                continue;
+            }
+
+            $keyStr = trim((string) $key);
+            if ($keyStr === '') {
+                continue;
+            }
+
+            if ($allowedMap !== null && !isset($allowedMap[$keyStr])) {
+                continue;
+            }
+
+            $enabled[$keyStr] = true;
+        }
+
+        $rawDefault = isset($data[$defaultKey]) && is_scalar($data[$defaultKey])
+            ? trim((string) $data[$defaultKey])
+            : '';
+
+        if (empty($enabled)) {
+            if ($rawDefault !== '' && ($allowedMap === null || isset($allowedMap[$rawDefault]))) {
+                $enabled[$rawDefault] = true;
+            } elseif (
+                $fallbackDefault !== null
+                && trim($fallbackDefault) !== ''
+                && ($allowedMap === null || isset($allowedMap[trim($fallbackDefault)]))
+            ) {
+                $enabled[trim($fallbackDefault)] = true;
+            } elseif ($allowedMap !== null && !empty($allowedMap)) {
+                $firstAllowed = (string) array_key_first($allowedMap);
+                $enabled[$firstAllowed] = true;
+            }
+        }
+
+        $default = $rawDefault;
+        if ($default === '' || empty($enabled[$default])) {
+            $default = !empty($enabled) ? (string) array_key_first($enabled) : '';
+        }
+
+        return [
+            $enabledKey => $enabled,
+            $defaultKey => $default,
+        ];
+    }
+
+    /**
+     * Option validation callback for view-matrix options (`['enabled' => [...], 'default' => '...']`).
+     *
+     * Ensures at least one view remains active (falling back to the submitted default or option's
+     * default_value if possible, or reporting an error if no valid key can be determined) and forces
+     * `default` to reference an active view.
+     *
+     * Can be registered directly as `cv6\Core\Option\Check::verifyViewMatrix` or invoked from an
+     * add-on's own validation callback with an explicit `$allowedKeys` whitelist.
+     *
+     * @param mixed $value
+     * @param Option $option
+     * @param string $optionId
+     * @param string[]|null $allowedKeys
+     * @param string $enabledKey
+     * @param string $defaultKey
+     *
+     * @return bool
+     */
+    public static function verifyViewMatrix(
+        &$value,
+        Option $option,
+        string $optionId = '',
+        ?array $allowedKeys = null,
+        string $enabledKey = 'enabled',
+        string $defaultKey = 'default'
+    ): bool {
+        if ($option->isInsert()) {
+            return true;
+        }
+
+        $fallbackDefault = null;
+        $optionDefault = $option->default_value;
+        if (is_array($optionDefault)) {
+            if (isset($optionDefault[$defaultKey]) && is_scalar($optionDefault[$defaultKey])) {
+                $candidate = trim((string) $optionDefault[$defaultKey]);
+                if ($candidate !== '') {
+                    $fallbackDefault = $candidate;
+                }
+            }
+
+            if (
+                $fallbackDefault === null
+                && isset($optionDefault[$enabledKey])
+                && is_array($optionDefault[$enabledKey])
+            ) {
+                foreach ($optionDefault[$enabledKey] as $k => $v) {
+                    if (!empty($v) && trim((string) $k) !== '') {
+                        $fallbackDefault = trim((string) $k);
+                        break;
+                    }
+                }
+            }
+        }
+
+        $normalized = static::normalizeViewMatrix(
+            $value,
+            $allowedKeys,
+            $fallbackDefault,
+            $enabledKey,
+            $defaultKey
+        );
+
+        if (empty($normalized[$enabledKey])) {
+            $option->error(
+                \XF::phrase('cv6_core_view_matrix_at_least_one'),
+                $optionId !== '' ? $optionId : $option->option_id
+            );
+            return false;
+        }
+
+        $value = $normalized;
+        return true;
     }
 }

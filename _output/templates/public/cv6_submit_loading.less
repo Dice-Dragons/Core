@@ -1,0 +1,55 @@
+form.is-cv6Submitting .cv6-submitLoading
+{
+	display: flex;
+}
+
+.cv6-submitLoading
+{
+	display: none;
+	flex-direction: column;
+	gap: @xf-paddingSmall;
+	border-top: @xf-borderSize solid @xf-borderColorLight;
+	background: @xf-contentHighlightBg;
+}
+
+.cv6-submitLoading-text
+{
+	display: flex;
+	align-items: center;
+	gap: @xf-paddingMedium;
+	font-weight: @xf-fontWeightHeavy;
+	color: @xf-textColorEmphasized;
+}
+
+.cv6-submitLoading-bar
+{
+	position: relative;
+	height: 4px;
+	border-radius: @xf-borderRadiusSmall;
+	background: @xf-borderColorLight;
+	overflow: hidden;
+
+	> span
+	{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 38%;
+		height: 100%;
+		border-radius: @xf-borderRadiusSmall;
+		background: @xf-paletteAccent1;
+		animation: cv6SubmitLoadingBar 1.3s ease-in-out infinite;
+	}
+}
+
+@keyframes cv6SubmitLoadingBar
+{
+	0%
+	{
+		transform: translateX(-110%);
+	}
+	100%
+	{
+		transform: translateX(310%);
+	}
+}

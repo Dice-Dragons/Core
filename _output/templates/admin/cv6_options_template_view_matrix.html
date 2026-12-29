@@ -1,0 +1,26 @@
+<xf:set var="$resolvedEnabledKey" value="{{ $enabledKey ?: 'enabled' }}" />
+<xf:set var="$resolvedDefaultKey" value="{{ $defaultKey ?: 'default' }}" />
+<xf:set var="$valueArray" value="{{ (is_array($option.option_value) && $option.option_value is not empty) ? $option.option_value : (is_array($option.default_value) ? $option.default_value : []) }}" />
+<xf:set var="$activeValues" value="{{ $valueArray.{$resolvedEnabledKey} is not empty ? $valueArray.{$resolvedEnabledKey} : [] }}" />
+<xf:set var="$defaultValue" value="{{ $valueArray.{$resolvedDefaultKey} ?: '' }}" />
+<xf:macro id="cv6_admin_macros::view_matrix"
+	arg-inputName="{$inputName}"
+	arg-items="{$items}"
+	arg-activeValues="{$activeValues}"
+	arg-defaultValue="{$defaultValue}"
+	arg-label="{$option.title}"
+	arg-hint="{$hintHtml}"
+	arg-explain="{$explainHtml}"
+	arg-rowclass="{$rowClass}"
+	arg-viewHeader="{$viewHeader}"
+	arg-activeHeader="{$activeHeader}"
+	arg-defaultHeader="{$defaultHeader}"
+	arg-enabledKey="{$resolvedEnabledKey}"
+	arg-defaultKey="{$resolvedDefaultKey}"
+	arg-requireOne="{{ $requireOne !== null ? $requireOne : true }}"
+/>
+<xf:if is="$listedHtml is not empty">
+	{$listedHtml|raw}
+<xf:elseif is="$option.option_id" />
+	<input type="hidden" name="options_listed[]" value="{$option.option_id}" />
+</xf:if>

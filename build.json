@@ -7,7 +7,9 @@
         "js/cv6/core/icon.js",
         "js/cv6/core/icon-picker.js",
         "js/cv6/core/phrase.js",
+        "js/cv6/core/submit-loading.js",
         "js/cv6/core/toggle.js",
+        "js/cv6/core/view-matrix.js",
         "styles/cv6/core"
     ],
     "minify": [
@@ -18,6 +20,8 @@
         "js/cv6/core/icon.js",
         "js/cv6/core/icon-picker.js",
         "js/cv6/core/phrase.js",
-        "js/cv6/core/toggle.js"
+        "js/cv6/core/submit-loading.js",
+        "js/cv6/core/toggle.js",
+        "js/cv6/core/view-matrix.js"
     ]
 }
