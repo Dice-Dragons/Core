@@ -3,6 +3,13 @@
     "description": "[DD] - Core Library",
     "type": "xenforo-addon",
     "license": "proprietary",
+    "keywords": [
+        "core",
+        "library",
+        "icons",
+        "ai",
+        "gemini"
+    ],
     "homepage": "https://forum.dice-dragons.de",
     "authors": [
         {
