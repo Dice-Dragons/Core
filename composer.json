@@ -21,6 +21,7 @@
         "php": ">=8.2.0"
     },
     "extra": {
-        "dd-tier": "free"
+        "dd-tier": "free",
+        "xfcom-url": "https://xenforo.com/community/resources/dd-core.8826/"
     }
 }
