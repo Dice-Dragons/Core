@@ -1,4 +1,4 @@
-[SIZE=6][B][DD] - Core Library v1.7.0[/B][/SIZE]
+[SIZE=6][B][DD] - Core Library v1.8.0[/B][/SIZE]
 
 [B][DD] - Core Library[/B] is the foundational framework required for (nearly) all cv6 / Dice Dragons add-ons. It provides a rich set of shared resources, UI components, and developer tools to ensure stability and reduce code duplication.
 
@@ -35,6 +35,8 @@ This library includes essential tools for XenForo development:
 [HEADING=3]UI Components & Templates[/HEADING]
 [LIST]
 [*][B]Multi-Toggle & Collapsible Rows ([I]cv6-multi-toggle[/I])[/B]: Standardized multi-target collapse handler for AdminCP tables ([I].dataList-row--childRow[/I]) and lists. Features synchronized table row sliding via [I]XF.Animate[/I], atomic cross-page state persistence in [I]localStorage[/I], and zero-FOUC initialization.
+[*][B]View-Matrix ACP Option Component ([I]cv6_admin_macros::view_matrix[/I])[/B]: Compact [I]valueToEdge[/I] datalist macro and option template ([I]admin:cv6_options_template_view_matrix[/I]) combining Active checkboxes and Default radios with Vanilla-JS live sync ([I]cv6/core/view-matrix.js[/I]) and [I]Check::verifyViewMatrix()[/I] / [I]Check::normalizeViewMatrix()[/I].
+[*][B]Submit-Loading Bar ([I]cv6_submit_loading::loading_bar[/I])[/B]: Shared AJAX progress bar for AdminCP and Public forms ([I]cv6/core/submit-loading.js[/I]) with safe submit-button locking and optional [I]hideSubmitRow[/I] mode.
 [*][B]FontAwesome Icon Auto-Completion[/B]: Interactive auto-completion dropdown ([I]fa-[/I] + 2 characters) with live SVG mask previews inheriting current text color ([I]currentColor[/I]), smooth [I]XF.Animate.fadeDown[/I]/[I]fadeUp[/I] transitions, and full support for modifier/variant classes ([I]fas[/I], [I]fa-spin[/I], [I]fa-rotate-90[/I]). Filters suggested icons based on enabled styles in [I]cv6CoreFaStyle[/I] (excluding Brand icons when [I]fab[/I] is disabled). Supports [I]autocomplete=1[/I] in option format parameters ([I]edit_format_params[/I]).
 [*][B]FontAwesome Icon Chooser[/B]: Ready-to-use template with a menu interface for selecting icons.
 [*][B]Asset Uploader ([I]cv6_assetuploadrow[/I])[/B]: Standardized upload macro with live image preview, optional [I]default[/I] path support, integrated Reset button ([I]fa-undo[/I]), and smooth 180° counter-clockwise rotation animation on hover.
@@ -44,6 +46,7 @@ This library includes essential tools for XenForo development:
 
 [HEADING=3]Backend & Logic[/HEADING]
 [LIST]
+[*][B]Dual-Compatible Structured Logger ([I]cv6\Core\Helper\Logger[/I])[/B]: Standardized [I]cv6-<slug>[/I] PSR-3 logging helper with automatic secret redaction, native XenForo 2.4+ Monolog delegation ([I]\XF::logger()->channel(...)[/I]), and lean XenForo 2.3 fallback.
 [*][B]Icon Helper Service ([I]cv6\Core\Helper\Icon[/I])[/B]: Caches and scans native XenForo FontAwesome SVG icons ([I]styles/fa/[/I]) into XenForo registry ([I]cv6IconList[/I]) for fast search lookups.
 [*][B]Icon Controllers[/B]: Public ([I]cv6\Core\Pub\Controller\Icon[/I]) and Admin ([I]cv6\Core\Admin\Controller\Icon[/I]) controllers mapped to [I]cv6-core/auto-complete[/I].
 [*][B]Option Validators ([I]cv6\Core\Option\Check[/I])[/B]:

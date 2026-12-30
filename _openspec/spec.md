@@ -3,7 +3,7 @@
 ## 1. Metadata & Scope
 * **Add-On ID**: `cv6/Core`
 * **Title**: `[DD] - Core Library`
-* **Current Version**: `1.7.0` (Version ID: `1070070`)
+* **Current Version**: `1.8.0` (Version ID: `1080070`)
 * **Vendor**: `cv6` / Hoffi
 * **Target Environment**: XenForo 2.3.0+, PHP 8.2.0+
 * **Dependencies**: None (Core foundational library for all `cv6/*` add-ons)
@@ -108,6 +108,20 @@
 * **Registration**: Code event `cv6_asset_types` supporting static types and dynamic regex `pattern` + `resolver` callbacks; `XF\Admin\Controller\AssetController` (`execute_order: 5`) delegates registered types automatically and preserves unregistered types via `parent::actionUpload()`.
 * **Lifecycle & Cleanup**: `twoStage => false` (default) writes permanent collision-free `<prefix><16-hex>.<ext>`; `twoStage => true` writes `tmp_<prefix><16-hex>.<ext>` finalized on save and cleaned conservatively (> `tempTtl`, min 1h, default 24h) by daily cron `cv6CoreAssetCleanup` (`cv6\Core\Cron\AssetCleanup::runDaily`).
 
+### I. View-Matrix ACP Option Component (`cv6_admin_macros::view_matrix`)
+* **Templates**: `admin:cv6_admin_macros::view_matrix` & `view_matrix_js`, plus ready-to-use `admin:cv6_options_template_view_matrix` for `AbstractOption::getTemplate()`.
+* **JavaScript & LESS**: `_files/js/cv6/core/view-matrix.js` (`XF.cv6ViewMatrix`, `data-xf-init="cv6-view-matrix"`) synchronizes Active checkboxes and Default radios live, locks the sole active checkbox while enabling a companion hidden input so form submission preserves the active key, and restores standard `.formRow-explain` paddings inside `.formRow--cv6ViewMatrix.formRow--valueToEdge`.
+* **PHP Validator**: `cv6\Core\Option\Check::verifyViewMatrix()` and `Check::normalizeViewMatrix()`.
+
+### J. Submit-Loading Bar (`cv6_submit_loading::loading_bar`)
+* **Templates & LESS**: `admin:cv6_submit_loading.html`, `public:cv6_submit_loading.html`, and `public:cv6_submit_loading.less` (using `@xf-globalActionColor`).
+* **JavaScript**: `_files/js/cv6/core/submit-loading.js` (`XF.cv6SubmitLoading`, `data-xf-init="cv6-submit-loading"`) listens to `ajax-submit:before` / `ajax-submit:always`, safely disables only previously enabled submit buttons, and supports `arg-hideSubmitRow="{{ true }}"` to hide `.formSubmitRow` while submitting.
+
+### K. Dual-Compatible Structured Logger (`\cv6\Core\Helper\Logger`)
+* **Classes**: `cv6\Core\Helper\Logger` and immutable proxy `cv6\Core\Helper\LoggerChannel` (`Logger::channel('cv6-<slug>')`).
+* **Dual Routing**: Feature-detects XenForo 2.4+ (`method_exists(\XF::class, 'logger')`) to delegate to `\XF::logger()->channel($channel)->{$level}(...)`; falls back on XenForo 2.3 to no-op for `debug`/`info`/`notice`, configurable `warning` via `$config['cv6']['logLevel'] = 'warning'`, `\XF::logError()` with PSR-3 interpolation for `error`/`critical`, and `\XF::logException()` for `exception()`.
+* **Redaction**: Recursively redacts sensitive keys (`api_key`, `token`, `secret`, `password`, `authorization`, `cookie`, `credential`, `private_key`, `bearer`, `signature`) and inline secret patterns (`AIza...`, `Bearer ...`).
+
 ---
 
 ## 3. Options & Assets
@@ -141,7 +155,9 @@
   * `js/cv6/core/icon.js`
   * `js/cv6/core/icon-picker.js`
   * `js/cv6/core/phrase.js`
+  * `js/cv6/core/submit-loading.js`
   * `js/cv6/core/toggle.js`
+  * `js/cv6/core/view-matrix.js`
   * `styles/cv6/core` (includes `sample.png` and future static style assets)
 * **Minification**: Automatically minifies all JavaScript files in `_files/js/cv6/core/` into the release package.
 

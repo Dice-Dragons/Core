@@ -33,6 +33,7 @@
 ]]></phrase>
   <phrase title="cv6_core_choose_target_icon_title" version_id="1050270" version_string="1.5.2"><![CDATA[Customize target icon ({provider})
 ]]></phrase>
+  <phrase title="cv6_core_default" version_id="1070070" version_string="1.7.0"><![CDATA[Default]]></phrase>
   <phrase title="cv6_core_execute_migration" version_id="1050270" version_string="1.5.2"><![CDATA[Execute Migration
 ]]></phrase>
   <phrase title="cv6_core_gemini_api_key_placeholder" version_id="1060470" version_string="1.6.4"><![CDATA[Enter Gemini API key (AIza...)]]></phrase>
@@ -128,6 +129,8 @@
 ]]></phrase>
   <phrase title="cv6_core_translate_phrase" version_id="1040370" version_string="1.4.3"><![CDATA[Translate phrase
 ]]></phrase>
+  <phrase title="cv6_core_view" version_id="1070070" version_string="1.7.0"><![CDATA[View]]></phrase>
+  <phrase title="cv6_core_view_matrix_at_least_one" version_id="1070070" version_string="1.7.0"><![CDATA[At least one view must remain active.]]></phrase>
   <phrase title="cv6_delete_selected" version_id="1020053" version_string="1.2.0 Release Candidate 3"><![CDATA[Delete selected]]></phrase>
   <phrase title="cv6_description" version_id="1020053" version_string="1.2.0 Release Candidate 3"><![CDATA[Description]]></phrase>
   <phrase title="cv6_fa_animation" version_id="1000070" version_string="1.0.0"><![CDATA[Animation]]></phrase>

@@ -85,9 +85,9 @@
         "hash": "f4afc55624bfe740ec53d441b5c45bbb"
     },
     "admin/cv6_submit_loading.html": {
-        "version_id": 1070070,
-        "version_string": "1.7.0",
-        "hash": "a49dc6cd071273a3a4ac3e797a9e953b"
+        "version_id": 1080070,
+        "version_string": "1.8.0",
+        "hash": "8b4acff870b95ebebda356bf47295027"
     },
     "admin/option_template_cv6_node_select.html": {
         "version_id": 1030031,
@@ -130,8 +130,8 @@
         "hash": "8b4acff870b95ebebda356bf47295027"
     },
     "public/cv6_submit_loading.less": {
-        "version_id": 1070070,
-        "version_string": "1.7.0",
-        "hash": "a67e0ba82423aa53283cf674767b9b90"
+        "version_id": 1080070,
+        "version_string": "1.8.0",
+        "hash": "29f8197fdeefa752b99b86b81ae2b812"
     }
 }

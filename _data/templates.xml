@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="admin" title="cv6_admin_macros" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:macro name="is_active" arg-active="active" arg-selected="!" arg-label="" arg-hint="">
+  <template type="admin" title="cv6_admin_macros" version_id="1070070" version_string="1.7.0"><![CDATA[<xf:macro name="is_active" arg-active="active" arg-selected="!" arg-label="" arg-hint="">
     <xf:checkboxrow>
         <xf:option name="{$active}" selected="{$selected}" label="{{ $label ?: phrase('cv6_is_active') }}"
             hint="{{ $hint ?: phrase('cv6_active_hint') }}" />
@@ -10,6 +10,78 @@
 <xf:macro name="toggle_js">
     <xf:js src="xf/structure.js" min="1" />
     <xf:js src="cv6/core/toggle.js" min="1" addon="cv6/Core" />
+</xf:macro>
+
+<xf:macro name="view_matrix_js">
+    <xf:css src="cv6_core.less" />
+    <xf:js src="cv6/core/view-matrix.js" min="1" addon="cv6/Core" />
+</xf:macro>
+
+<xf:macro name="view_matrix"
+    arg-inputName="!"
+    arg-items="!"
+    arg-activeValues="{{ [] }}"
+    arg-defaultValue=""
+    arg-label=""
+    arg-hint=""
+    arg-explain=""
+    arg-rowclass=""
+    arg-listedHtml=""
+    arg-viewHeader=""
+    arg-activeHeader=""
+    arg-defaultHeader=""
+    arg-enabledKey="enabled"
+    arg-defaultKey="default"
+    arg-requireOne="{{ true }}">
+    <xf:macro id="cv6_admin_macros::view_matrix_js" />
+    <xf:formrow label="{$label}" hint="{$hint}" explain="{$explain}" rowclass="formRow--cv6ViewMatrix{{ $rowclass ? ' ' . $rowclass : '' }}" rowtype="valueToEdge">
+        <xf:datalist class="cv6-viewMatrix"
+            data-xf-init="cv6-view-matrix"
+            data-require-one="{{ $requireOne ? '1' : '0' }}"
+            data-lock-title="{{ phrase('cv6_core_view_matrix_at_least_one')|for_attr }}">
+            <xf:datarow rowtype="header">
+                <xf:cell>{{ $viewHeader ?: phrase('cv6_core_view') }}</xf:cell>
+                <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">{{ $activeHeader ?: phrase('cv6_active') }}</xf:cell>
+                <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">{{ $defaultHeader ?: phrase('cv6_core_default') }}</xf:cell>
+            </xf:datarow>
+            <xf:foreach loop="$items" value="$item">
+                <xf:set var="$itemKey" value="{$item.key}" />
+                <xf:set var="$isActive" value="{{ ($activeValues && $activeValues.{$itemKey}) ? true : false }}" />
+                <xf:set var="$isDefault" value="{{ $isActive && ($defaultValue == $itemKey) }}" />
+                <xf:datarow rowclass="js-cv6ViewMatrixRow{{ !$isActive ? ' is-disabled' : '' }}" data-view-key="{$itemKey}">
+                    <xf:main label="{$item.label}" explain="{$item.explain}" />
+                    <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">
+                        <xf:checkbox standalone="true">
+                            <xf:option name="{$inputName}[{$enabledKey}][{$itemKey}]"
+                                value="1"
+                                selected="{$isActive}"
+                                class="js-cv6ViewMatrixActive"
+                                label="{{ ($activeHeader ?: phrase('cv6_active')) . ': ' . $item.label }}"
+                                hiddenlabel="true" />
+                        </xf:checkbox>
+                        <input type="hidden"
+                            name="{$inputName}[{$enabledKey}][{$itemKey}]"
+                            value="1"
+                            class="js-cv6ViewMatrixLockInput"
+                            disabled="disabled" />
+                    </xf:cell>
+                    <xf:cell class="dataList-cell--min cv6-viewMatrix-cell">
+                        <xf:radio name="{$inputName}[{$defaultKey}]" standalone="true">
+                            <xf:option value="{$itemKey}"
+                                selected="{$isDefault}"
+                                disabled="{{ !$isActive }}"
+                                class="js-cv6ViewMatrixDefault"
+                                label="{{ ($defaultHeader ?: phrase('cv6_core_default')) . ': ' . $item.label }}"
+                                hiddenlabel="true" />
+                        </xf:radio>
+                    </xf:cell>
+                </xf:datarow>
+            </xf:foreach>
+        </xf:datalist>
+    </xf:formrow>
+    <xf:if is="$listedHtml is not empty">
+        {$listedHtml|raw}
+    </xf:if>
 </xf:macro>
 
 <xf:macro name="operator_select"
@@ -135,7 +207,7 @@
     </xf:if>
 
 </xf:macro>]]></template>
-  <template type="admin" title="cv6_core.less" version_id="1060470" version_string="1.6.4"><![CDATA[.cv6-iconpreview {
+  <template type="admin" title="cv6_core.less" version_id="1070070" version_string="1.7.0"><![CDATA[.cv6-iconpreview {
 	width: 30px !important;
 	height: 30px !important;
 	font-size: 20px !important;
@@ -490,6 +562,46 @@ ul.listColumns.cv6-listColumns {
 
 	code {
 		color: @xf-textColor;
+	}
+}
+
+.formRow.formRow--cv6ViewMatrix.formRow--valueToEdge {
+	> dd {
+		> .formRow-explain,
+		> .formRow-error {
+			padding-left: @xf-formRowPaddingHInner;
+			padding-right: @xf-formRowPaddingHOuter;
+		}
+	}
+
+	@media (max-width: @xf-formResponsive) {
+		> dd {
+			> .formRow-explain,
+			> .formRow-error {
+				padding-left: @xf-formRowPaddingHOuter;
+				padding-right: @xf-formRowPaddingHOuter;
+			}
+		}
+	}
+}
+
+.cv6-viewMatrix {
+	.cv6-viewMatrix-cell {
+		text-align: center;
+		vertical-align: middle;
+		white-space: nowrap;
+
+		.iconic {
+			display: inline-block;
+			margin: 0;
+			vertical-align: middle;
+		}
+	}
+
+	.js-cv6ViewMatrixRow.is-disabled {
+		.dataList-cell--main {
+			opacity: 0.65;
+		}
 	}
 }]]></template>
   <template type="admin" title="cv6_core_icon_migrate" version_id="1050270" version_string="1.5.2"><![CDATA[<xf:css src="cv6_core.less" />
@@ -1191,6 +1303,33 @@ ul.listColumns.cv6-listColumns {
     arg-autocomplete="{{ $formatParams.autocomplete == 1 }}"
 />
 <input type="hidden" name="options_listed[]" value="{$option.option_id}">]]></template>
+  <template type="admin" title="cv6_options_template_view_matrix" version_id="1070070" version_string="1.7.0"><![CDATA[<xf:set var="$resolvedEnabledKey" value="{{ $enabledKey ?: 'enabled' }}" />
+<xf:set var="$resolvedDefaultKey" value="{{ $defaultKey ?: 'default' }}" />
+<xf:set var="$valueArray" value="{{ (is_array($option.option_value) && $option.option_value is not empty) ? $option.option_value : (is_array($option.default_value) ? $option.default_value : []) }}" />
+<xf:set var="$activeValues" value="{{ $valueArray.{$resolvedEnabledKey} is not empty ? $valueArray.{$resolvedEnabledKey} : [] }}" />
+<xf:set var="$defaultValue" value="{{ $valueArray.{$resolvedDefaultKey} ?: '' }}" />
+<xf:macro id="cv6_admin_macros::view_matrix"
+	arg-inputName="{$inputName}"
+	arg-items="{$items}"
+	arg-activeValues="{$activeValues}"
+	arg-defaultValue="{$defaultValue}"
+	arg-label="{$option.title}"
+	arg-hint="{$hintHtml}"
+	arg-explain="{$explainHtml}"
+	arg-rowclass="{$rowClass}"
+	arg-viewHeader="{$viewHeader}"
+	arg-activeHeader="{$activeHeader}"
+	arg-defaultHeader="{$defaultHeader}"
+	arg-enabledKey="{$resolvedEnabledKey}"
+	arg-defaultKey="{$resolvedDefaultKey}"
+	arg-requireOne="{{ $requireOne !== null ? $requireOne : true }}"
+/>
+<xf:if is="$listedHtml is not empty">
+	{$listedHtml|raw}
+<xf:elseif is="$option.option_id" />
+	<input type="hidden" name="options_listed[]" value="{$option.option_id}" />
+</xf:if>
+]]></template>
   <template type="admin" title="cv6_style_fa_icon" version_id="1040270" version_string="1.4.2"><![CDATA[<xf:macro name="cv6_inputIcon"
 			arg-target="!"
 			arg-name="!" 
@@ -1310,6 +1449,28 @@ ul.listColumns.cv6-listColumns {
     arg-autocomplete="{{ true }}"
 />
 <input type="hidden" name="{$formBaseKey}"  id="cv6-{$property.property_id}" value="{$property.property_value}">]]></template>
+  <template type="admin" title="cv6_submit_loading" version_id="1080070" version_string="1.8.0"><![CDATA[<xf:macro id="loading_bar"
+	arg-text="!"
+	arg-rowclass=""
+	arg-icon="fa-spinner fa-spin"
+	arg-hideSubmitRow="{{ false }}">
+
+	<xf:css src="public:cv6_submit_loading.less" />
+	<xf:js src="cv6/core/submit-loading.js" min="1" addon="cv6/Core" />
+
+	<div class="block-row cv6-submitLoading {$rowclass}"
+		data-xf-init="cv6-submit-loading"
+		data-hide-submit-row="{{ $hideSubmitRow ? '1' : '0' }}"
+		role="status"
+		aria-live="polite">
+		<div class="cv6-submitLoading-text">
+			<xf:fa icon="{$icon}" />
+			<span>{$text}</span>
+		</div>
+		<div class="cv6-submitLoading-bar"><span></span></div>
+	</div>
+</xf:macro>
+]]></template>
   <template type="admin" title="option_template_cv6_node_select" version_id="1030031" version_string="1.3.0 Beta 1"><![CDATA[<xf:selectrow name="{$inputName}[]" 
     label="{$option.title}" 
     hint="{$hintHtml}" 
@@ -2275,4 +2436,87 @@ ul.listColumns.cv6-listColumns {
         }
     }
 }]]></template>
+  <template type="public" title="cv6_submit_loading" version_id="1070070" version_string="1.7.0"><![CDATA[<xf:macro id="loading_bar"
+	arg-text="!"
+	arg-rowclass=""
+	arg-icon="fa-spinner fa-spin"
+	arg-hideSubmitRow="{{ false }}">
+
+	<xf:css src="public:cv6_submit_loading.less" />
+	<xf:js src="cv6/core/submit-loading.js" min="1" addon="cv6/Core" />
+
+	<div class="block-row cv6-submitLoading {$rowclass}"
+		data-xf-init="cv6-submit-loading"
+		data-hide-submit-row="{{ $hideSubmitRow ? '1' : '0' }}"
+		role="status"
+		aria-live="polite">
+		<div class="cv6-submitLoading-text">
+			<xf:fa icon="{$icon}" />
+			<span>{$text}</span>
+		</div>
+		<div class="cv6-submitLoading-bar"><span></span></div>
+	</div>
+</xf:macro>
+]]></template>
+  <template type="public" title="cv6_submit_loading.less" version_id="1080070" version_string="1.8.0"><![CDATA[form.is-cv6Submitting .cv6-submitLoading
+{
+	display: flex;
+}
+
+form.is-cv6Submitting.is-cv6HideSubmitRow .formSubmitRow
+{
+	display: none;
+}
+
+.cv6-submitLoading
+{
+	display: none;
+	flex-direction: column;
+	gap: @xf-paddingSmall;
+	border-top: @xf-borderSize solid @xf-borderColorLight;
+	background: @xf-contentHighlightBg;
+}
+
+.cv6-submitLoading-text
+{
+	display: flex;
+	align-items: center;
+	gap: @xf-paddingMedium;
+	font-weight: @xf-fontWeightHeavy;
+	color: @xf-textColorEmphasized;
+}
+
+.cv6-submitLoading-bar
+{
+	position: relative;
+	height: 4px;
+	border-radius: @xf-borderRadiusSmall;
+	background: @xf-borderColorLight;
+	overflow: hidden;
+
+	> span
+	{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 38%;
+		height: 100%;
+		border-radius: @xf-borderRadiusSmall;
+		background: @xf-globalActionColor;
+		animation: cv6SubmitLoadingBar 1.3s ease-in-out infinite;
+	}
+}
+
+@keyframes cv6SubmitLoadingBar
+{
+	0%
+	{
+		transform: translateX(-110%);
+	}
+	100%
+	{
+		transform: translateX(310%);
+	}
+}
+]]></template>
 </templates>

@@ -2,6 +2,18 @@
 
 All notable changes to this add-on will be documented in this file.
 
+## [1.8.0] - 2026-12-30
+
+### Added
+- **View-Matrix ACP Option Component**: Added reusable `cv6_admin_macros::view_matrix` / `view_matrix_js` macros and `admin:cv6_options_template_view_matrix` rendering Active checkboxes and Default radios in a compact `valueToEdge` datalist with Vanilla-JS live sync (`cv6/core/view-matrix.js`), restored standard `.formRow-explain` padding, server-side `Check::verifyViewMatrix()` / `Check::normalizeViewMatrix()`, and English/German phrases (`cv6_core_view`, `cv6_core_default`, `cv6_core_view_matrix_at_least_one`).
+- **Submit-Loading Bar Component**: Added reusable `cv6_submit_loading::loading_bar` macro for AdminCP and Public forms (`cv6/core/submit-loading.js`, `public:cv6_submit_loading.less`) with animated `@xf-globalActionColor` progress indicator, safe submit-button disabling (preserving pre-disabled buttons), and optional `arg-hideSubmitRow` mode to replace the submit row while an AJAX submission is in flight.
+- **Dual-Compatible Structured Logger (`\cv6\Core\Helper\Logger` & `LoggerChannel`)**: Added PSR-3-style structured logger with standardized `cv6-<slug>` channels, automatic secret/key redaction, XenForo 2.4+ native Monolog delegation (`\XF::logger()->channel(...)`), and lean XenForo 2.3 fallback (`\XF::logError()` / `\XF::logException()` with `$config['cv6']['logLevel']` threshold control). Integrated into `Service\Gemini\Client` (`cv6-gemini`) and `Service\Asset\Manager` (`cv6-core`).
+
+### Changed & Fixed
+- **ACP Option Group Alignment**: Moved `cv6Gemini` (`3601`) and `cv6LetterIndex` (`3602`) into the compact `3600–3699` Dice & Dragons option group cluster.
+- **Legacy Option Validator Safety**: Made `Check::verifyDefault()` null-safe on PHP 8.2/8.4 when legacy option keys are unset.
+- **Composer Metadata**: Added curated keywords and `extra.xfcom-url` to `composer.json`.
+
 ## [1.7.0] - 2026-12-23
 
 ### Added

@@ -1,4 +1,4 @@
-[SIZE=6][B][DD] - Core Library v1.7.0[/B][/SIZE]
+[SIZE=6][B][DD] - Core Library v1.8.0[/B][/SIZE]
 
 [B][DD] - Core Library[/B] ist das grundlegende Framework für fast alle cv6 / Dice Dragons Add-Ons. Es stellt gemeinsam genutzte Ressourcen, UI-Komponenten und Entwickler-Tools bereit, um Stabilität zu gewährleisten und Code-Duplizierung zu vermeiden.
 
@@ -33,6 +33,8 @@
 [HEADING=3]UI-Komponenten & Templates[/HEADING]
 [LIST]
 [*][B]Multi-Toggle & Einklappbare Tabellenzeilen ([I]cv6-multi-toggle[/I])[/B]: Standardisierter Multi-Target Collapse-Handler für AdminCP-Listen und Tabellen ([I].dataList-row--childRow[/I]). Ermöglicht synchrones Zeilen-Sliding via [I]XF.Animate[/I], atomare und seitenübergreifende Persistenz im [I]localStorage[/I] sowie sofortiges Rendern ohne FOUC-Verzögerung.
+[*][B]View-Matrix ACP-Optionskomponente ([I]cv6_admin_macros::view_matrix[/I])[/B]: Kompaktes [I]valueToEdge[/I]-Datalist-Makro und Option-Template ([I]admin:cv6_options_template_view_matrix[/I]) für Aktiv-Checkboxen und Standard-Radios inkl. Vanilla-JS Live-Sync ([I]cv6/core/view-matrix.js[/I]) und [I]Check::verifyViewMatrix()[/I] / [I]Check::normalizeViewMatrix()[/I].
+[*][B]Submit-Loading-Bar ([I]cv6_submit_loading::loading_bar[/I])[/B]: Gemeinsamer AJAX-Ladebalken für AdminCP- und Public-Formulare ([I]cv6/core/submit-loading.js[/I]) mit sicherer Button-Sperrung und optionalem [I]hideSubmitRow[/I]-Modus.
 [*][B]FontAwesome Icon Auto-Vervollständigung[/B]: Interaktives Dropdown-Auswahlmenü bei Eingabe von [I]fa-[/I] + 2 Zeichen mit SVG-Masken-Vorschau in Vererbung der aktuellen Textfarbe ([I]currentColor[/I]), flüssigen [I]XF.Animate.fadeDown[/I]/[I]fadeUp[/I] Übergängen und Unterstützung für Zusatz- und Varianten-Klassen ([I]fas[/I], [I]fa-spin[/I], [I]fa-rotate-90[/I]). Filtert Vorschläge basierend auf aktivierten Styles in [I]cv6CoreFaStyle[/I] (schließt Brand-Icons aus, wenn [I]fab[/I] deaktiviert ist). Unterstützt [I]autocomplete=1[/I] in den Format-Parametern der Optionen ([I]edit_format_params[/I]).
 [*][B]FontAwesome Icon Chooser[/B]: Fertiges Menü-Template zur Auswahl von FontAwesome Icons.
 [*][B]Asset Uploader ([I]cv6_assetuploadrow[/I])[/B]: Standardisiertes Upload-Makro inklusive Live-Bildvorschau, optionalem [I]default[/I]-Pfad, integriertem Reset-Button ([I]fa-undo[/I]) und flüssiger 180° Gegenuhrzeigersinn-Animation beim Hovern.
@@ -42,6 +44,7 @@
 
 [HEADING=3]Backend & Logik[/HEADING]
 [LIST]
+[*][B]Dual-kompatibler Structured Logger ([I]cv6\Core\Helper\Logger[/I])[/B]: Einheitlicher PSR-3-Logger mit [I]cv6-<slug>[/I]-Channels, automatischer Secret-Redaction, nativer XenForo-2.4-Monolog-Delegation ([I]\XF::logger()->channel(...)[/I]) und schlankem XenForo-2.3-Fallback.
 [*][B]Icon Helper Service ([I]cv6\Core\Helper\Icon[/I])[/B]: Indiziert und cacht native XenForo FontAwesome SVG-Icons ([I]styles/fa/[/I]) in der XenForo Registry ([I]cv6IconList[/I]) für schnelle Suchanfragen.
 [*][B]Icon Controller[/B]: Public ([I]cv6\Core\Pub\Controller\Icon[/I]) und Admin ([I]cv6\Core\Admin\Controller\Icon[/I]) Controller gemappt auf die Route [I]cv6-core/auto-complete[/I].
 [*][B]Option-Verifizierer ([I]cv6\Core\Option\Check[/I])[/B]:

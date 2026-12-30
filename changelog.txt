@@ -1,3 +1,10 @@
+1.8.0
+ - Added reusable View-Matrix ACP option component (cv6_admin_macros::view_matrix, admin:cv6_options_template_view_matrix, cv6/core/view-matrix.js, Check::verifyViewMatrix / normalizeViewMatrix)
+ - Added reusable Submit-Loading Bar component for AdminCP and Public forms (cv6_submit_loading::loading_bar, cv6/core/submit-loading.js, optional hideSubmitRow mode)
+ - Added dual-compatible structured Logger (\cv6\Core\Helper\Logger & LoggerChannel) with XF 2.4 Monolog delegation, XF 2.3 fallback, and automatic secret redaction (integrated into Gemini Client & Asset Manager)
+ - Aligned cv6Gemini (3601) and cv6LetterIndex (3602) option group display orders and updated composer.json metadata
+ - Made legacy Check::verifyDefault() null-safe on PHP 8.2/8.4
+
 1.7.0
  - Added visual-first Frontend Icon Picker (public:cv6_icon_picker::row / ::input, full/compact/mini sizes, XF.Animate, cv6FrontendIconProviders, FrontendPicker service)
  - Added shared Google Gemini API integration (cv6Gemini option group, Service\Gemini\Client, live ACP connector test) and nested $config['cv6'] Helper\Config

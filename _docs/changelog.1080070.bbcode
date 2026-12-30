@@ -1,0 +1,15 @@
+[B]Release 1.8.0[/B]
+
+[HEADING=2]Added[/HEADING]
+[LIST]
+[*][B]View-Matrix ACP Option Component[/B]: Added reusable [I]cv6_admin_macros::view_matrix[/I] / [I]view_matrix_js[/I] macros and ready-to-use option template [I]admin:cv6_options_template_view_matrix[/I] rendering Active checkboxes and Default radio buttons inside a compact [I]valueToEdge[/I] datalist. Includes Vanilla-JS live synchronization ([I]cv6/core/view-matrix.js[/I]) locking the last active view with companion hidden-input submission, restored standard [I].formRow-explain[/I] padding, and server-side [I]Check::verifyViewMatrix()[/I] / [I]Check::normalizeViewMatrix()[/I].
+[*][B]Submit-Loading Bar Component[/B]: Added reusable [I]cv6_submit_loading::loading_bar[/I] macro for both AdminCP and Public forms ([I]cv6/core/submit-loading.js[/I], [I]public:cv6_submit_loading.less[/I]) with animated [I]@xf-globalActionColor[/I] progress bar, safe submit-button disabling (preserving pre-disabled buttons), and optional [I]arg-hideSubmitRow[/I] mode to hide the original submit row during AJAX submissions.
+[*][B]Dual-Compatible Structured Logger ([I]\cv6\Core\Helper\Logger[/I])[/B]: Added PSR-3-style structured logging helper and channel proxy ([I]LoggerChannel[/I]) using standardized [I]cv6-<slug>[/I] channels, recursive sensitive-key and inline-secret redaction, automatic XenForo 2.4+ Monolog delegation ([I]\XF::logger()->channel(...)[/I]), and zero-overhead XenForo 2.3 fallback ([I]\XF::logError()[/I] / [I]\XF::logException()[/I] with optional [I]$config['cv6']['logLevel'][/I] tuning). Integrated into [I]Service\Gemini\Client[/I] ([I]cv6-gemini[/I]) and [I]Service\Asset\Manager[/I] ([I]cv6-core[/I]).
+[/LIST]
+
+[HEADING=2]Changed & Fixed[/HEADING]
+[LIST]
+[*][B]Option Group Display-Order Alignment[/B]: Aligned [I]cv6Gemini[/I] ([I]3601[/I]) and [I]cv6LetterIndex[/I] ([I]3602[/I]) directly inside the compact [I]3600–3699[/I] Dice & Dragons ACP option cluster.
+[*][B]Backwards-Compatible Option Validator[/B]: Made legacy [I]Check::verifyDefault()[/I] null-safe on PHP 8.2/8.4 when older option keys are absent.
+[*][B]Composer & XFRM Metadata[/B]: Added curated keywords and [I]extra.xfcom-url[/I] to [I]composer.json[/I].
+[/LIST]
