@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace cv6\Core\Service\Asset;
 
+use cv6\Core\Helper\Logger;
 use XF\App;
 use XF\Http\Upload;
 use XF\Service\AbstractService;
@@ -418,6 +419,11 @@ class Manager extends AbstractService
                 $fs->delete($sourcePath);
             }
         } catch (\Throwable $e) {
+            Logger::warning('cv6-core', 'Failed to finalize temporary asset ({asset_type}, {source}): {error}', [
+                'asset_type' => $assetType,
+                'source' => $sourcePath,
+                'error' => $e->getMessage(),
+            ]);
             return $unchanged;
         }
 
@@ -529,6 +535,10 @@ class Manager extends AbstractService
                     }
                     $contents = $fs->listContents($abstractedDir, false);
                 } catch (\Throwable $e) {
+                    Logger::debug('cv6-core', 'Skipped unreadable asset cleanup directory ({dir}): {error}', [
+                        'dir' => $abstractedDir,
+                        'error' => $e->getMessage(),
+                    ]);
                     continue;
                 }
 
@@ -554,6 +564,10 @@ class Manager extends AbstractService
                         }
                     } catch (\Throwable $e) {
                         // Conservative: skip any file that cannot be deleted cleanly
+                        Logger::warning('cv6-core', 'Failed to delete orphaned temp asset ({file}): {error}', [
+                            'file' => $filePath,
+                            'error' => $e->getMessage(),
+                        ]);
                     }
                 }
             }

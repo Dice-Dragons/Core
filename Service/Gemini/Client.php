@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace cv6\Core\Service\Gemini;
 
 use cv6\Core\Helper\Config as Cv6Config;
+use cv6\Core\Helper\Logger;
 use XF\App;
 use XF\Service\AbstractService;
 
@@ -188,6 +189,12 @@ class Client extends AbstractService
         } catch (\Throwable $e) {
             $latencyMs = (int) round((microtime(true) - $startedAt) * 1000);
             $message = $this->sanitizeError($e->getMessage(), $apiKey);
+            Logger::warning('cv6-gemini', 'Gemini network error ({model}, {api_version}, {latency_ms}ms): {error}', [
+                'model' => $model,
+                'api_version' => $apiVersion,
+                'latency_ms' => $latencyMs,
+                'error' => $message,
+            ]);
             return $this->buildErrorResult(0, $model, $apiVersion, 'network_error', $message, $latencyMs);
         }
 
@@ -202,10 +209,24 @@ class Client extends AbstractService
         if ($status < 200 || $status >= 300) {
             $errorMsg = $this->extractApiErrorMessage($decoded, $rawBody);
             $errorMsg = $this->sanitizeError($errorMsg, $apiKey);
+            $logLevel = $status >= 500 ? Logger::LEVEL_ERROR : Logger::LEVEL_WARNING;
+            Logger::log($logLevel, 'cv6-gemini', 'Gemini API error HTTP {status} ({model}, {api_version}, {latency_ms}ms): {error}', [
+                'status' => $status,
+                'model' => $model,
+                'api_version' => $apiVersion,
+                'latency_ms' => $latencyMs,
+                'error' => $errorMsg,
+            ]);
             return $this->buildErrorResult($status, $model, $apiVersion, 'api_error', $errorMsg, $latencyMs, $decoded);
         }
 
         if ($decoded === []) {
+            Logger::error('cv6-gemini', 'Gemini returned empty or invalid JSON response (HTTP {status}, {model}, {api_version})', [
+                'status' => $status,
+                'model' => $model,
+                'api_version' => $apiVersion,
+                'latency_ms' => $latencyMs,
+            ]);
             return $this->buildErrorResult(
                 $status,
                 $model,
@@ -219,6 +240,12 @@ class Client extends AbstractService
         $resolvedModel = (isset($decoded['model']) && is_string($decoded['model']) && $decoded['model'] !== '')
             ? $decoded['model']
             : $model;
+
+        Logger::debug('cv6-gemini', 'Gemini interaction succeeded ({model}, {api_version}, {latency_ms}ms)', [
+            'model' => $resolvedModel,
+            'api_version' => $apiVersion,
+            'latency_ms' => $latencyMs,
+        ]);
 
         return [
             'ok' => true,
