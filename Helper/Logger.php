@@ -167,8 +167,9 @@ class Logger
         $normalizedChannel = static::normalizeChannel($channel);
 
         if (static::hasNativeLogger()) {
+            $cleanMessage = static::scrubSecretStrings($message);
             $safeContext = static::sanitizeContext($context);
-            if (static::dispatchNative($normalizedLevel, $normalizedChannel, $message, $safeContext)) {
+            if (static::dispatchNative($normalizedLevel, $normalizedChannel, $cleanMessage, $safeContext)) {
                 return;
             }
         }
@@ -201,7 +202,7 @@ class Logger
         if (static::hasNativeLogger()) {
             $safeContext = static::sanitizeContext($context);
             $safeContext['exception'] = $e;
-            $resolvedMessage = trim($message) !== '' ? $message : $e->getMessage();
+            $resolvedMessage = static::scrubSecretStrings(trim($message) !== '' ? $message : $e->getMessage());
 
             if (static::dispatchNative(self::LEVEL_ERROR, $normalizedChannel, $resolvedMessage, $safeContext)) {
                 return;

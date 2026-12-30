@@ -32,8 +32,17 @@
 
 				const submitButtons = form.querySelectorAll('button[type="submit"], input[type="submit"]');
 				submitButtons.forEach((btn) => {
-					btn.disabled = loading;
-					btn.classList.toggle('is-disabled', loading);
+					if (loading) {
+						if (!btn.disabled) {
+							btn.disabled = true;
+							btn.dataset.cv6SubmitDisabled = '1';
+							btn.classList.add('is-disabled');
+						}
+					} else if (btn.dataset.cv6SubmitDisabled === '1') {
+						btn.disabled = false;
+						delete btn.dataset.cv6SubmitDisabled;
+						btn.classList.remove('is-disabled');
+					}
 				});
 			};
 

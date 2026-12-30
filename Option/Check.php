@@ -381,7 +381,7 @@ class Check extends AbstractOption
      *
      * @param mixed $value
      * @param Option $option
-     * @param string $optionId
+     * @param string|null $optionId
      * @param string[]|null $allowedKeys
      * @param string $enabledKey
      * @param string $defaultKey
@@ -391,7 +391,7 @@ class Check extends AbstractOption
     public static function verifyViewMatrix(
         &$value,
         Option $option,
-        string $optionId = '',
+        ?string $optionId = null,
         ?array $allowedKeys = null,
         string $enabledKey = 'enabled',
         string $defaultKey = 'default'
@@ -433,9 +433,10 @@ class Check extends AbstractOption
         );
 
         if (empty($normalized[$enabledKey])) {
+            $resolvedOptionId = ($optionId !== null && $optionId !== '') ? $optionId : $option->option_id;
             $option->error(
                 \XF::phrase('cv6_core_view_matrix_at_least_one'),
-                $optionId !== '' ? $optionId : $option->option_id
+                $resolvedOptionId
             );
             return false;
         }
